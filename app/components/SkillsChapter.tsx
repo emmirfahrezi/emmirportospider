@@ -1,0 +1,224 @@
+"use client";
+
+import { useState } from "react";
+
+interface SkillItem {
+  name: string;
+  pct: number;
+}
+
+interface Pillar {
+  id: number;
+  tag: string;
+  title: string;
+  subtitle: string;
+  skills: SkillItem[];
+}
+
+const PILLARS: Pillar[] = [
+  {
+    id: 0,
+    tag: "01  /  CLIENT LAYER",
+    title: "FRONTEND",
+    subtitle: "Interactive UI, Motion & Design Systems",
+    skills: [
+      { name: "Next.js & React", pct: 95 },
+      { name: "TypeScript", pct: 92 },
+      { name: "Tailwind CSS v4", pct: 96 },
+      { name: "Motion & Interactive UI", pct: 90 },
+    ],
+  },
+  {
+    id: 1,
+    tag: "02  /  SERVER LAYER",
+    title: "BACKEND",
+    subtitle: "APIs, Auth, Databases & Realtime",
+    skills: [
+      { name: "Node.js & Express", pct: 90 },
+      { name: "PostgreSQL & SQL", pct: 88 },
+      { name: "Supabase & Prisma", pct: 92 },
+      { name: "REST API & Auth", pct: 90 },
+    ],
+  },
+  {
+    id: 2,
+    tag: "03  /  SHIP & TOOLS",
+    title: "SHIPPING",
+    subtitle: "Cloud Deploy, Design & Performance",
+    skills: [
+      { name: "Vercel & Cloud Edge", pct: 92 },
+      { name: "Git, Docker & CI/CD", pct: 86 },
+      { name: "Figma & FigCraft UI", pct: 92 },
+      { name: "Web Perf & SEO", pct: 90 },
+    ],
+  },
+];
+
+const WORKFLOW_STEPS = [
+  { num: "01. DESIGN", desc: "Wireframe to Hi-Fi UI" },
+  { num: "02. ARCHITECT", desc: "DB Schema & REST APIs" },
+  { num: "03. ENGINEER", desc: "Next.js + Motion Craft" },
+  { num: "04. SHIP", desc: "Fast Edge & Production" },
+];
+
+export default function SkillsChapter() {
+  const [activePillar, setActivePillar] = useState(0);
+
+  return (
+    <div className="animate-chapter-in subtle-scroll relative h-full md:h-[calc(100%-82px)] w-full overflow-y-auto">
+      {/* 60% Neutral Dark Wash + Subtle Crimson Glow */}
+      <div
+        className="pointer-events-none fixed md:absolute inset-0"
+        style={{
+          background:
+            "linear-gradient(90deg, rgba(14,7,8,0.88) 0%, rgba(16,7,9,0.68) 45%, rgba(14,7,8,0.86) 100%)",
+        }}
+      />
+      <div
+        className="pointer-events-none hidden md:block absolute left-[35%] top-[8%] h-[460px] w-[620px] rounded-full"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(217,56,50,0.2) 0%, rgba(122,13,16,0.08) 50%, rgba(0,0,0,0) 75%)",
+        }}
+      />
+
+      <span
+        aria-hidden="true"
+        className="pointer-events-none hidden lg:block absolute right-[6%] top-[-16px] text-[180px] xl:text-[210px] font-extrabold leading-none tracking-[-0.04em] text-[#F4F1EE]/[0.035]"
+      >
+        03
+      </span>
+
+      {/* 8pt Grid Main Container (4-Col Mobile / 12-Col Desktop — Zoom-Proof Safe Area) */}
+      <div className="relative z-20 flex min-h-full flex-col justify-center px-4 md:pl-[256px] lg:pl-[312px] xl:pl-[368px] md:pr-8 lg:pr-12 xl:pr-14 pt-6 pb-28 md:py-5">
+        {/* Header Bar */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+          <div>
+            <p className="text-[12px] font-bold tracking-[0.22em] text-[#F05650]">
+              03 &nbsp;/&nbsp; FULLSTACK ARSENAL
+            </p>
+            <h1 className="mt-2 flex flex-wrap items-baseline gap-x-3 text-[28px] lg:text-[34px] xl:text-[38px] leading-tight">
+              <span className="font-light tracking-[0.03em] text-[#F4F1EE]">
+                SKILLS &amp;
+              </span>
+              <span className="font-extrabold tracking-[0.02em] text-[#F4F1EE]">
+                ARCHITECTURE
+              </span>
+            </h1>
+          </div>
+          <p className="max-w-[44ch] text-[14px] leading-[1.55] text-[#C9C1C3] lg:text-right">
+            From pixel-sharp interfaces to resilient backend APIs and cloud
+            deployments.
+          </p>
+        </div>
+
+        {/* 3-Column Interactive Fullstack Matrix (8px Card Radius, 16px/24px Spacing) */}
+        <div className="mt-6 grid grid-cols-1 lg:grid-cols-3 gap-4 xl:gap-6">
+          {PILLARS.map((pillar) => {
+            const isActive = activePillar === pillar.id;
+            return (
+              <button
+                key={pillar.id}
+                type="button"
+                onMouseEnter={() => setActivePillar(pillar.id)}
+                onClick={() => setActivePillar(pillar.id)}
+                className={`relative overflow-hidden rounded-[8px] border p-6 text-left transition-all duration-300 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D93832] ${
+                  isActive
+                    ? "border-[#D93832]/60 bg-[#200D10]/90 shadow-[0_12px_36px_rgba(217,56,50,0.14)]"
+                    : "border-white/12 bg-[#181113]/90 hover:border-white/25"
+                }`}
+              >
+                <span
+                  className={`absolute left-0 top-0 h-[3px] w-full transition-colors duration-300 ${
+                    isActive ? "bg-[#D93832]" : "bg-white/20"
+                  }`}
+                />
+
+                <div className="flex items-center justify-between gap-2">
+                  <p
+                    className={`text-[11px] font-bold tracking-[0.2em] transition-colors duration-300 ${
+                      isActive ? "text-[#F05650]" : "text-[#B8B0B2]"
+                    }`}
+                  >
+                    {pillar.tag}
+                  </p>
+                  {isActive && (
+                    <span className="rounded-[4px] bg-[#D93832]/20 px-2 py-0.5 text-[9px] font-bold tracking-[0.14em] text-[#FF8A85]">
+                      ACTIVE
+                    </span>
+                  )}
+                </div>
+
+                <h2 className="mt-2 text-[20px] xl:text-[22px] font-extrabold tracking-[0.04em] text-[#F4F1EE]">
+                  {pillar.title}
+                </h2>
+                <p className="mt-1 text-[13px] text-[#C9C1C3]">
+                  {pillar.subtitle}
+                </p>
+
+                <div className="my-4 h-px w-full bg-white/12" />
+
+                <div className="flex flex-col gap-4">
+                  {pillar.skills.map((skill) => (
+                    <div key={skill.name}>
+                      <div className="flex items-center justify-between text-[13px]">
+                        <span className="font-semibold tracking-[0.02em] text-[#F4F1EE]">
+                          {skill.name}
+                        </span>
+                        <span
+                          className={`text-[12px] font-bold transition-colors duration-300 ${
+                            isActive ? "text-[#F05650]" : "text-[#C9C1C3]"
+                          }`}
+                        >
+                          {skill.pct}%
+                        </span>
+                      </div>
+                      <div className="mt-2 h-1 w-full overflow-hidden rounded-full bg-white/12">
+                        <div
+                          className={`h-full rounded-full transition-all duration-500 ease-out ${
+                            isActive ? "bg-[#D93832]" : "bg-[#D6CFD1]"
+                          }`}
+                          style={{ width: `${skill.pct}%` }}
+                        />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Bottom End-to-End Engineering Workflow Bar */}
+        <div className="relative mt-6 overflow-hidden rounded-[8px] border border-white/12 bg-[#181113]/90 p-5 xl:px-6 xl:py-5">
+          <span className="absolute left-0 top-0 h-full w-1 bg-[#D93832]" />
+          <p className="text-[11px] font-bold tracking-[0.22em] text-[#F05650]">
+            HOW I BUILD END-TO-END
+          </p>
+          <div className="mt-3 grid grid-cols-2 sm:flex sm:flex-wrap items-center justify-between gap-4">
+            {WORKFLOW_STEPS.map((step, i) => (
+              <div key={step.num} className="flex items-center gap-6 xl:gap-10">
+                <div>
+                  <p className="text-[13px] font-bold tracking-[0.06em] text-[#F4F1EE]">
+                    {step.num}
+                  </p>
+                  <p className="mt-0.5 text-[12px] text-[#C9C1C3]">
+                    {step.desc}
+                  </p>
+                </div>
+                {i < WORKFLOW_STEPS.length - 1 && (
+                  <span
+                    aria-hidden="true"
+                    className="hidden sm:inline text-[15px] font-bold text-[#F05650]"
+                  >
+                    →
+                  </span>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
