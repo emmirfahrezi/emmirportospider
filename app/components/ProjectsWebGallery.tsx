@@ -159,44 +159,8 @@ export default function ProjectsWebGallery({
         04
       </span>
 
-      {/* Desktop Diagonal Spider-Web Clothesline SVG */}
-      <svg
-        viewBox="0 0 1440 760"
-        fill="none"
-        preserveAspectRatio="none"
-        aria-hidden="true"
-        className="pointer-events-none hidden md:block absolute inset-0 z-10 h-full w-full"
-      >
-        <g stroke="rgba(244,241,238,0.15)" strokeWidth="1">
-          <path d="M1200 0 L1440 0" />
-          <path d="M1440 0 L1240 160" />
-          <path d="M1440 0 L1310 240" />
-          <path d="M1440 0 L1395 290" />
-          <path d="M1360 0 Q1375 52 1440 82" />
-          <path d="M1295 0 Q1325 98 1440 156" />
-          <path d="M1230 0 Q1282 148 1440 232" />
-        </g>
-        <g stroke="rgba(244,241,238,0.13)" strokeWidth="1">
-          <path d="M975 130 Q1210 115 1440 148" />
-          <path d="M1115 320 Q1280 308 1440 344" />
-          <path d="M1240 495 Q1345 492 1440 520" />
-        </g>
-        <path
-          d="M875 0 Q1040 185 1170 355 Q1275 500 1375 660"
-          stroke="rgba(244,241,238,0.2)"
-          strokeWidth="5"
-          strokeLinecap="round"
-        />
-        <path
-          d="M875 0 Q1040 185 1170 355 Q1275 500 1375 660"
-          stroke="rgba(244,241,238,0.88)"
-          strokeWidth="1.6"
-          strokeLinecap="round"
-        />
-      </svg>
-
       {/* =========================================================
-          MOBILE LAYOUT (< md): 4-Col Stack with 3D Web Card + Details
+          MOBILE LAYOUT (< md): 4-Col Stack with Clean 3D Card + Details
          ========================================================= */}
       <div className="relative z-20 flex flex-col gap-6 px-4 pt-6 pb-28 md:hidden">
         <div>
@@ -254,21 +218,8 @@ export default function ProjectsWebGallery({
           </div>
         ) : (
           <>
-            {/* Mobile Spider-Web Hanging Sheet Preview */}
-            <div className="relative py-4">
-              <svg
-                viewBox="0 0 360 80"
-                fill="none"
-                aria-hidden="true"
-                className="pointer-events-none absolute -top-2 inset-x-0 w-full h-20"
-              >
-                <path
-                  d="M0 16 Q180 42 360 66"
-                  stroke="rgba(244,241,238,0.75)"
-                  strokeWidth="1.5"
-                />
-              </svg>
-
+            {/* Mobile 3D Project Showcase Preview */}
+            <div className="relative py-2">
               <div
                 style={{ perspective: "900px" }}
                 className="relative mx-auto w-full max-w-[320px]"
@@ -277,10 +228,6 @@ export default function ProjectsWebGallery({
                   className="relative rounded-[8px] bg-[#F6F3EF] p-3 ring-2 ring-[#D93832]/80 shadow-[0_20px_44px_rgba(0,0,0,0.8)]"
                   style={{ transform: "rotateY(-8deg) rotateX(3deg)" }}
                 >
-                  <span
-                    aria-hidden="true"
-                    className="absolute left-1/2 -top-2.5 h-3.5 w-3.5 -translate-x-1/2 rounded-full border border-white bg-[#D93832] shadow-[0_0_12px_rgba(217,56,50,0.9)]"
-                  />
                   <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[4px] bg-[#140B0C]">
                     <Image
                       src={activeProject.image}
@@ -499,7 +446,7 @@ export default function ProjectsWebGallery({
         )}
 
         <p className="mt-6 xl:mt-8 text-[11px] font-medium tracking-[0.16em] text-[#A69EA0]">
-          ↕ &nbsp;SCROLL WEB LINE OR CLICK PRINTS
+          ↕ &nbsp;SCROLL OR CLICK 3D CARDS TO BROWSE
         </p>
       </section>
 
@@ -569,17 +516,7 @@ export default function ProjectsWebGallery({
                     transformStyle: "preserve-3d",
                   }}
                 >
-                  {/* Spider-Silk Knot Pin */}
-                  <span
-                    aria-hidden="true"
-                    className={`absolute left-1/2 -top-2.5 z-20 -translate-x-1/2 rounded-full border transition-all duration-300 ${
-                      isActive
-                        ? "h-3.5 w-3.5 border-[#F4F1EE] bg-[#D93832] shadow-[0_0_16px_rgba(217,56,50,0.95)]"
-                        : "h-2.5 w-2.5 border-white/60 bg-[#F4F1EE] shadow-[0_0_8px_rgba(255,255,255,0.6)]"
-                    }`}
-                  />
-
-                  {/* 3D Matte Gallery Sheet (Consistent 8px Radius) */}
+                  {/* 3D Matte Gallery Sheet (Clean Floating 3D Perspective — No Pin/Web Clutter) */}
                   <div
                     className={`relative overflow-hidden rounded-[8px] p-2.5 lg:p-3 transition-all duration-500 ${
                       isActive
@@ -640,9 +577,6 @@ export default function ProjectsWebGallery({
                           {project.meta}
                         </p>
                       </div>
-                      {isActive && (
-                        <span className="h-2 w-2 rounded-full bg-[#D93832]" />
-                      )}
                     </div>
                   </div>
                 </button>

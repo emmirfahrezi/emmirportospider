@@ -342,18 +342,12 @@ export default function AboutChapter({ parallax }: AboutChapterProps) {
               {CORE_ARSENAL_ROW_1.map((item) => (
                 <span
                   key={item.label}
-                  className={`inline-flex items-center gap-2 rounded-[4px] border px-2.5 py-1.5 text-[10.5px] xl:text-[11px] tracking-[0.12em] transition-colors duration-200 ${
+                  className={`inline-flex items-center rounded-[4px] border px-2.5 py-1.5 text-[10.5px] xl:text-[11px] tracking-[0.12em] transition-colors duration-200 ${
                     item.primary
                       ? "border-[#D93832]/60 bg-[#D93832]/15 font-bold text-[#F4F1EE]"
                       : "border-white/15 bg-[#181113] font-medium text-[#D6CFD1] hover:border-[#D93832]/60"
                   }`}
                 >
-                  {item.primary && (
-                    <span
-                      aria-hidden="true"
-                      className="h-1.5 w-1.5 rounded-full bg-[#D93832]"
-                    />
-                  )}
                   {item.label}
                 </span>
               ))}
@@ -370,12 +364,8 @@ export default function AboutChapter({ parallax }: AboutChapterProps) {
             </div>
           </div>
 
-          {/* Availability Status */}
-          <div className="mt-4 inline-flex w-fit items-center gap-2.5 rounded-[8px] border border-[#4ADE80]/30 bg-[#0C1F14]/70 px-3.5 py-2">
-            <span className="relative flex h-2.5 w-2.5 shrink-0">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#4ADE80] opacity-65" />
-              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#4ADE80]" />
-            </span>
+          {/* Availability Status (Clean Text + Checkmark, No Glowing Dot) */}
+          <div className="mt-4 inline-flex w-fit items-center rounded-[8px] border border-[#4ADE80]/30 bg-[#0C1F14]/70 px-3.5 py-2">
             <span className="text-[10.5px] xl:text-[11px] font-semibold tracking-[0.12em] text-[#D8F5E3]">
               ✓ AVAILABLE FOR FULLSTACK &amp; FREELANCE
             </span>

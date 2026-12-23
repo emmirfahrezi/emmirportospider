@@ -11,13 +11,13 @@ interface ChapterMeta {
   code: string;
   shortCode: string;
   label: string;
+  navLabel: string;
   subtitle: string;
   mobileLabel: string;
   activeImage: string;
   inactiveImage: string;
   progress: number;
   metaRight: string;
-  navLink: NavItem;
   bgCamera: { x: number; y: number; scale: number };
 }
 
@@ -27,22 +27,19 @@ interface ToastState {
   tone: "success" | "error";
 }
 
-const NAV_ITEMS = ["HOME", "PROJECTS", "ABOUT"] as const;
-type NavItem = (typeof NAV_ITEMS)[number];
-
 const CHAPTERS: ChapterMeta[] = [
   {
     id: 0,
     code: "01 / 04",
     shortCode: "01",
     label: "INTRO",
+    navLabel: "INTRO",
     subtitle: "Hero Stage",
     mobileLabel: "INTRO",
     activeImage: "/images/card-01-spider.jpg",
     inactiveImage: "/images/card-01-spider.jpg",
     progress: 12,
     metaRight: "360° • 2026",
-    navLink: "HOME",
     bgCamera: { x: 0, y: 0, scale: 1.04 },
   },
   {
@@ -50,13 +47,13 @@ const CHAPTERS: ChapterMeta[] = [
     code: "02 / 04",
     shortCode: "02",
     label: "ABOUT ME",
+    navLabel: "ABOUT",
     subtitle: "Behind The Mask",
     mobileLabel: "ABOUT",
     activeImage: "/images/card-02-real.jpg",
     inactiveImage: "/images/card-02-real.jpg",
     progress: 38,
     metaRight: "ABOUT • 2026",
-    navLink: "ABOUT",
     bgCamera: { x: -24, y: -12, scale: 1.1 },
   },
   {
@@ -64,13 +61,13 @@ const CHAPTERS: ChapterMeta[] = [
     code: "03 / 04",
     shortCode: "03",
     label: "SKILLS & STACK",
+    navLabel: "SKILLS",
     subtitle: "Fullstack Arsenal",
     mobileLabel: "SKILLS",
     activeImage: "/images/card-03-stack.jpg",
     inactiveImage: "/images/card-03-stack.jpg",
     progress: 68,
     metaRight: "STACK • 2026",
-    navLink: "HOME",
     bgCamera: { x: 20, y: -22, scale: 1.15 },
   },
   {
@@ -78,13 +75,13 @@ const CHAPTERS: ChapterMeta[] = [
     code: "04 / 04",
     shortCode: "04",
     label: "PROJECTS",
+    navLabel: "PROJECTS",
     subtitle: "3D Web Gallery",
     mobileLabel: "WORKS",
     activeImage: "/images/card-04-projects.jpg",
     inactiveImage: "/images/card-04-projects.jpg",
     progress: 94,
     metaRight: "WORKS • 2026",
-    navLink: "PROJECTS",
     bgCamera: { x: -14, y: 18, scale: 1.08 },
   },
 ];
@@ -119,7 +116,6 @@ export default function HeroPortfolio() {
   });
 
   const chapter = CHAPTERS[activeChapterIdx];
-  const activeNav = chapter.navLink;
 
   // Accessible Success / Error Toast Feedback (Icon + Text, never color-only)
   const notify = useCallback(
@@ -276,15 +272,6 @@ export default function HeroPortfolio() {
     }
   }, []);
 
-  const handleNavClick = useCallback(
-    (item: NavItem) => {
-      if (item === "HOME") goToChapter(0);
-      else if (item === "ABOUT") goToChapter(1);
-      else if (item === "PROJECTS") goToChapter(3);
-    },
-    [goToChapter]
-  );
-
   const handleTimelineClick = useCallback(
     (e: MouseEvent<HTMLDivElement>) => {
       const rect = e.currentTarget.getBoundingClientRect();
@@ -378,32 +365,57 @@ export default function HeroPortfolio() {
       onMouseLeave={handleStageMouseLeave}
       className="relative h-dvh w-full overflow-hidden bg-[#0E0708] select-none"
     >
-      {/* 1. Full-Bleed Dark Crimson Cinematic Background with 3D Camera Dolly */}
+      {/* 1. Natural Procedural Cinema Studio Backdrop (Zero Raster Image — Pure Volumetric Light + Subtle Grain) */}
       <div
-        className="pointer-events-none absolute -inset-6 transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
+        className="pointer-events-none absolute -inset-8 transition-transform duration-[950ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
         style={{
           transform: `translate3d(${
-            chapter.bgCamera.x + parallax.x * -16
-          }px, ${chapter.bgCamera.y + parallax.y * -12}px, 0) scale(${
+            chapter.bgCamera.x + parallax.x * -18
+          }px, ${chapter.bgCamera.y + parallax.y * -14}px, 0) scale(${
             chapter.bgCamera.scale
           })`,
+          background:
+            "radial-gradient(ellipse 95% 85% at 50% 45%, #1A0A0D 0%, #100608 48%, #090405 100%)",
         }}
       >
-        <Image
-          src="/images/bg-hero.jpg"
-          alt="Cinematic dark crimson skyline atmosphere"
-          fill
-          priority
-          sizes="100vw"
-          className={`object-cover object-center transition-opacity duration-700 ${
-            activeChapterIdx === 0
-              ? "opacity-[0.76]"
-              : activeChapterIdx === 1
-                ? "opacity-[0.44]"
-                : "opacity-[0.34]"
-          }`}
+        {/* Warm Crimson Studio Rim Light (Natural Key-Light Behind Hero) */}
+        <div
+          className="studio-ambient-drift absolute left-[44%] top-[44%] -translate-x-1/2 -translate-y-1/2 h-[720px] w-[780px] rounded-full transition-opacity duration-700"
+          style={{
+            opacity: activeChapterIdx === 0 ? 1 : 0.6,
+            background:
+              "radial-gradient(circle, rgba(196, 36, 34, 0.28) 0%, rgba(122, 16, 20, 0.14) 38%, rgba(58, 8, 12, 0.04) 64%, rgba(0, 0, 0, 0) 78%)",
+          }}
+        />
+
+        {/* Soft Deep-Garnet Ambient Fill (Upper Right Editorial Warmth) */}
+        <div
+          className="absolute right-[4%] top-[8%] h-[560px] w-[620px] rounded-full"
+          style={{
+            background:
+              "radial-gradient(circle, rgba(154, 24, 28, 0.2) 0%, rgba(74, 10, 14, 0.08) 48%, rgba(0, 0, 0, 0) 76%)",
+          }}
+        />
+
+        {/* Cool Deep Obsidian Counter-Shadow (Bottom Left Depth) */}
+        <div
+          className="absolute -left-[8%] bottom-[-10%] h-[580px] w-[640px] rounded-full"
+          style={{
+            background:
+              "radial-gradient(circle, rgba(6, 3, 5, 0.92) 0%, rgba(10, 5, 7, 0.4) 55%, rgba(0, 0, 0, 0) 80%)",
+          }}
         />
       </div>
+
+      {/* Subtle Architectural Micro-Dot Grid & Organic Cinema Film Grain */}
+      <div
+        aria-hidden="true"
+        className="studio-dot-grid pointer-events-none absolute inset-0"
+      />
+      <div
+        aria-hidden="true"
+        className="studio-film-grain pointer-events-none absolute inset-0 mix-blend-overlay"
+      />
 
       {/* Volumetric Crimson Light-Sweep Flash on Chapter Switch */}
       {transitionTick > 0 && (
@@ -413,51 +425,44 @@ export default function HeroPortfolio() {
           className="crimson-sweep-flash pointer-events-none absolute inset-y-0 left-0 z-10 w-[45%]"
           style={{
             background:
-              "linear-gradient(90deg, rgba(217,56,50,0) 0%, rgba(217,56,50,0.16) 50%, rgba(217,56,50,0) 100%)",
+              "linear-gradient(90deg, rgba(217,56,50,0) 0%, rgba(217,56,50,0.14) 50%, rgba(217,56,50,0) 100%)",
           }}
         />
       )}
 
-      {/* Shared Top & Bottom Vignettes */}
+      {/* Subtle Natural Edge Vignette */}
       <div
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "linear-gradient(180deg, rgba(14,7,8,0.74) 0%, rgba(14,7,8,0) 18%, rgba(14,7,8,0) 78%, rgba(14,7,8,0.92) 100%)",
+            "radial-gradient(ellipse 88% 84% at 50% 48%, rgba(0,0,0,0) 48%, rgba(8,3,4,0.72) 100%)",
         }}
       />
 
-      {/* Chapter 01 Atmospheric Vignettes */}
-      <div
-        className="pointer-events-none absolute inset-0 transition-opacity duration-700"
-        style={{
-          opacity: activeChapterIdx === 0 ? 1 : 0,
-          background:
-            "linear-gradient(90deg, rgba(14,7,8,0.84) 0%, rgba(14,7,8,0.34) 30%, rgba(14,7,8,0) 56%)",
-        }}
-      />
+      {/* Interactive Hero Hover Rim-Light Bloom (Chapter 01) */}
       <div
         className="pointer-events-none absolute left-1/2 top-[48%] -translate-x-[54%] -translate-y-1/2 h-[640px] w-[640px] rounded-full transition-all duration-700"
         style={{
           opacity: activeChapterIdx === 0 ? 1 : 0,
           background: heroHovered
-            ? "radial-gradient(circle, rgba(217,56,50,0.32) 0%, rgba(110,12,16,0.14) 50%, rgba(0,0,0,0) 72%)"
-            : "radial-gradient(circle, rgba(176,24,26,0.22) 0%, rgba(100,10,12,0.08) 52%, rgba(0,0,0,0) 72%)",
+            ? "radial-gradient(circle, rgba(217,56,50,0.3) 0%, rgba(110,12,16,0.12) 50%, rgba(0,0,0,0) 72%)"
+            : "radial-gradient(circle, rgba(168,24,26,0.14) 0%, rgba(92,10,12,0.05) 52%, rgba(0,0,0,0) 72%)",
         }}
       />
 
-      {/* 2. Top Navigation Bar (64px Mobile / 84px-96px Desktop, Zoom-Proof Max-Width Container) */}
-      <header className="relative z-20 w-full border-b border-white/25">
-        <div className="mx-auto flex h-16 md:h-[84px] lg:h-[96px] w-full max-w-[1600px] items-center justify-between px-4 md:px-8 lg:px-12 xl:px-14">
-        <div className="flex items-center gap-8 lg:gap-14 h-full">
+      {/* 2. Redesigned Top Navigation Bar (Left Brand | Centered 4-Chapter Nav | Right Hire Me + Menu) */}
+      <header className="relative z-20 w-full border-b border-white/20 bg-[#0E0708]/45 backdrop-blur-md">
+        <div className="relative mx-auto flex h-16 md:h-[84px] lg:h-[92px] w-full max-w-[1600px] items-center justify-between px-4 md:px-8 lg:px-12 xl:px-14">
+          {/* Left: Custom Geometric "E" Monogram Brand */}
           <button
             type="button"
             onClick={() => goToChapter(0)}
+            aria-label="Emmir Porto Home"
             className="flex min-h-[44px] items-center gap-3 text-left group cursor-pointer"
           >
             <svg
-              width="30"
-              height="30"
+              width="32"
+              height="32"
               viewBox="0 0 34 34"
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
@@ -465,79 +470,104 @@ export default function HeroPortfolio() {
               aria-hidden="true"
             >
               <path
-                d="M0 0H34L26 9H12V14H23L18 22H12V34L0 26V0Z"
+                d="M4 2H31L27 9H12V25H27L31 32H4L2 30V4L4 2Z"
                 fill="#E4BE5C"
               />
+              <path d="M12 13.5H26L23 20.5H12V13.5Z" fill="#D93832" />
             </svg>
-            <span className="h-8 md:h-9 w-px bg-white/35" aria-hidden="true" />
+            <span className="h-8 w-px bg-white/25" aria-hidden="true" />
             <span className="flex flex-col leading-tight">
-              <span className="text-[14px] lg:text-[15px] font-bold tracking-[0.06em] text-[#F4F1EE]">
-                EMMIR PORTO
+              <span className="text-[14px] lg:text-[15px] font-extrabold tracking-[0.12em] text-[#F4F1EE]">
+                EMMIR
               </span>
-              <span className="text-[10px] font-normal tracking-[0.04em] text-[#B8B0B2]">
-                one frame one story
+              <span className="text-[9.5px] font-medium tracking-[0.14em] uppercase text-[#B8B0B2]">
+                Fullstack Dev
               </span>
             </span>
           </button>
 
+          {/* Dead Center: 4-Chapter Numbered Editorial Nav */}
           <nav
             aria-label="Primary navigation"
-            className="hidden md:flex items-center gap-8 lg:gap-12 h-full"
+            className="hidden md:flex absolute left-1/2 top-0 h-full -translate-x-1/2 items-center gap-6 lg:gap-9"
           >
-            {NAV_ITEMS.map((item) => {
-              const isActive = activeNav === item;
+            {CHAPTERS.map((item, idx) => {
+              const isActive = idx === activeChapterIdx;
               return (
                 <button
-                  key={item}
+                  key={item.id}
                   type="button"
-                  onClick={() => handleNavClick(item)}
-                  className={`relative flex h-full items-center px-1 text-[14px] lg:text-[15px] tracking-[0.06em] transition-colors duration-300 cursor-pointer ${
+                  onClick={() => goToChapter(idx)}
+                  className={`group relative flex h-full items-center gap-2 px-1 text-[13px] lg:text-[14px] tracking-[0.08em] transition-colors duration-300 cursor-pointer whitespace-nowrap ${
                     isActive
-                      ? "font-semibold text-[#F05650]"
-                      : "font-normal text-[#F4F1EE]/90 hover:text-[#F4F1EE]"
+                      ? "font-bold text-[#F4F1EE]"
+                      : "font-medium text-[#B8B0B2] hover:text-[#F4F1EE]"
                   }`}
                 >
-                  {item}
                   <span
-                    className={`absolute -bottom-px left-1/2 h-[2px] -translate-x-1/2 bg-[#D93832] transition-all duration-300 ${
-                      isActive ? "w-[130%] opacity-100" : "w-0 opacity-0"
+                    className={`text-[10px] font-bold tracking-[0.12em] transition-colors duration-300 ${
+                      isActive
+                        ? "text-[#F05650]"
+                        : "text-[#A69EA0]/70 group-hover:text-[#F05650]"
+                    }`}
+                  >
+                    {item.shortCode}
+                  </span>
+                  <span>{item.navLabel}</span>
+                  <span
+                    className={`absolute -bottom-px left-0 h-[2px] bg-[#D93832] transition-all duration-300 ${
+                      isActive
+                        ? "w-full opacity-100 shadow-[0_0_10px_rgba(217,56,50,0.8)]"
+                        : "w-0 opacity-0 group-hover:w-1/2 group-hover:opacity-60"
                     }`}
                   />
                 </button>
               );
             })}
           </nav>
-        </div>
 
-        {/* Fitts's Law 44x44px Menu Button */}
-        <button
-          type="button"
-          onClick={() => setMenuOpen((prev) => !prev)}
-          aria-label="Toggle navigation menu"
-          aria-expanded={menuOpen}
-          className="relative z-40 flex h-11 w-11 flex-col items-center justify-center gap-[6px] rounded-[8px] transition-colors hover:bg-white/10 cursor-pointer group"
-        >
-          <span
-            className={`h-[2.5px] w-[28px] md:w-[32px] rounded-full bg-[#F4F1EE] transition-all duration-300 ${
-              menuOpen ? "translate-y-[8.5px] rotate-45" : ""
-            }`}
-          />
-          <span
-            className={`h-[2.5px] w-[28px] md:w-[32px] rounded-full bg-[#F4F1EE] transition-all duration-300 ${
-              menuOpen ? "opacity-0" : ""
-            }`}
-          />
-          <span
-            className={`h-[2.5px] w-[28px] md:w-[32px] rounded-full bg-[#F4F1EE] transition-all duration-300 ${
-              menuOpen ? "-translate-y-[8.5px] -rotate-45" : ""
-            }`}
-          />
-        </button>
+          {/* Right Action Cluster: Clean Hire Me Pill + Menu Button */}
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={handleCopyEmail}
+              className="hidden sm:inline-flex min-h-[40px] items-center gap-2 rounded-[8px] border border-[#D93832]/55 bg-[#D93832]/12 px-4 text-[11px] font-bold tracking-[0.16em] text-[#F4F1EE] transition-all duration-300 hover:border-[#D93832] hover:bg-[#D93832] cursor-pointer"
+            >
+              <span>HIRE ME</span>
+              <span aria-hidden="true" className="text-[12px] leading-none">
+                ↗
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setMenuOpen((prev) => !prev)}
+              aria-label="Toggle navigation menu"
+              aria-expanded={menuOpen}
+              className="relative z-40 flex h-11 w-11 flex-col items-center justify-center gap-[6px] rounded-[8px] border border-white/12 bg-white/[0.03] transition-colors hover:border-white/30 hover:bg-white/10 cursor-pointer group"
+            >
+              <span
+                className={`h-[2px] w-[22px] rounded-full bg-[#F4F1EE] transition-all duration-300 ${
+                  menuOpen ? "translate-y-[8px] rotate-45" : ""
+                }`}
+              />
+              <span
+                className={`h-[2px] w-[16px] self-end mr-[10px] rounded-full bg-[#F05650] transition-all duration-300 ${
+                  menuOpen ? "opacity-0" : "group-hover:w-[22px]"
+                }`}
+              />
+              <span
+                className={`h-[2px] w-[22px] rounded-full bg-[#F4F1EE] transition-all duration-300 ${
+                  menuOpen ? "-translate-y-[8px] -rotate-45" : ""
+                }`}
+              />
+            </button>
+          </div>
         </div>
       </header>
 
       {/* 3. Main 3D Perspective Stage Body (Zoom-Proof Centered Max-1600px Container) */}
-      <div className="stage-3d-viewport relative mx-auto h-[calc(100%-64px)] md:h-[calc(100%-84px)] lg:h-[calc(100%-96px)] w-full max-w-[1600px]">
+      <div className="stage-3d-viewport relative mx-auto h-[calc(100%-64px)] md:h-[calc(100%-84px)] lg:h-[calc(100%-92px)] w-full max-w-[1600px]">
         {/* Desktop Redesigned Floating Glass 4-Card Chapter Rail (8pt Grid, 8px Radius, Numbered Pills) */}
         <aside
           aria-label="Portfolio chapters"
@@ -578,7 +608,7 @@ export default function HeroPortfolio() {
                   }}
                 />
 
-                {/* Top Row: Chapter Number Pill + Active Indicator Dot */}
+                {/* Top Row: Chapter Number Pill */}
                 <div className="absolute inset-x-3 top-2.5 flex items-center justify-between">
                   <span
                     className={`rounded-[4px] px-1.5 py-0.5 text-[9px] font-bold tracking-[0.14em] transition-colors duration-300 ${
@@ -589,10 +619,6 @@ export default function HeroPortfolio() {
                   >
                     {item.shortCode}
                   </span>
-
-                  {isActive && (
-                    <span className="flex h-2 w-2 rounded-full bg-[#D93832] shadow-[0_0_8px_#D93832]" />
-                  )}
                 </div>
 
                 {/* Bottom Row: Title + Micro-Subtitle */}
@@ -674,26 +700,14 @@ export default function HeroPortfolio() {
         </footer>
       </div>
 
-      {/* 4. CHAPTER 01 Standing Foreground Hero (Responsive on Both Mobile & Desktop!) */}
+      {/* 4. CHAPTER 01 Standing Foreground Hero (Visual z-30 over navbar divider, pointer hitbox cleanly below navbar!) */}
       {showStandingHero && (
         <div
           style={{ perspective: "1300px" }}
-          className={`mobile-hero-bottom-blend absolute left-1/2 top-[52px] md:top-auto md:-bottom-[15%] z-[15] md:z-30 -translate-x-1/2 md:-translate-x-[56%] lg:-translate-x-[58%] xl:-translate-x-[57%] h-[64vh] md:h-[112%] aspect-[3/4] max-w-[420px] md:max-w-[780px] ${
-            isStandingHeroExiting ? "pointer-events-none" : "cursor-crosshair"
-          }`}
+          className="mobile-hero-bottom-blend pointer-events-none absolute left-1/2 top-[52px] md:top-auto md:-bottom-[15%] z-[15] md:z-30 -translate-x-1/2 md:-translate-x-[56%] lg:-translate-x-[58%] xl:-translate-x-[57%] h-[64vh] md:h-[112%] aspect-[3/4] max-w-[420px] md:max-w-[780px]"
         >
           <div
             ref={heroBoxRef}
-            onMouseEnter={
-              isStandingHeroExiting ? undefined : handleHeroMouseEnter
-            }
-            onMouseLeave={
-              isStandingHeroExiting ? undefined : handleHeroMouseLeave
-            }
-            onMouseMove={
-              isStandingHeroExiting ? undefined : handleHeroMouseMove
-            }
-            onClick={isStandingHeroExiting ? undefined : handleHeroClick}
             className={`relative h-full w-full ${
               isStandingHeroExiting
                 ? "hero-3d-exit"
@@ -710,6 +724,17 @@ export default function HeroPortfolio() {
               } as React.CSSProperties
             }
           >
+            {/* Dedicated Interactive Hitbox Positioned Cleanly Below Top Navbar (Never Occludes Nav Links!) */}
+            {!isStandingHeroExiting && (
+              <div
+                onMouseEnter={handleHeroMouseEnter}
+                onMouseLeave={handleHeroMouseLeave}
+                onMouseMove={handleHeroMouseMove}
+                onClick={handleHeroClick}
+                aria-label="Hover to reveal face beneath Spider-Man mask"
+                className="hidden md:block pointer-events-auto absolute inset-x-[15%] top-[92px] bottom-[15%] z-40 cursor-crosshair"
+              />
+            )}
             <div
               className="relative h-full w-full transition-transform duration-500 ease-out will-change-transform"
               style={{
