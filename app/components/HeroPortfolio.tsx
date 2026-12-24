@@ -6,6 +6,7 @@ import AboutChapter from "./AboutChapter";
 import ExperienceChapter from "./ExperienceChapter";
 import SkillsChapter from "./SkillsChapter";
 import ProjectsWebGallery from "./ProjectsWebGallery";
+import VercelStudiosIntro from "./VercelStudiosIntro";
 
 interface ChapterMeta {
   id: number;
@@ -115,6 +116,8 @@ export default function HeroPortfolio() {
   const [heroHovered, setHeroHovered] = useState(false);
   const [parallax, setParallax] = useState({ x: 0, y: 0 });
   const [toast, setToast] = useState<ToastState | null>(null);
+  const [showStudioIntro, setShowStudioIntro] = useState(true);
+  const [studioIntroRunId, setStudioIntroRunId] = useState(0);
 
   const stageRef = useRef<HTMLElement>(null);
   const heroBoxRef = useRef<HTMLDivElement>(null);
@@ -304,6 +307,16 @@ export default function HeroPortfolio() {
     [goToChapter]
   );
 
+  const handleStudioIntroComplete = useCallback(() => {
+    setShowStudioIntro(false);
+  }, []);
+
+  const replayStudioIntro = useCallback(() => {
+    setMenuOpen(false);
+    setStudioIntroRunId((n) => n + 1);
+    setShowStudioIntro(true);
+  }, []);
+
   const handleCopyEmail = useCallback(() => {
     const email = "emmirfahrezi@gmail.com";
     if (typeof navigator !== "undefined" && navigator.clipboard) {
@@ -342,7 +355,10 @@ export default function HeroPortfolio() {
           </div>
 
           <div className="mt-4 md:mt-0 md:mb-[96px] lg:mb-[122px] md:pl-8 lg:pl-14 xl:pl-[72px]">
-            <p className="text-[12px] lg:text-[15px] xl:text-[16px] font-medium tracking-[0.08em] text-[#D0C9CB]">
+            <p className="text-[9.5px] lg:text-[10.5px] font-bold tracking-[0.26em] text-[#D8CA72]/90">
+              VERCEL CODING UNIVERSE PRESENTS
+            </p>
+            <p className="mt-1 text-[12px] lg:text-[15px] xl:text-[16px] font-medium tracking-[0.08em] text-[#D0C9CB]">
               PERSONAL PORTFOLIO :
             </p>
             <h1 className="mt-0.5 text-[28px] sm:text-[34px] lg:text-[38px] xl:text-[42px] font-extrabold leading-[1.1] tracking-[0.02em] text-[#F4F1EE] whitespace-nowrap">
@@ -680,8 +696,8 @@ export default function HeroPortfolio() {
           {renderChapterContent(activeChapterIdx)}
         </div>
 
-        {/* Desktop Bottom Cinematic Timeline Scrubber (44px Touch Hit Area) */}
-        <footer className="hidden md:block absolute bottom-3 lg:bottom-5 left-8 right-8 lg:left-12 lg:right-12 xl:left-14 xl:right-14 z-30">
+        {/* Desktop Bottom Cinematic Timeline Scrubber (44px Touch Hit Area — z-40 Always Clickable) */}
+        <footer className="hidden md:block absolute bottom-3 lg:bottom-5 left-8 right-8 lg:left-12 lg:right-12 xl:left-14 xl:right-14 z-40">
           <div
             role="slider"
             tabIndex={0}
@@ -711,7 +727,29 @@ export default function HeroPortfolio() {
           </div>
 
           <div className="-mt-1 flex items-center justify-between px-1 text-[14px] lg:text-[16px] font-semibold tracking-[0.04em] text-[#F4F1EE]">
-            <span>{chapter.code}</span>
+            <div className="flex items-center gap-3.5">
+              <span>{chapter.code}</span>
+              <span className="h-3.5 w-px bg-white/25" aria-hidden="true" />
+              {/* VERCEL STUDIOS Official Credit (Left-Aligned, Always Clear of Center Hero!) */}
+              <button
+                type="button"
+                onClick={replayStudioIntro}
+                title="Replay Vercel Studios Intro"
+                className="group inline-flex items-center gap-2 rounded-[6px] px-2 py-0.5 transition-colors hover:bg-white/[0.08] cursor-pointer"
+              >
+                <Image
+                  src="/images/vercel-studios-logo.png"
+                  alt="Vercel Studios"
+                  width={1217}
+                  height={273}
+                  className="h-[15px] lg:h-[17px] w-auto object-contain opacity-90 mix-blend-screen transition-opacity group-hover:opacity-100"
+                />
+                <span className="hidden lg:inline text-[9.5px] font-semibold tracking-[0.16em] text-[#A69EA0] transition-colors group-hover:text-[#E4BE5C]">
+                  REPLAY
+                </span>
+              </button>
+            </div>
+
             <span>{chapter.metaRight}</span>
           </div>
         </footer>
@@ -741,7 +779,7 @@ export default function HeroPortfolio() {
               } as React.CSSProperties
             }
           >
-            {/* Dedicated Interactive Hitbox Positioned Cleanly Below Top Navbar (Never Occludes Nav Links!) */}
+            {/* Dedicated Interactive Hitbox Positioned Cleanly Below Top Navbar & Above Bottom Footer */}
             {!isStandingHeroExiting && (
               <div
                 onMouseEnter={handleHeroMouseEnter}
@@ -749,7 +787,7 @@ export default function HeroPortfolio() {
                 onMouseMove={handleHeroMouseMove}
                 onClick={handleHeroClick}
                 aria-label="Hover to reveal face beneath Spider-Man mask"
-                className="hidden md:block pointer-events-auto absolute inset-x-[15%] top-[92px] bottom-[15%] z-40 cursor-crosshair"
+                className="hidden md:block pointer-events-auto absolute inset-x-[15%] top-[92px] bottom-[22%] z-30 cursor-crosshair"
               />
             )}
             <div
@@ -943,7 +981,30 @@ export default function HeroPortfolio() {
             ))}
           </div>
 
-          <div className="border-t border-white/15 pt-6">
+          <div className="border-t border-white/15 pt-5">
+            {/* Vercel Studios Official VCU Credit Lockup */}
+            <div className="mb-4 flex items-center justify-between rounded-[8px] border border-[#E4BE5C]/25 bg-black/70 px-3 py-2.5">
+              <div className="flex flex-col">
+                <Image
+                  src="/images/vercel-studios-logo.png"
+                  alt="Vercel Studios"
+                  width={1217}
+                  height={273}
+                  className="h-[18px] w-auto object-contain"
+                />
+                <span className="mt-1 text-[8.5px] font-bold tracking-[0.2em] text-[#B8B09A]">
+                  VERCEL CODING UNIVERSE
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={replayStudioIntro}
+                className="min-h-[36px] rounded-[6px] border border-white/15 bg-white/[0.04] px-2.5 text-[9.5px] font-bold tracking-[0.14em] text-[#F4F1EE] transition-colors hover:border-[#E4BE5C] hover:text-[#E4BE5C] cursor-pointer"
+              >
+                ↻ INTRO
+              </button>
+            </div>
+
             <p className="text-[13px] font-bold tracking-[0.06em] text-[#F4F1EE]">
               EMMIR FAHREZI
             </p>
@@ -986,6 +1047,14 @@ export default function HeroPortfolio() {
           </div>
         </div>
       </div>
+
+      {/* 8. VERCEL STUDIOS — Vercel Coding Universe Opening Cinema Splash */}
+      {showStudioIntro && (
+        <VercelStudiosIntro
+          key={studioIntroRunId}
+          onComplete={handleStudioIntroComplete}
+        />
+      )}
     </main>
   );
 }
