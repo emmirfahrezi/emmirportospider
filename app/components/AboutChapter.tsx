@@ -48,17 +48,17 @@ const PERSONAL_PHOTOS: PersonalPhoto[] = [
 ];
 
 const CORE_ARSENAL_ROW_1 = [
-  { label: "NEXT.JS", primary: true },
-  { label: "TYPESCRIPT", primary: false },
-  { label: "REACT", primary: false },
-  { label: "TAILWIND", primary: false },
+  { label: "LARAVEL", primary: true },
+  { label: "NESTJS", primary: false },
+  { label: "POSTGRESQL", primary: false },
+  { label: "POSTGIS", primary: false },
 ];
 
 const CORE_ARSENAL_ROW_2 = [
-  { label: "NODE.JS", primary: false },
-  { label: "POSTGRESQL", primary: false },
-  { label: "SUPABASE", primary: false },
-  { label: "REST API", primary: false },
+  { label: "PRISMA ORM", primary: false },
+  { label: "NEXT.JS", primary: false },
+  { label: "TYPESCRIPT", primary: false },
+  { label: "DOCKER", primary: false },
 ];
 
 export default function AboutChapter({ parallax }: AboutChapterProps) {
@@ -299,36 +299,37 @@ export default function AboutChapter({ parallax }: AboutChapterProps) {
 
           {/* Readable 14-15px Paragraph (line-height 1.55, <= 56ch) */}
           <p className="mt-4 max-w-[56ch] text-[14px] xl:text-[15px] font-normal leading-[1.55] text-[#C9C1C3]">
-            Fullstack Developer from Bandung, Indonesia focused on building
-            fast, scalable web applications and cinematic digital interfaces.
-            Combining clean backend architecture with high-craft frontend
-            engineering.
+            Informatics Engineering student at Universitas Pasundan (UNPAS),
+            Bandung, and Backend Developer Intern at UrbanSolv building the
+            Urban Digital Triplet platform. Specialized in REST APIs,
+            PostgreSQL + PostGIS geospatial systems, and growing end-to-end into
+            modern Fullstack engineering.
           </p>
 
           {/* 3-Column Editorial Stats Strip */}
           <div className="mt-4 grid grid-cols-3 gap-4 rounded-[8px] border border-white/12 bg-[#181113]/85 p-3.5 xl:p-4">
             <div>
               <p className="text-[20px] xl:text-[24px] font-extrabold tracking-[0.02em] text-[#F4F1EE]">
-                3+
+                46+
               </p>
               <p className="mt-0.5 text-[9.5px] xl:text-[10px] font-semibold tracking-[0.14em] text-[#B8B0B2]">
-                YEARS CODING
+                GITHUB REPOS
               </p>
             </div>
             <div>
               <p className="text-[20px] xl:text-[24px] font-extrabold tracking-[0.02em] text-[#F05650]">
-                20+
+                GIS+API
               </p>
               <p className="mt-0.5 text-[9.5px] xl:text-[10px] font-semibold tracking-[0.14em] text-[#B8B0B2]">
-                PROJECTS SHIPPED
+                BACKEND CORE
               </p>
             </div>
             <div>
               <p className="text-[20px] xl:text-[24px] font-extrabold tracking-[0.02em] text-[#F4F1EE]">
-                FULL
+                CO-LEAD
               </p>
               <p className="mt-0.5 text-[9.5px] xl:text-[10px] font-semibold tracking-[0.14em] text-[#B8B0B2]">
-                END-TO-END
+                GDG UNPAS
               </p>
             </div>
           </div>
@@ -367,7 +368,7 @@ export default function AboutChapter({ parallax }: AboutChapterProps) {
           {/* Availability Status (Clean Text + Checkmark, No Glowing Dot) */}
           <div className="mt-4 inline-flex w-fit items-center rounded-[8px] border border-[#4ADE80]/30 bg-[#0C1F14]/70 px-3.5 py-2">
             <span className="text-[10.5px] xl:text-[11px] font-semibold tracking-[0.12em] text-[#D8F5E3]">
-              ✓ AVAILABLE FOR FULLSTACK &amp; FREELANCE
+              ✓ OPEN FOR BACKEND, GIS &amp; FULLSTACK COLLAB
             </span>
           </div>
         </section>

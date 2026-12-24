@@ -18,47 +18,47 @@ interface Pillar {
 const PILLARS: Pillar[] = [
   {
     id: 0,
-    tag: "01  /  CLIENT LAYER",
-    title: "FRONTEND",
-    subtitle: "Interactive UI, Motion & Design Systems",
+    tag: "01  /  SERVER & API",
+    title: "BACKEND",
+    subtitle: "REST APIs, JWT Auth & Scalable Services",
     skills: [
-      { name: "Next.js & React", pct: 95 },
-      { name: "TypeScript", pct: 92 },
-      { name: "Tailwind CSS v4", pct: 96 },
-      { name: "Motion & Interactive UI", pct: 90 },
+      { name: "Laravel & PHP", pct: 80 },
+      { name: "NestJS & TypeScript", pct: 70 },
+      { name: "Node.js & Express.js", pct: 75 },
+      { name: "Software Architecture", pct: 60 },
     ],
   },
   {
     id: 1,
-    tag: "02  /  SERVER LAYER",
-    title: "BACKEND",
-    subtitle: "APIs, Auth, Databases & Realtime",
+    tag: "02  /  DATA & SPATIAL",
+    title: "DATABASE & GIS",
+    subtitle: "Relational, ORM & Geospatial Pipelines",
     skills: [
-      { name: "Node.js & Express", pct: 90 },
-      { name: "PostgreSQL & SQL", pct: 88 },
-      { name: "Supabase & Prisma", pct: 92 },
-      { name: "REST API & Auth", pct: 90 },
+      { name: "PostgreSQL & MySQL", pct: 80 },
+      { name: "Prisma ORM", pct: 80 },
+      { name: "PostGIS & GeoJSON", pct: 70 },
+      { name: "Leaflet & Spatial Query", pct: 70 },
     ],
   },
   {
     id: 2,
-    tag: "03  /  SHIP & TOOLS",
-    title: "SHIPPING",
-    subtitle: "Cloud Deploy, Design & Performance",
+    tag: "03  /  FULLSTACK & OPS",
+    title: "UI & DEVOPS",
+    subtitle: "Modern Web UI, Containers & API Docs",
     skills: [
-      { name: "Vercel & Cloud Edge", pct: 92 },
-      { name: "Git, Docker & CI/CD", pct: 86 },
-      { name: "Figma & FigCraft UI", pct: 92 },
-      { name: "Web Perf & SEO", pct: 90 },
+      { name: "React & Next.js", pct: 55 },
+      { name: "Tailwind & Bootstrap", pct: 75 },
+      { name: "Docker, Linux & Git", pct: 55 },
+      { name: "Swagger, Postman & Figma", pct: 80 },
     ],
   },
 ];
 
 const WORKFLOW_STEPS = [
-  { num: "01. DESIGN", desc: "Wireframe to Hi-Fi UI" },
-  { num: "02. ARCHITECT", desc: "DB Schema & REST APIs" },
-  { num: "03. ENGINEER", desc: "Next.js + Motion Craft" },
-  { num: "04. SHIP", desc: "Fast Edge & Production" },
+  { num: "01. SCHEMA", desc: "PostgreSQL & PostGIS Design" },
+  { num: "02. API CORE", desc: "Laravel / NestJS + JWT Auth" },
+  { num: "03. INTERFACE", desc: "React, Next.js & Tailwind UI" },
+  { num: "04. SHIP", desc: "Docker, Swagger & Vercel" },
 ];
 
 export default function SkillsChapter() {
@@ -86,7 +86,7 @@ export default function SkillsChapter() {
         aria-hidden="true"
         className="pointer-events-none hidden lg:block absolute right-[6%] top-[-16px] text-[180px] xl:text-[210px] font-extrabold leading-none tracking-[-0.04em] text-[#F4F1EE]/[0.035]"
       >
-        03
+        04
       </span>
 
       {/* 8pt Grid Main Container (4-Col Mobile / 12-Col Desktop — Zoom-Proof Safe Area) */}
@@ -95,7 +95,7 @@ export default function SkillsChapter() {
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
           <div>
             <p className="text-[12px] font-bold tracking-[0.22em] text-[#F05650]">
-              03 &nbsp;/&nbsp; FULLSTACK ARSENAL
+              04 &nbsp;/&nbsp; TECH STACK &amp; LEVEL
             </p>
             <h1 className="mt-2 flex flex-wrap items-baseline gap-x-3 text-[28px] lg:text-[34px] xl:text-[38px] leading-tight">
               <span className="font-light tracking-[0.03em] text-[#F4F1EE]">
@@ -107,8 +107,8 @@ export default function SkillsChapter() {
             </h1>
           </div>
           <p className="max-w-[44ch] text-[14px] leading-[1.55] text-[#C9C1C3] lg:text-right">
-            From pixel-sharp interfaces to resilient backend APIs and cloud
-            deployments.
+            Strong backend &amp; PostGIS foundation — actively expanding across
+            Next.js, Docker, and system design.
           </p>
         </div>
 

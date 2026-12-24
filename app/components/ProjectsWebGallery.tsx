@@ -9,11 +9,12 @@ export interface ProjectPrint {
   shortTitle: string;
   fullTitle: string;
   meta: string;
-  category: "FULLSTACK" | "3D & UI" | "MOBILE";
+  category: "BACKEND & GIS" | "FULLSTACK" | "AI & GAME";
   description: string;
   tags: string[];
   image: string;
   demoUrl: string;
+  demoLabel: string;
   repoUrl: string;
 }
 
@@ -21,65 +22,99 @@ interface ProjectsWebGalleryProps {
   onNotify?: (message: string, tone?: "success" | "error") => void;
 }
 
-const FILTERS = ["ALL", "FULLSTACK", "3D & UI", "MOBILE"] as const;
+const FILTERS = ["ALL", "BACKEND & GIS", "FULLSTACK", "AI & GAME"] as const;
 type FilterType = (typeof FILTERS)[number];
 
 const PROJECTS: ProjectPrint[] = [
   {
     id: 0,
     code: "01",
-    shortTitle: "01 — WEDDING APP",
-    fullTitle: "LUXURY WEDDING APP",
-    meta: "NEXT.JS  •  SUPABASE  •  ADMIN",
-    category: "FULLSTACK",
+    shortTitle: "01 — URBAN TRIPLET",
+    fullTitle: "URBAN DIGITAL TRIPLET",
+    meta: "LARAVEL • NESTJS • POSTGIS",
+    category: "BACKEND & GIS",
     description:
-      "Mobile-first digital wedding invitation platform featuring realtime RSVP, PIN-protected admin dashboard, guest import, and WA/IG sharing.",
-    tags: ["NEXT.JS", "SUPABASE", "TAILWIND"],
-    image: "/images/proj-01-app.jpg",
-    demoUrl: "#wedding-demo",
-    repoUrl: "#wedding-code",
+      "Backend platform developed at UrbanSolv for spatial data management, geospatial analysis, JWT RBAC authorization, and documented REST APIs.",
+    tags: ["LARAVEL", "NESTJS", "POSTGIS", "PRISMA"],
+    image: "/images/proj-05-gis.jpg",
+    demoUrl: "https://github.com/emmirfahrezi/POSTGIS_learning",
+    demoLabel: "GIS EXPLORE ↗",
+    repoUrl: "https://github.com/emmirfahrezi",
   },
   {
     id: 1,
     code: "02",
     shortTitle: "02 — EMMIR PORTO",
-    fullTitle: "EMMIR PORTO",
-    meta: "NEXT.JS 16  •  FULLSTACK  •  3D UI",
-    category: "3D & UI",
+    fullTitle: "EMMIR PORTO SPIDER",
+    meta: "NEXT.JS 16 • TYPESCRIPT • 3D UI",
+    category: "FULLSTACK",
     description:
-      "Cinematic Spider-Man themed fullstack portfolio with interactive circular lens mask reveal, 3D chapter transitions, and spider-web gallery.",
+      "Cinematic Spider-Man themed interactive portfolio featuring a 60fps circular spotlight lens reveal, 3D chapter transitions, and custom design tokens.",
     tags: ["NEXT.JS 16", "TYPESCRIPT", "TAILWIND"],
     image: "/images/proj-02-porto.jpg",
-    demoUrl: "#porto-demo",
-    repoUrl: "#porto-code",
+    demoUrl: "https://emmirportospider.vercel.app",
+    demoLabel: "LIVE DEMO ↗",
+    repoUrl: "https://github.com/emmirfahrezi/emmirportospider",
   },
   {
     id: 2,
     code: "03",
-    shortTitle: "03 — CLOUD SAAS",
-    fullTitle: "CLOUD SAAS ANALYTICS",
-    meta: "TYPESCRIPT  •  POSTGRESQL  •  API",
-    category: "FULLSTACK",
+    shortTitle: "03 — TOURISM GIS",
+    fullTitle: "TOURISM INFO SYSTEM",
+    meta: "LARAVEL • POSTGIS • LEAFLET",
+    category: "BACKEND & GIS",
     description:
-      "High-throughput SaaS analytics dashboard with role-based access control, PostgreSQL telemetry pipelines, and sub-second edge caching.",
-    tags: ["TYPESCRIPT", "POSTGRESQL", "NODE.JS"],
-    image: "/images/proj-03-saas.jpg",
-    demoUrl: "#saas-demo",
-    repoUrl: "#saas-code",
+      "Interactive geospatial tourism platform featuring destination directories, Leaflet maps, spatial database queries, GeoJSON layers, and location search.",
+    tags: ["LARAVEL", "POSTGIS", "LEAFLET", "GEOJSON"],
+    image: "/images/proj-01-app.jpg",
+    demoUrl: "https://github.com/emmirfahrezi?tab=repositories",
+    demoLabel: "REPOSITORIES ↗",
+    repoUrl: "https://github.com/emmirfahrezi",
   },
   {
     id: 3,
     code: "04",
-    shortTitle: "04 — AI WORKSPACE",
-    fullTitle: "AI AGENT WORKSPACE",
-    meta: "NODE.JS  •  REALTIME  •  NEXT.JS",
-    category: "3D & UI",
+    shortTitle: "04 — KAI & POS SUITE",
+    fullTitle: "KAI DASHBOARD & POS",
+    meta: "TYPESCRIPT • LARAVEL • POSTGRES",
+    category: "FULLSTACK",
     description:
-      "Collaborative AI productivity suite with streaming tool execution, real-time document sync, and modular plugin architecture.",
-    tags: ["REACT 19", "NODE.JS", "REALTIME"],
+      "Operational dashboards and business systems including KAI Dashboard, Foodcourt POS cashier & receipt printing, and Inventory stock reporting.",
+    tags: ["TYPESCRIPT", "LARAVEL", "POSTGRESQL"],
+    image: "/images/proj-03-saas.jpg",
+    demoUrl: "https://dashboardkai-livid.vercel.app",
+    demoLabel: "LIVE DEMO ↗",
+    repoUrl: "https://github.com/emmirfahrezi/dashboar_KAI",
+  },
+  {
+    id: 4,
+    code: "05",
+    shortTitle: "05 — REST API & GO",
+    fullTitle: "REST API & FLEETX BE",
+    meta: "NESTJS • GO • EXPRESS • SWAGGER",
+    category: "BACKEND & GIS",
+    description:
+      "Reusable REST API implementations covering JWT auth, validation middleware, error handling, Swagger docs, and Go backend architecture (fleetx-BE).",
+    tags: ["NESTJS", "EXPRESS", "GO", "SWAGGER"],
     image: "/images/proj-04-ai.jpg",
-    demoUrl: "#ai-demo",
-    repoUrl: "#ai-code",
+    demoUrl: "https://servicem5be.vercel.app",
+    demoLabel: "LIVE API ↗",
+    repoUrl: "https://github.com/emmirfahrezi/fleetx-BE",
+  },
+  {
+    id: 5,
+    code: "06",
+    shortTitle: "06 — KNN ML & UNITY",
+    fullTitle: "STOCK KNN & ECO GAME",
+    meta: "PYTHON • SCIKIT-LEARN • UNITY C#",
+    category: "AI & GAME",
+    description:
+      "Stock price prediction research using K-Nearest Neighbor (Pandas, NumPy, Matplotlib) alongside a 3D Educational Ecosystem Game built with Unity & Blender.",
+    tags: ["PYTHON", "SCIKIT-LEARN", "UNITY", "C#"],
+    image: "/images/proj-06-ai-game.jpg",
+    demoUrl: "https://github.com/emmirfahrezi?tab=repositories",
+    demoLabel: "VIEW GITHUB ↗",
+    repoUrl: "https://github.com/emmirfahrezi",
   },
 ];
 
@@ -156,7 +191,7 @@ export default function ProjectsWebGallery({
         aria-hidden="true"
         className="pointer-events-none hidden lg:block absolute left-[29%] top-[-6px] text-[200px] xl:text-[220px] font-extrabold leading-none tracking-[-0.04em] text-[#F4F1EE]/[0.035]"
       >
-        04
+        05
       </span>
 
       {/* =========================================================
@@ -165,7 +200,7 @@ export default function ProjectsWebGallery({
       <div className="relative z-20 flex flex-col gap-6 px-4 pt-6 pb-28 md:hidden">
         <div>
           <p className="text-[12px] font-bold tracking-[0.22em] text-[#F05650]">
-            04 &nbsp;/&nbsp; SELECTED WORKS
+            05 &nbsp;/&nbsp; SELECTED WORKS
           </p>
           <h1 className="mt-1 text-[28px] font-extrabold leading-tight text-[#F4F1EE]">
             FEATURED PROJECTS
@@ -301,30 +336,34 @@ export default function ProjectsWebGallery({
                 ))}
               </div>
               <div className="mt-5 grid grid-cols-2 gap-3">
-                <button
-                  type="button"
+                <a
+                  href={activeProject.demoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   onClick={() =>
                     onNotify?.(
-                      `Opening live preview for ${activeProject.fullTitle}`,
+                      `Opening ${activeProject.fullTitle}`,
                       "success"
                     )
                   }
-                  className="min-h-[44px] rounded-[8px] bg-[#D93832] px-4 text-[12px] font-bold tracking-[0.12em] text-[#F4F1EE] shadow-[0_6px_18px_rgba(217,56,50,0.35)] cursor-pointer"
+                  className="inline-flex min-h-[44px] items-center justify-center rounded-[8px] bg-[#D93832] px-4 text-[12px] font-bold tracking-[0.12em] text-[#F4F1EE] shadow-[0_6px_18px_rgba(217,56,50,0.35)]"
                 >
-                  LIVE DEMO ↗
-                </button>
-                <button
-                  type="button"
+                  {activeProject.demoLabel}
+                </a>
+                <a
+                  href={activeProject.repoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   onClick={() =>
                     onNotify?.(
-                      `Repository link ready for ${activeProject.fullTitle}`,
+                      `Opening GitHub for ${activeProject.fullTitle}`,
                       "success"
                     )
                   }
-                  className="min-h-[44px] rounded-[8px] border border-white/25 bg-transparent px-4 text-[12px] font-semibold tracking-[0.12em] text-[#F4F1EE] cursor-pointer"
+                  className="inline-flex min-h-[44px] items-center justify-center rounded-[8px] border border-white/25 bg-transparent px-4 text-[12px] font-semibold tracking-[0.12em] text-[#F4F1EE]"
                 >
-                  SOURCE CODE
-                </button>
+                  GITHUB REPO
+                </a>
               </div>
             </div>
           </>
@@ -336,7 +375,7 @@ export default function ProjectsWebGallery({
          ========================================================= */}
       <section className="hidden md:flex flex-col absolute left-[256px] lg:left-[312px] xl:left-[368px] top-[24px] lg:top-[36px] xl:top-[44px] z-20 w-[330px] lg:w-[366px] xl:w-[392px]">
         <p className="text-[12px] font-bold tracking-[0.22em] text-[#F05650]">
-          04 &nbsp;/&nbsp; SELECTED WORKS
+          05 &nbsp;/&nbsp; SELECTED WORKS
         </p>
         <p className="mt-1.5 text-[28px] lg:text-[32px] font-light leading-[1.12] tracking-[0.04em] text-[#F4F1EE]">
           FEATURED
@@ -417,30 +456,34 @@ export default function ProjectsWebGallery({
 
             {/* Clear Hierarchy: 1 Solid Primary CTA + 1 Outline Secondary (44px Tall, 8px Radius) */}
             <div className="mt-6 flex items-center gap-3">
-              <button
-                type="button"
+              <a
+                href={activeProject.demoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 onClick={() =>
                   onNotify?.(
-                    `Opening live preview for ${activeProject.fullTitle}`,
+                    `Opening ${activeProject.fullTitle}`,
                     "success"
                   )
                 }
-                className="inline-flex min-h-[44px] items-center justify-center rounded-[8px] bg-[#D93832] px-5 text-[11px] font-bold tracking-[0.18em] text-[#F4F1EE] shadow-[0_6px_18px_rgba(217,56,50,0.35)] transition-all duration-200 hover:bg-[#E6453F] cursor-pointer"
+                className="inline-flex min-h-[44px] items-center justify-center rounded-[8px] bg-[#D93832] px-5 text-[11px] font-bold tracking-[0.18em] text-[#F4F1EE] shadow-[0_6px_18px_rgba(217,56,50,0.35)] transition-all duration-200 hover:bg-[#E6453F]"
               >
-                LIVE DEMO ↗
-              </button>
-              <button
-                type="button"
+                {activeProject.demoLabel}
+              </a>
+              <a
+                href={activeProject.repoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 onClick={() =>
                   onNotify?.(
-                    `Source repository ready for ${activeProject.fullTitle}`,
+                    `Opening GitHub for ${activeProject.fullTitle}`,
                     "success"
                   )
                 }
-                className="inline-flex min-h-[44px] items-center justify-center rounded-[8px] border border-white/25 bg-[#181113]/60 px-5 text-[11px] font-semibold tracking-[0.18em] text-[#F4F1EE] transition-all duration-200 hover:border-white/45 hover:bg-white/10 cursor-pointer"
+                className="inline-flex min-h-[44px] items-center justify-center rounded-[8px] border border-white/25 bg-[#181113]/60 px-5 text-[11px] font-semibold tracking-[0.18em] text-[#F4F1EE] transition-all duration-200 hover:border-white/45 hover:bg-white/10"
               >
-                SOURCE CODE
-              </button>
+                GITHUB REPO
+              </a>
             </div>
           </div>
         )}

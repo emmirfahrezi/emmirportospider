@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useState, useRef, useCallback, useEffect, type MouseEvent } from "react";
 import AboutChapter from "./AboutChapter";
+import ExperienceChapter from "./ExperienceChapter";
 import SkillsChapter from "./SkillsChapter";
 import ProjectsWebGallery from "./ProjectsWebGallery";
 
@@ -30,7 +31,7 @@ interface ToastState {
 const CHAPTERS: ChapterMeta[] = [
   {
     id: 0,
-    code: "01 / 04",
+    code: "01 / 05",
     shortCode: "01",
     label: "INTRO",
     navLabel: "INTRO",
@@ -38,13 +39,13 @@ const CHAPTERS: ChapterMeta[] = [
     mobileLabel: "INTRO",
     activeImage: "/images/card-01-spider.jpg",
     inactiveImage: "/images/card-01-spider.jpg",
-    progress: 12,
+    progress: 10,
     metaRight: "360° • 2026",
     bgCamera: { x: 0, y: 0, scale: 1.04 },
   },
   {
     id: 1,
-    code: "02 / 04",
+    code: "02 / 05",
     shortCode: "02",
     label: "ABOUT ME",
     navLabel: "ABOUT",
@@ -52,35 +53,49 @@ const CHAPTERS: ChapterMeta[] = [
     mobileLabel: "ABOUT",
     activeImage: "/images/card-02-real.jpg",
     inactiveImage: "/images/card-02-real.jpg",
-    progress: 38,
+    progress: 32,
     metaRight: "ABOUT • 2026",
     bgCamera: { x: -24, y: -12, scale: 1.1 },
   },
   {
     id: 2,
-    code: "03 / 04",
+    code: "03 / 05",
     shortCode: "03",
+    label: "EXPERIENCE",
+    navLabel: "EXPERIENCE",
+    subtitle: "Career & Leadership",
+    mobileLabel: "EXP",
+    activeImage: "/images/card-03-experience.jpg",
+    inactiveImage: "/images/card-03-experience.jpg",
+    progress: 54,
+    metaRight: "CAREER • 2026",
+    bgCamera: { x: 16, y: 12, scale: 1.12 },
+  },
+  {
+    id: 3,
+    code: "04 / 05",
+    shortCode: "04",
     label: "SKILLS & STACK",
     navLabel: "SKILLS",
-    subtitle: "Fullstack Arsenal",
+    subtitle: "Backend & Fullstack",
     mobileLabel: "SKILLS",
     activeImage: "/images/card-03-stack.jpg",
     inactiveImage: "/images/card-03-stack.jpg",
-    progress: 68,
+    progress: 76,
     metaRight: "STACK • 2026",
     bgCamera: { x: 20, y: -22, scale: 1.15 },
   },
   {
-    id: 3,
-    code: "04 / 04",
-    shortCode: "04",
+    id: 4,
+    code: "05 / 05",
+    shortCode: "05",
     label: "PROJECTS",
     navLabel: "PROJECTS",
     subtitle: "3D Web Gallery",
     mobileLabel: "WORKS",
     activeImage: "/images/card-04-projects.jpg",
     inactiveImage: "/images/card-04-projects.jpg",
-    progress: 94,
+    progress: 95,
     metaRight: "WORKS • 2026",
     bgCamera: { x: -14, y: 18, scale: 1.08 },
   },
@@ -162,13 +177,14 @@ export default function HeroPortfolio() {
     };
   }, []);
 
-  // Keyboard shortcuts: 1-4 to jump chapters
+  // Keyboard shortcuts: 1-5 to jump chapters
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "1") goToChapter(0);
       else if (e.key === "2") goToChapter(1);
       else if (e.key === "3") goToChapter(2);
       else if (e.key === "4") goToChapter(3);
+      else if (e.key === "5") goToChapter(4);
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
@@ -341,7 +357,8 @@ export default function HeroPortfolio() {
       );
     }
     if (idx === 1) return <AboutChapter parallax={parallax} />;
-    if (idx === 2) return <SkillsChapter />;
+    if (idx === 2) return <ExperienceChapter />;
+    if (idx === 3) return <SkillsChapter />;
     return <ProjectsWebGallery onNotify={notify} />;
   };
 
@@ -486,10 +503,10 @@ export default function HeroPortfolio() {
             </span>
           </button>
 
-          {/* Dead Center: 4-Chapter Numbered Editorial Nav */}
+          {/* Dead Center: 5-Chapter Numbered Editorial Nav */}
           <nav
             aria-label="Primary navigation"
-            className="hidden md:flex absolute left-1/2 top-0 h-full -translate-x-1/2 items-center gap-6 lg:gap-9"
+            className="hidden md:flex absolute left-1/2 top-0 h-full -translate-x-1/2 items-center gap-4 lg:gap-7"
           >
             {CHAPTERS.map((item, idx) => {
               const isActive = idx === activeChapterIdx;
@@ -498,7 +515,7 @@ export default function HeroPortfolio() {
                   key={item.id}
                   type="button"
                   onClick={() => goToChapter(idx)}
-                  className={`group relative flex h-full items-center gap-2 px-1 text-[13px] lg:text-[14px] tracking-[0.08em] transition-colors duration-300 cursor-pointer whitespace-nowrap ${
+                  className={`group relative flex h-full items-center gap-1.5 px-1 text-[12px] lg:text-[13px] tracking-[0.08em] transition-colors duration-300 cursor-pointer whitespace-nowrap ${
                     isActive
                       ? "font-bold text-[#F4F1EE]"
                       : "font-medium text-[#B8B0B2] hover:text-[#F4F1EE]"
@@ -568,10 +585,10 @@ export default function HeroPortfolio() {
 
       {/* 3. Main 3D Perspective Stage Body (Zoom-Proof Centered Max-1600px Container) */}
       <div className="stage-3d-viewport relative mx-auto h-[calc(100%-64px)] md:h-[calc(100%-84px)] lg:h-[calc(100%-92px)] w-full max-w-[1600px]">
-        {/* Desktop Redesigned Floating Glass 4-Card Chapter Rail (8pt Grid, 8px Radius, Numbered Pills) */}
+        {/* Desktop Floating Glass 5-Card Chapter Rail (Height-Adaptive Above Scrubber) */}
         <aside
           aria-label="Portfolio chapters"
-          className="hidden md:flex flex-col gap-2.5 absolute left-8 lg:left-12 xl:left-14 top-4 z-40 w-[198px] lg:w-[230px] xl:w-[260px]"
+          className="hidden md:flex flex-col gap-2 absolute left-8 lg:left-12 xl:left-14 top-4 z-40 w-[198px] lg:w-[230px] xl:w-[260px]"
         >
           {CHAPTERS.map((item, idx) => {
             const isActive = idx === activeChapterIdx;
@@ -580,7 +597,7 @@ export default function HeroPortfolio() {
                 key={item.id}
                 type="button"
                 onClick={() => goToChapter(idx)}
-                className={`group relative h-[clamp(78px,13.4vh,124px)] w-full overflow-hidden rounded-[8px] border text-left transition-all duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D93832] ${
+                className={`group relative h-[clamp(62px,10.5vh,98px)] w-full overflow-hidden rounded-[8px] border text-left transition-all duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D93832] ${
                   isActive
                     ? "translate-x-2 border-[#D93832] shadow-[0_12px_30px_rgba(217,56,50,0.28)]"
                     : "translate-x-0 border-white/12 bg-[#140B0D] hover:translate-x-1 hover:border-white/30"
@@ -816,12 +833,12 @@ export default function HeroPortfolio() {
         </div>
       )}
 
-      {/* 5. Mobile Bottom Chapter Navigation Dock (4-Col Grid, 44px Tall Touch Targets, 8px Gap) */}
+      {/* 5. Mobile Bottom Chapter Navigation Dock (5-Col Grid, 44px Tall Touch Targets) */}
       <nav
         aria-label="Mobile chapters"
-        className="md:hidden fixed bottom-0 inset-x-0 z-40 border-t border-white/15 bg-[#0E0708]/95 px-4 py-3 backdrop-blur-xl"
+        className="md:hidden fixed bottom-0 inset-x-0 z-40 border-t border-white/15 bg-[#0E0708]/95 px-3 py-2.5 backdrop-blur-xl"
       >
-        <div className="grid grid-cols-4 gap-2">
+        <div className="grid grid-cols-5 gap-1.5">
           {CHAPTERS.map((item, idx) => {
             const isActive = idx === activeChapterIdx;
             return (
@@ -829,14 +846,15 @@ export default function HeroPortfolio() {
                 key={item.id}
                 type="button"
                 onClick={() => goToChapter(idx)}
-                className={`flex min-h-[44px] flex-col items-center justify-center rounded-[8px] px-1 text-[10px] tracking-[0.08em] transition-colors cursor-pointer ${
+                className={`flex min-h-[44px] flex-col items-center justify-center rounded-[8px] px-1 leading-tight transition-colors cursor-pointer ${
                   isActive
                     ? "bg-[#D93832] font-bold text-[#F4F1EE] shadow-[0_4px_14px_rgba(217,56,50,0.4)]"
                     : "bg-[#181113] font-semibold text-[#C9C1C3] hover:text-[#F4F1EE]"
                 }`}
               >
-                <span>
-                  {item.shortCode} {item.mobileLabel}
+                <span className="text-[9px] opacity-80">{item.shortCode}</span>
+                <span className="text-[9.5px] tracking-[0.06em]">
+                  {item.mobileLabel}
                 </span>
               </button>
             );
@@ -930,12 +948,38 @@ export default function HeroPortfolio() {
               EMMIR FAHREZI
             </p>
             <p className="mt-1 text-[13px] text-[#C9C1C3]">
-              Fullstack Developer • Bandung
+              Backend Intern @ UrbanSolv • GDG UNPAS Co-Lead
             </p>
+            <div className="mt-4 grid grid-cols-3 gap-2">
+              <a
+                href="https://github.com/emmirfahrezi"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex min-h-[40px] items-center justify-center rounded-[8px] border border-white/15 bg-[#181113] text-[11px] font-semibold tracking-[0.08em] text-[#F4F1EE] transition-colors hover:border-[#D93832]"
+              >
+                GITHUB
+              </a>
+              <a
+                href="https://www.linkedin.com/in/emmir-fahrezi-a939b9281/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex min-h-[40px] items-center justify-center rounded-[8px] border border-white/15 bg-[#181113] text-[11px] font-semibold tracking-[0.08em] text-[#F4F1EE] transition-colors hover:border-[#D93832]"
+              >
+                LINKEDIN
+              </a>
+              <a
+                href="https://www.instagram.com/_emmir0/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex min-h-[40px] items-center justify-center rounded-[8px] border border-white/15 bg-[#181113] text-[11px] font-semibold tracking-[0.08em] text-[#F4F1EE] transition-colors hover:border-[#D93832]"
+              >
+                IG
+              </a>
+            </div>
             <button
               type="button"
               onClick={handleCopyEmail}
-              className="mt-4 flex min-h-[44px] w-full items-center justify-center gap-2 rounded-[8px] bg-[#D93832] px-4 text-[12px] font-bold tracking-[0.14em] text-[#F4F1EE] transition-colors hover:bg-[#E6453F] cursor-pointer"
+              className="mt-3 flex min-h-[44px] w-full items-center justify-center gap-2 rounded-[8px] bg-[#D93832] px-4 text-[12px] font-bold tracking-[0.14em] text-[#F4F1EE] transition-colors hover:bg-[#E6453F] cursor-pointer"
             >
               COPY CONTACT EMAIL
             </button>
