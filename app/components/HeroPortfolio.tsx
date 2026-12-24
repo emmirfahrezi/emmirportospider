@@ -1,7 +1,14 @@
 "use client";
 
 import Image from "next/image";
-import { useState, useRef, useCallback, useEffect, type MouseEvent } from "react";
+import {
+  useState,
+  useRef,
+  useCallback,
+  useEffect,
+  type MouseEvent,
+  type WheelEvent,
+} from "react";
 import AboutChapter from "./AboutChapter";
 import ExperienceChapter from "./ExperienceChapter";
 import SkillsChapter from "./SkillsChapter";
@@ -123,6 +130,7 @@ export default function HeroPortfolio() {
   const heroBoxRef = useRef<HTMLDivElement>(null);
   const exitTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const railWheelLockRef = useRef(0);
   const lensStateRef = useRef({
     targetX: 380,
     targetY: 250,
@@ -290,6 +298,22 @@ export default function HeroPortfolio() {
       setHeroHovered(true);
     }
   }, []);
+
+  const handleRailWheel = useCallback(
+    (e: WheelEvent<HTMLElement>) => {
+      e.stopPropagation();
+      const now = Date.now();
+      if (now - railWheelLockRef.current < 280) return;
+      if (Math.abs(e.deltaY) < 8) return;
+      railWheelLockRef.current = now;
+      const nextIdx =
+        e.deltaY > 0
+          ? Math.min(CHAPTERS.length - 1, activeChapterIdx + 1)
+          : Math.max(0, activeChapterIdx - 1);
+      goToChapter(nextIdx);
+    },
+    [activeChapterIdx, goToChapter]
+  );
 
   const handleTimelineClick = useCallback(
     (e: MouseEvent<HTMLDivElement>) => {
@@ -601,10 +625,11 @@ export default function HeroPortfolio() {
 
       {/* 3. Main 3D Perspective Stage Body (Zoom-Proof Centered Max-1600px Container) */}
       <div className="stage-3d-viewport relative mx-auto h-[calc(100%-64px)] md:h-[calc(100%-84px)] lg:h-[calc(100%-92px)] w-full max-w-[1600px]">
-        {/* Desktop Floating Glass 5-Card Chapter Rail (Height-Adaptive Above Scrubber) */}
+        {/* Desktop Scrollable Accordion Focus Rail (Active Expanded Large, Inactive Compact Strip) */}
         <aside
           aria-label="Portfolio chapters"
-          className="hidden md:flex flex-col gap-2 absolute left-8 lg:left-12 xl:left-14 top-4 z-40 w-[198px] lg:w-[230px] xl:w-[260px]"
+          onWheel={handleRailWheel}
+          className="hidden md:flex flex-col gap-2 absolute left-8 lg:left-12 xl:left-14 top-4 z-40 w-[204px] lg:w-[238px] xl:w-[268px] max-h-[calc(100%-96px)]"
         >
           {CHAPTERS.map((item, idx) => {
             const isActive = idx === activeChapterIdx;
@@ -613,10 +638,10 @@ export default function HeroPortfolio() {
                 key={item.id}
                 type="button"
                 onClick={() => goToChapter(idx)}
-                className={`group relative h-[clamp(62px,10.5vh,98px)] w-full overflow-hidden rounded-[8px] border text-left transition-all duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D93832] ${
+                className={`group relative w-full shrink-0 overflow-hidden rounded-[8px] border text-left transition-[height,transform,border-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D93832] ${
                   isActive
-                    ? "translate-x-2 border-[#D93832] shadow-[0_12px_30px_rgba(217,56,50,0.28)]"
-                    : "translate-x-0 border-white/12 bg-[#140B0D] hover:translate-x-1 hover:border-white/30"
+                    ? "h-[clamp(142px,23vh,206px)] translate-x-2 border-[#D93832] shadow-[0_16px_38px_rgba(217,56,50,0.3)]"
+                    : "h-[clamp(48px,7vh,64px)] translate-x-0 border-white/12 bg-[#140B0D] hover:translate-x-1 hover:border-white/30"
                 }`}
               >
                 <Image
@@ -627,55 +652,93 @@ export default function HeroPortfolio() {
                   className={`object-cover object-center transition-all duration-500 ${
                     isActive
                       ? "scale-[1.04] brightness-105"
-                      : "grayscale brightness-[0.55] group-hover:grayscale-[30%] group-hover:scale-[1.04] group-hover:brightness-[0.82]"
+                      : "grayscale brightness-[0.42] group-hover:grayscale-[25%] group-hover:scale-[1.04] group-hover:brightness-[0.72]"
                   }`}
                 />
 
-                {/* Cinematic Bottom-Left Legibility Scrim */}
+                {/* Cinematic Scrim */}
                 <div
-                  className="pointer-events-none absolute inset-0"
+                  className="pointer-events-none absolute inset-0 transition-opacity duration-500"
                   style={{
                     background: isActive
-                      ? "linear-gradient(180deg, rgba(14,7,8,0.12) 0%, rgba(14,7,8,0.32) 45%, rgba(14,7,8,0.92) 100%)"
-                      : "linear-gradient(180deg, rgba(14,7,8,0.28) 0%, rgba(14,7,8,0.5) 45%, rgba(14,7,8,0.94) 100%)",
+                      ? "linear-gradient(180deg, rgba(14,7,8,0.12) 0%, rgba(14,7,8,0.28) 42%, rgba(14,7,8,0.92) 100%)"
+                      : "linear-gradient(90deg, rgba(14,7,8,0.92) 0%, rgba(14,7,8,0.68) 58%, rgba(14,7,8,0.45) 100%)",
                   }}
                 />
 
-                {/* Top Row: Chapter Number Pill */}
-                <div className="absolute inset-x-3 top-2.5 flex items-center justify-between">
+                {isActive && (
                   <span
-                    className={`rounded-[4px] px-1.5 py-0.5 text-[9px] font-bold tracking-[0.14em] transition-colors duration-300 ${
-                      isActive
-                        ? "bg-[#D93832] text-[#F4F1EE]"
-                        : "border border-white/15 bg-[#0E0708]/75 text-[#B8B0B2] group-hover:text-[#F4F1EE]"
-                    }`}
-                  >
-                    {item.shortCode}
-                  </span>
-                </div>
+                    aria-hidden="true"
+                    className="absolute inset-x-0 top-0 h-[3px] bg-[#D93832]"
+                  />
+                )}
 
-                {/* Bottom Row: Title + Micro-Subtitle */}
-                <div className="absolute inset-x-3 bottom-2.5 flex flex-col">
-                  <span
-                    className={`text-[11px] xl:text-[12px] tracking-[0.08em] uppercase leading-tight transition-colors duration-300 ${
-                      isActive
-                        ? "font-bold text-[#F4F1EE]"
-                        : "font-semibold text-[#D6CFD1] group-hover:text-[#F4F1EE]"
-                    }`}
-                  >
-                    {item.label}
-                  </span>
-                  <span
-                    className={`mt-0.5 text-[9.5px] tracking-[0.04em] transition-colors duration-300 ${
-                      isActive ? "text-[#FF8A85]" : "text-[#A69EA0]"
-                    }`}
-                  >
-                    {item.subtitle}
-                  </span>
-                </div>
+                {isActive ? (
+                  <>
+                    {/* Expanded Active Layout: Number Pill Top-Left + Big Editorial Title Bottom */}
+                    <div className="absolute inset-x-3.5 top-3 flex items-center justify-between">
+                      <span className="rounded-[4px] bg-[#D93832] px-2 py-0.5 text-[10px] font-bold tracking-[0.14em] text-[#F4F1EE]">
+                        {item.shortCode}
+                      </span>
+                      <span className="rounded-[4px] border border-white/15 bg-[#0E0708]/70 px-1.5 py-0.5 text-[8.5px] font-bold tracking-[0.14em] text-[#F4F1EE]/85">
+                        ACTIVE
+                      </span>
+                    </div>
+
+                    <div className="absolute inset-x-3.5 bottom-3 flex flex-col">
+                      <span className="text-[13px] xl:text-[14px] font-extrabold tracking-[0.08em] uppercase leading-tight text-[#F4F1EE]">
+                        {item.label}
+                      </span>
+                      <span className="mt-1 text-[10.5px] font-medium tracking-[0.04em] text-[#FF8A85]">
+                        {item.subtitle}
+                      </span>
+                    </div>
+                  </>
+                ) : (
+                  /* Compact Collapsed Strip: Clean Single Row */
+                  <div className="relative z-10 flex h-full items-center gap-2.5 px-3">
+                    <span className="shrink-0 rounded-[4px] border border-white/15 bg-[#0E0708]/80 px-1.5 py-0.5 text-[9px] font-bold tracking-[0.14em] text-[#B8B0B2] transition-colors group-hover:border-[#D93832]/60 group-hover:text-[#F4F1EE]">
+                      {item.shortCode}
+                    </span>
+                    <span className="truncate text-[10.5px] xl:text-[11px] font-semibold tracking-[0.09em] uppercase text-[#D6CFD1] transition-colors group-hover:text-[#F4F1EE]">
+                      {item.label}
+                    </span>
+                  </div>
+                )}
               </button>
             );
           })}
+
+          {/* Subtle Scroll Hint + Up/Down Micro Controls */}
+          <div className="mt-0.5 flex items-center justify-between px-1">
+            <span className="text-[9px] font-semibold tracking-[0.18em] text-[#A69EA0]/80">
+              ↕ SCROLL CHAPTERS
+            </span>
+            <div className="flex items-center gap-1">
+              <button
+                type="button"
+                onClick={() => goToChapter(Math.max(0, activeChapterIdx - 1))}
+                disabled={activeChapterIdx === 0}
+                aria-label="Previous chapter"
+                className="flex h-7 w-7 items-center justify-center rounded-[6px] border border-white/12 bg-[#140B0D]/80 text-[11px] font-bold text-[#C9C1C3] transition-colors hover:border-[#D93832]/60 hover:text-[#F4F1EE] disabled:opacity-25 cursor-pointer disabled:cursor-default"
+              >
+                ↑
+              </button>
+              <button
+                type="button"
+                onClick={() =>
+                  goToChapter(
+                    Math.min(CHAPTERS.length - 1, activeChapterIdx + 1)
+                  )
+                }
+                disabled={activeChapterIdx === CHAPTERS.length - 1}
+                aria-label="Next chapter"
+                className="flex h-7 w-7 items-center justify-center rounded-[6px] border border-white/12 bg-[#140B0D]/80 text-[11px] font-bold text-[#C9C1C3] transition-colors hover:border-[#D93832]/60 hover:text-[#F4F1EE] disabled:opacity-25 cursor-pointer disabled:cursor-default"
+              >
+                ↓
+              </button>
+            </div>
+          </div>
         </aside>
 
         {/* Outgoing Chapter Layer */}
