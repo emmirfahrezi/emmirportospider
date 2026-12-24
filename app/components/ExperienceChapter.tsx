@@ -47,6 +47,31 @@ const EXPERIENCES: ExperienceEntry[] = [
   {
     id: 1,
     code: "02",
+    kind: "WORK",
+    period: "INTERNSHIP",
+    role: "Software Developer Intern",
+    organization: "Kodingin.id",
+    location: "Indonesia",
+    projectFocus: "Web & Application Development",
+    summary:
+      "Contributed as a software engineering intern at Kodingin.id, building client web applications, backend integrations, and production-ready features.",
+    highlights: [
+      "Developed fullstack web features, REST API integrations, and responsive UI components for client projects.",
+      "Collaborated across engineering sprints on database schemas, debugging, and code quality improvements.",
+      "Delivered clean, maintainable implementations tailored to real business and SME requirements.",
+    ],
+    stack: [
+      "LARAVEL",
+      "TYPESCRIPT",
+      "NEXT.JS",
+      "REST API",
+      "POSTGRESQL",
+      "GIT",
+    ],
+  },
+  {
+    id: 2,
+    code: "03",
     kind: "COMMUNITY",
     period: "CORE TEAM LEADERSHIP",
     role: "Co-Lead",
@@ -69,8 +94,8 @@ const EXPERIENCES: ExperienceEntry[] = [
     ],
   },
   {
-    id: 2,
-    code: "03",
+    id: 3,
+    code: "04",
     kind: "ORGANIZATION",
     period: "STUDENT ASSOCIATION",
     role: "Communication & Information (Kominfo)",
@@ -93,8 +118,8 @@ const EXPERIENCES: ExperienceEntry[] = [
     ],
   },
   {
-    id: 3,
-    code: "04",
+    id: 4,
+    code: "05",
     kind: "EDUCATION",
     period: "UNDERGRADUATE",
     role: "Informatics Engineering (Teknik Informatika)",
@@ -174,7 +199,7 @@ export default function ExperienceChapter() {
         {/* Interactive Split Dossier: Left Timeline Selector + Right Role Detail */}
         <div className="mt-3.5 xl:mt-5 grid grid-cols-1 lg:grid-cols-12 gap-3.5 xl:gap-6 items-stretch">
           {/* Left Column (5 Cols): Clean Vertical Track Selector */}
-          <div className="lg:col-span-5 flex flex-col gap-2 xl:gap-2.5">
+          <div className="lg:col-span-5 flex flex-col gap-1.5 xl:gap-2">
             {EXPERIENCES.map((item, idx) => {
               const isSelected = idx === selectedIdx;
               return (
@@ -182,7 +207,7 @@ export default function ExperienceChapter() {
                   key={item.id}
                   type="button"
                   onClick={() => setSelectedIdx(idx)}
-                  className={`group relative flex min-h-[64px] xl:min-h-[76px] w-full items-start gap-3 overflow-hidden rounded-[8px] border p-3 xl:p-4 text-left transition-all duration-300 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D93832] ${
+                  className={`group relative flex min-h-[56px] xl:min-h-[64px] w-full items-start gap-3 overflow-hidden rounded-[8px] border px-3 py-2.5 xl:px-3.5 xl:py-3 text-left transition-all duration-300 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D93832] ${
                     isSelected
                       ? "border-[#D93832]/70 bg-[#200D10]/92 shadow-[0_10px_28px_rgba(217,56,50,0.16)]"
                       : "border-white/12 bg-[#181113]/88 hover:border-white/28 hover:bg-[#1E1315]"
