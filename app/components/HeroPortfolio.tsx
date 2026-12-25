@@ -1292,7 +1292,7 @@ export default function HeroPortfolio() {
               EMMIR FAHREZI
             </p>
             <p className="mt-1 text-[13px] text-[#C9C1C3]">
-              Backend Intern @ UrbanSolv • GDG UNPAS Co-Lead
+              Fullstack Developer
             </p>
             <div className="mt-4 grid grid-cols-3 gap-2">
               <a

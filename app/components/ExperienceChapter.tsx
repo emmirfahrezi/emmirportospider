@@ -21,7 +21,7 @@ const EXPERIENCES: ExperienceEntry[] = [
     id: 0,
     code: "01",
     kind: "WORK",
-    period: "CURRENT POSITION",
+    period: "INTERNSHIP",
     role: "Backend Developer Intern",
     organization: "UrbanSolv",
     location: "Indonesia",

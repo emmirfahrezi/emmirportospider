@@ -291,10 +291,9 @@ export default function AboutChapter() {
           {/* Readable 14-15px Paragraph (line-height 1.55, <= 56ch) */}
           <p className="mt-4 max-w-[56ch] text-[14px] xl:text-[15px] font-normal leading-[1.55] text-[#C9C1C3]">
             Informatics Engineering student at Universitas Pasundan (UNPAS),
-            Bandung, and Backend Developer Intern at UrbanSolv building the
-            Urban Digital Triplet platform. Specialized in REST APIs,
-            PostgreSQL + PostGIS geospatial systems, and growing end-to-end into
-            modern Fullstack engineering.
+            Bandung, and Fullstack Developer crafting scalable web applications,
+            REST APIs, and PostgreSQL + PostGIS systems — uniting reliable
+            backend architecture with modern interactive interfaces.
           </p>
 
           {/* 3-Column Editorial Stats Strip */}
@@ -309,18 +308,18 @@ export default function AboutChapter() {
             </div>
             <div>
               <p className="text-[20px] xl:text-[24px] font-extrabold tracking-[0.02em] text-[#F05650]">
-                GIS+API
+                12+
               </p>
               <p className="mt-0.5 text-[9.5px] xl:text-[10px] font-semibold tracking-[0.14em] text-[#B8B0B2]">
-                BACKEND CORE
+                BUILT PROJECTS
               </p>
             </div>
             <div>
               <p className="text-[20px] xl:text-[24px] font-extrabold tracking-[0.02em] text-[#F4F1EE]">
-                CO-LEAD
+                FULLSTACK
               </p>
               <p className="mt-0.5 text-[9.5px] xl:text-[10px] font-semibold tracking-[0.14em] text-[#B8B0B2]">
-                GDG UNPAS
+                END-TO-END
               </p>
             </div>
           </div>
