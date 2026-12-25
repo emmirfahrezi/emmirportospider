@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 
 interface FooterChapterLink {
   id: number;
@@ -187,6 +188,16 @@ export default function PortfolioFooter({
                     </li>
                   );
                 })}
+                <li className="min-w-0 pt-1.5">
+                  <Link
+                    href="/projects"
+                    onClick={() => onClose?.()}
+                    className="inline-flex items-center gap-1.5 text-[11px] font-bold tracking-[0.12em] text-[#F05650] transition-colors hover:text-[#FF8A85]"
+                  >
+                    <span>ALL PROJECTS PAGE</span>
+                    <span aria-hidden="true">→</span>
+                  </Link>
+                </li>
               </ul>
             </div>
 

@@ -56,7 +56,7 @@ const PILLARS: Pillar[] = [
 
 const WORKFLOW_STEPS = [
   { num: "01. SCHEMA", desc: "PostgreSQL & PostGIS Design" },
-  { num: "02. API CORE", desc: "Laravel / NestJS + JWT Auth" },
+  { num: "02. API CORE", desc: "Laravel / NestJS / Go + Auth" },
   { num: "03. INTERFACE", desc: "React, Next.js & Tailwind UI" },
   { num: "04. SHIP", desc: "Docker, Swagger & Vercel" },
 ];

@@ -46,6 +46,7 @@ const PERSONAL_PHOTOS: PersonalPhoto[] = [
 const CORE_ARSENAL_ROW_1 = [
   { label: "LARAVEL", primary: true },
   { label: "NESTJS", primary: false },
+  { label: "GO / GIN", primary: false },
   { label: "POSTGRESQL", primary: false },
   { label: "POSTGIS", primary: false },
 ];
@@ -54,6 +55,7 @@ const CORE_ARSENAL_ROW_2 = [
   { label: "PRISMA ORM", primary: false },
   { label: "NEXT.JS", primary: false },
   { label: "TYPESCRIPT", primary: false },
+  { label: "MQTT & KAFKA", primary: false },
   { label: "DOCKER", primary: false },
 ];
 
@@ -358,7 +360,7 @@ export default function AboutChapter() {
           {/* Availability Status (Clean Text + Checkmark, No Glowing Dot) */}
           <div className="mt-4 inline-flex max-w-full items-center rounded-[8px] border border-[#4ADE80]/30 bg-[#0C1F14]/70 px-3 py-2">
             <span className="text-[10px] sm:text-[10.5px] xl:text-[11px] font-semibold leading-snug tracking-[0.08em] sm:tracking-[0.12em] text-[#D8F5E3]">
-              ✓ OPEN FOR BACKEND, GIS &amp; FULLSTACK COLLAB
+              ✓ OPEN FOR BACKEND &amp; FULLSTACK COLLAB
             </span>
           </div>
         </section>

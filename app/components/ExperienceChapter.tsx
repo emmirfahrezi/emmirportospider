@@ -52,13 +52,13 @@ const EXPERIENCES: ExperienceEntry[] = [
     role: "Software Developer Intern",
     organization: "Kodingin.id",
     location: "Indonesia",
-    projectFocus: "Web & Application Development",
+    projectFocus: "Laravel BE Guidelines, POS & Web Apps",
     summary:
-      "Contributed as a software engineering intern at Kodingin.id, building client web applications, backend integrations, and production-ready features.",
+      "Contributed as a software engineering intern at Kodingin.id, building cafe POS backend APIs following standardized Laravel BE Guidelines alongside client web features.",
     highlights: [
-      "Developed fullstack web features, REST API integrations, and responsive UI components for client projects.",
-      "Collaborated across engineering sprints on database schemas, debugging, and code quality improvements.",
-      "Delivered clean, maintainable implementations tailored to real business and SME requirements.",
+      "Built Cafe POS & table-ordering backend APIs adhering strictly to Kodingin.id's Laravel BE Guidelines (Controller–Service–Repository & FormRequest validation).",
+      "Collaborated across engineering sprints on relational schemas, migrations, debugging, and REST API documentation.",
+      "Delivered clean, maintainable fullstack implementations tailored to real business and SME workflows.",
     ],
     stack: [
       "LARAVEL",

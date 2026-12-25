@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import {
   useState,
   useRef,
@@ -14,6 +15,7 @@ import AboutChapter from "./AboutChapter";
 import ExperienceChapter from "./ExperienceChapter";
 import SkillsChapter from "./SkillsChapter";
 import ProjectsWebGallery from "./ProjectsWebGallery";
+import ContactServicesChapter from "./ContactServicesChapter";
 import VercelStudiosIntro from "./VercelStudiosIntro";
 import PortfolioFooter from "./PortfolioFooter";
 
@@ -41,7 +43,7 @@ interface ToastState {
 const CHAPTERS: ChapterMeta[] = [
   {
     id: 0,
-    code: "01 / 05",
+    code: "01 / 06",
     shortCode: "01",
     label: "INTRO",
     navLabel: "INTRO",
@@ -49,13 +51,13 @@ const CHAPTERS: ChapterMeta[] = [
     mobileLabel: "INTRO",
     activeImage: "/images/card-01-spider.jpg",
     inactiveImage: "/images/card-01-spider.jpg",
-    progress: 10,
+    progress: 8,
     metaRight: "360° • 2026",
     bgCamera: { x: 0, y: 0, scale: 1.04 },
   },
   {
     id: 1,
-    code: "02 / 05",
+    code: "02 / 06",
     shortCode: "02",
     label: "ABOUT ME",
     navLabel: "ABOUT",
@@ -63,13 +65,13 @@ const CHAPTERS: ChapterMeta[] = [
     mobileLabel: "ABOUT",
     activeImage: "/images/card-02-real.jpg",
     inactiveImage: "/images/card-02-real.jpg",
-    progress: 32,
+    progress: 26,
     metaRight: "ABOUT • 2026",
     bgCamera: { x: -24, y: -12, scale: 1.1 },
   },
   {
     id: 2,
-    code: "03 / 05",
+    code: "03 / 06",
     shortCode: "03",
     label: "EXPERIENCE",
     navLabel: "EXPERIENCE",
@@ -77,13 +79,13 @@ const CHAPTERS: ChapterMeta[] = [
     mobileLabel: "EXP",
     activeImage: "/images/card-03-experience.jpg",
     inactiveImage: "/images/card-03-experience.jpg",
-    progress: 54,
+    progress: 44,
     metaRight: "CAREER • 2026",
     bgCamera: { x: 16, y: 12, scale: 1.12 },
   },
   {
     id: 3,
-    code: "04 / 05",
+    code: "04 / 06",
     shortCode: "04",
     label: "SKILLS & STACK",
     navLabel: "SKILLS",
@@ -91,13 +93,13 @@ const CHAPTERS: ChapterMeta[] = [
     mobileLabel: "SKILLS",
     activeImage: "/images/card-03-stack.jpg",
     inactiveImage: "/images/card-03-stack.jpg",
-    progress: 76,
+    progress: 62,
     metaRight: "STACK • 2026",
     bgCamera: { x: 20, y: -22, scale: 1.15 },
   },
   {
     id: 4,
-    code: "05 / 05",
+    code: "05 / 06",
     shortCode: "05",
     label: "PROJECTS",
     navLabel: "PROJECTS",
@@ -105,9 +107,23 @@ const CHAPTERS: ChapterMeta[] = [
     mobileLabel: "WORKS",
     activeImage: "/images/card-04-projects.jpg",
     inactiveImage: "/images/card-04-projects.jpg",
-    progress: 95,
+    progress: 80,
     metaRight: "WORKS • 2026",
     bgCamera: { x: -14, y: 18, scale: 1.08 },
+  },
+  {
+    id: 5,
+    code: "06 / 06",
+    shortCode: "06",
+    label: "SERVICES & CONTACT",
+    navLabel: "CONTACT",
+    subtitle: "What I Build & Hire",
+    mobileLabel: "HIRE",
+    activeImage: "/images/card-01-spider.jpg",
+    inactiveImage: "/images/card-01-spider.jpg",
+    progress: 96,
+    metaRight: "COLLAB • 2026",
+    bgCamera: { x: 12, y: -14, scale: 1.09 },
   },
 ];
 
@@ -256,9 +272,15 @@ export default function HeroPortfolio() {
     };
   }, []);
 
-  // Keyboard shortcuts: 1-5 to jump chapters, Escape to close footer drawer
+  // Keyboard shortcuts: 1-6 to jump chapters, Escape to close footer drawer
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
+      if (
+        e.target instanceof HTMLInputElement ||
+        e.target instanceof HTMLTextAreaElement
+      ) {
+        return;
+      }
       if (e.key === "Escape") {
         setFooterOpen(false);
         setMenuOpen(false);
@@ -269,6 +291,7 @@ export default function HeroPortfolio() {
       else if (e.key === "3") goToChapter(2);
       else if (e.key === "4") goToChapter(3);
       else if (e.key === "5") goToChapter(4);
+      else if (e.key === "6") goToChapter(5);
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
@@ -520,7 +543,13 @@ export default function HeroPortfolio() {
     if (idx === 1) return <AboutChapter />;
     if (idx === 2) return <ExperienceChapter />;
     if (idx === 3) return <SkillsChapter />;
-    return <ProjectsWebGallery onNotify={notify} />;
+    if (idx === 4) return <ProjectsWebGallery onNotify={notify} />;
+    return (
+      <ContactServicesChapter
+        onCopyEmail={handleCopyEmail}
+        onNotify={notify}
+      />
+    );
   };
 
   const enterAnimClass =
@@ -709,7 +738,7 @@ export default function HeroPortfolio() {
           <div className="flex items-center gap-3">
             <button
               type="button"
-              onClick={handleCopyEmail}
+              onClick={() => goToChapter(5)}
               className="hidden sm:inline-flex min-h-[40px] items-center gap-2 rounded-[8px] border border-[#D93832]/55 bg-[#D93832]/12 px-4 text-[11px] font-bold tracking-[0.16em] text-[#F4F1EE] transition-all duration-300 hover:border-[#D93832] hover:bg-[#D93832] cursor-pointer"
             >
               <span>HIRE ME</span>
@@ -865,6 +894,20 @@ export default function HeroPortfolio() {
           <ProjectsWebGallery onNotify={notify} />
         </section>
 
+        {/* Mobile Section 06: SERVICES & CONTACT */}
+        <section
+          ref={(el) => {
+            mobileSectionRefs.current[5] = el;
+          }}
+          id="mobile-chapter-5"
+          className="scroll-mt-16 relative w-full border-t border-white/10"
+        >
+          <ContactServicesChapter
+            onCopyEmail={handleCopyEmail}
+            onNotify={notify}
+          />
+        </section>
+
         {/* Mobile End-Credits Footer */}
         <PortfolioFooter
           chapters={CHAPTERS}
@@ -895,8 +938,8 @@ export default function HeroPortfolio() {
                 onClick={() => goToChapter(idx)}
                 className={`group relative w-full shrink-0 overflow-hidden rounded-[8px] border text-left transition-[height,transform,border-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D93832] ${
                   isActive
-                    ? "h-[clamp(142px,23vh,206px)] translate-x-2 border-[#D93832] shadow-[0_16px_38px_rgba(217,56,50,0.3)]"
-                    : "h-[clamp(48px,7vh,64px)] translate-x-0 border-white/12 bg-[#140B0D] hover:translate-x-1 hover:border-white/30"
+                    ? "h-[clamp(124px,19vh,182px)] translate-x-2 border-[#D93832] shadow-[0_16px_38px_rgba(217,56,50,0.3)]"
+                    : "h-[clamp(42px,6vh,54px)] translate-x-0 border-white/12 bg-[#140B0D] hover:translate-x-1 hover:border-white/30"
                 }`}
               >
                 <Image
@@ -1223,12 +1266,12 @@ export default function HeroPortfolio() {
         </div>
       )}
 
-      {/* 5. Mobile Bottom Chapter Navigation Dock (5-Col Grid, 44px Tall Touch Targets) */}
+      {/* 5. Mobile Bottom Chapter Navigation Dock (6-Col Grid, 44px Tall Touch Targets) */}
       <nav
         aria-label="Mobile chapters"
-        className="md:hidden fixed bottom-0 inset-x-0 z-40 border-t border-white/15 bg-[#0E0708]/[0.97] px-3 py-2.5"
+        className="md:hidden fixed bottom-0 inset-x-0 z-40 border-t border-white/15 bg-[#0E0708]/[0.97] px-2 py-2"
       >
-        <div className="grid grid-cols-5 gap-1.5">
+        <div className="grid grid-cols-6 gap-1">
           {CHAPTERS.map((item, idx) => {
             const isActive = idx === activeChapterIdx;
             return (
@@ -1236,14 +1279,14 @@ export default function HeroPortfolio() {
                 key={item.id}
                 type="button"
                 onClick={() => goToChapter(idx)}
-                className={`flex min-h-[44px] flex-col items-center justify-center rounded-[8px] px-1 leading-tight transition-colors cursor-pointer ${
+                className={`flex min-h-[44px] flex-col items-center justify-center rounded-[8px] px-0.5 leading-tight transition-colors cursor-pointer ${
                   isActive
                     ? "bg-[#D93832] font-bold text-[#F4F1EE] shadow-[0_4px_14px_rgba(217,56,50,0.4)]"
                     : "bg-[#181113] font-semibold text-[#C9C1C3] hover:text-[#F4F1EE]"
                 }`}
               >
-                <span className="text-[9px] opacity-80">{item.shortCode}</span>
-                <span className="text-[9.5px] tracking-[0.06em]">
+                <span className="text-[8.5px] opacity-80">{item.shortCode}</span>
+                <span className="text-[8.5px] tracking-[0.04em]">
                   {item.mobileLabel}
                 </span>
               </button>
@@ -1307,8 +1350,8 @@ export default function HeroPortfolio() {
             </svg>
           </button>
 
-          <div className="flex flex-col gap-3">
-            <p className="mb-2 text-[11px] font-bold tracking-[0.22em] text-[#F05650]">
+          <div className="flex flex-col gap-2">
+            <p className="mb-1 text-[11px] font-bold tracking-[0.22em] text-[#F05650]">
               CHAPTERS
             </p>
             {CHAPTERS.map((item) => (
@@ -1319,18 +1362,29 @@ export default function HeroPortfolio() {
                   goToChapter(item.id);
                   setMenuOpen(false);
                 }}
-                className={`flex min-h-[48px] items-center gap-4 rounded-[8px] px-3 text-left text-[20px] tracking-[0.04em] transition-colors cursor-pointer ${
+                className={`flex min-h-[44px] items-center gap-4 rounded-[8px] px-3 text-left text-[17px] tracking-[0.04em] transition-colors cursor-pointer ${
                   activeChapterIdx === item.id
                     ? "bg-[#D93832]/15 font-semibold text-[#F05650]"
                     : "font-light text-[#F4F1EE] hover:bg-white/5 hover:text-[#F05650]"
                 }`}
               >
-                <span className="text-[12px] font-bold text-[#A69EA0]">
+                <span className="text-[11px] font-bold text-[#A69EA0]">
                   {item.shortCode}
                 </span>
                 <span>{item.label}</span>
               </button>
             ))}
+
+            <div className="mt-2 border-t border-white/12 pt-3">
+              <Link
+                href="/projects"
+                onClick={() => setMenuOpen(false)}
+                className="flex min-h-[44px] items-center justify-between rounded-[8px] border border-white/15 bg-[#181113] px-3.5 text-[12px] font-bold tracking-[0.14em] text-[#F4F1EE] transition-colors hover:border-[#D93832] hover:text-[#FF8A85]"
+              >
+                <span>PROJECT ARCHIVE PAGE</span>
+                <span aria-hidden="true">→</span>
+              </Link>
+            </div>
           </div>
 
           <div className="border-t border-white/15 pt-5">

@@ -8,13 +8,13 @@ interface VercelStudiosIntroProps {
 }
 
 const FLIPBOOK_PANELS = [
-  { code: "VCU // 01", title: "LARAVEL & NESTJS", accent: "#C9B94E" },
-  { code: "VCU // 02", title: "POSTGIS SPATIAL", accent: "#6C8E3E" },
-  { code: "VCU // 03", title: "URBAN DIGITAL TRIPLET", accent: "#D93832" },
+  { code: "VCU // 01", title: "LARAVEL • NESTJS • GO", accent: "#C9B94E" },
+  { code: "VCU // 02", title: "POSTGIS & MQTT IOT", accent: "#6C8E3E" },
+  { code: "VCU // 03", title: "BIMA • DRI • FLEETX", accent: "#D93832" },
   { code: "VCU // 04", title: "NEXT.JS 16 + REACT 19", accent: "#E4BE5C" },
   { code: "VCU // 05", title: "POSTGRESQL + PRISMA", accent: "#7EA446" },
-  { code: "VCU // 06", title: "DOCKER & CLOUD EDGE", accent: "#C9B94E" },
-  { code: "VCU // 07", title: "GDG ON CAMPUS UNPAS", accent: "#D93832" },
+  { code: "VCU // 06", title: "KAFKA • REDIS • DOCKER", accent: "#C9B94E" },
+  { code: "VCU // 07", title: "FULLSTACK DEVELOPER", accent: "#D93832" },
   { code: "VCU // 08", title: "EMMIR FAHREZI", accent: "#E4BE5C" },
 ];
 
