@@ -4,7 +4,7 @@ import { useState } from "react";
 
 interface SkillItem {
   name: string;
-  pct: number;
+  focus: string;
 }
 
 interface Pillar {
@@ -20,24 +20,24 @@ const PILLARS: Pillar[] = [
     id: 0,
     tag: "01  /  SERVER & API",
     title: "BACKEND",
-    subtitle: "REST APIs, JWT Auth & Scalable Services",
+    subtitle: "REST APIs, Auth & High-Throughput Services",
     skills: [
-      { name: "Laravel & PHP", pct: 80 },
-      { name: "NestJS & TypeScript", pct: 70 },
-      { name: "Node.js & Express.js", pct: 75 },
-      { name: "Software Architecture", pct: 60 },
+      { name: "Laravel & PHP", focus: "REST APIs, Sanctum, Midtrans & Clean Arch" },
+      { name: "NestJS & TypeScript", focus: "Modular Services, JWT RBAC & Swagger" },
+      { name: "Go (Gin & GORM)", focus: "Telematics, PBAC & High-Concurrency APIs" },
+      { name: "Node.js, Express & MQTT", focus: "Real-Time IoT Ingestion & Web Services" },
     ],
   },
   {
     id: 1,
     tag: "02  /  DATA & SPATIAL",
     title: "DATABASE & GIS",
-    subtitle: "Relational, ORM & Geospatial Pipelines",
+    subtitle: "Relational, Streaming & Geospatial Pipelines",
     skills: [
-      { name: "PostgreSQL & MySQL", pct: 80 },
-      { name: "Prisma ORM", pct: 80 },
-      { name: "PostGIS & GeoJSON", pct: 70 },
-      { name: "Leaflet & Spatial Query", pct: 70 },
+      { name: "PostgreSQL & MySQL", focus: "Relational Modeling, Indexing & Queries" },
+      { name: "Prisma ORM", focus: "Type-Safe Schemas, Migrations & Seeders" },
+      { name: "PostGIS & GeoJSON", focus: "RDTR Validation, SHP & Geofencing" },
+      { name: "Kafka, Redis & Leaflet", focus: "Event Streams, Caching & Interactive Maps" },
     ],
   },
   {
@@ -46,10 +46,10 @@ const PILLARS: Pillar[] = [
     title: "UI & DEVOPS",
     subtitle: "Modern Web UI, Containers & API Docs",
     skills: [
-      { name: "React & Next.js", pct: 55 },
-      { name: "Tailwind & Bootstrap", pct: 75 },
-      { name: "Docker, Linux & Git", pct: 55 },
-      { name: "Swagger, Postman & Figma", pct: 80 },
+      { name: "React & Next.js", focus: "App Router, TypeScript & Analytics UI" },
+      { name: "Tailwind CSS & UI", focus: "Responsive Design Systems & PWA" },
+      { name: "Docker, Linux & Git", focus: "Containerization & Sprint Workflows" },
+      { name: "Swagger, Postman & Figma", focus: "OpenAPI Specs, Testing & UI Handoff" },
     ],
   },
 ];
@@ -95,7 +95,7 @@ export default function SkillsChapter() {
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
           <div>
             <p className="text-[12px] font-bold tracking-[0.22em] text-[#F05650]">
-              04 &nbsp;/&nbsp; TECH STACK &amp; LEVEL
+              04 &nbsp;/&nbsp; TECH STACK &amp; CAPABILITIES
             </p>
             <h1 className="mt-2 flex flex-wrap items-baseline gap-x-3 text-[28px] lg:text-[34px] xl:text-[38px] leading-tight">
               <span className="font-light tracking-[0.03em] text-[#F4F1EE]">
@@ -152,29 +152,32 @@ export default function SkillsChapter() {
 
                 <div className="my-4 h-px w-full bg-white/12" />
 
-                <div className="flex flex-col gap-4">
+                <div className="flex flex-col gap-2.5">
                   {pillar.skills.map((skill) => (
-                    <div key={skill.name}>
-                      <div className="flex items-center justify-between text-[13px]">
+                    <div
+                      key={skill.name}
+                      className={`rounded-[6px] border px-3 py-2.5 transition-colors duration-300 ${
+                        isActive
+                          ? "border-[#D93832]/30 bg-[#0E0708]/80"
+                          : "border-white/10 bg-[#0E0708]/65"
+                      }`}
+                    >
+                      <div className="flex items-center gap-2 text-[13px]">
+                        <span
+                          aria-hidden="true"
+                          className={`text-[10px] font-bold transition-colors duration-300 ${
+                            isActive ? "text-[#F05650]" : "text-[#A69EA0]"
+                          }`}
+                        >
+                          ▸
+                        </span>
                         <span className="font-semibold tracking-[0.02em] text-[#F4F1EE]">
                           {skill.name}
                         </span>
-                        <span
-                          className={`text-[12px] font-bold transition-colors duration-300 ${
-                            isActive ? "text-[#F05650]" : "text-[#C9C1C3]"
-                          }`}
-                        >
-                          {skill.pct}%
-                        </span>
                       </div>
-                      <div className="mt-2 h-1 w-full overflow-hidden rounded-full bg-white/12">
-                        <div
-                          className={`h-full rounded-full transition-all duration-500 ease-out ${
-                            isActive ? "bg-[#D93832]" : "bg-[#D6CFD1]"
-                          }`}
-                          style={{ width: `${skill.pct}%` }}
-                        />
-                      </div>
+                      <p className="mt-0.5 pl-4 text-[11.5px] leading-[1.4] text-[#B8B0B2]">
+                        {skill.focus}
+                      </p>
                     </div>
                   ))}
                 </div>
