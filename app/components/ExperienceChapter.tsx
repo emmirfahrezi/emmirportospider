@@ -203,7 +203,6 @@ export default function ExperienceChapter() {
               key={item.id}
               className="mobile-card-cv relative overflow-hidden rounded-[8px] border border-white/14 bg-[#181113]/92 p-4"
             >
-              <span className="absolute left-0 top-0 h-[3px] w-full bg-[#D93832]" />
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="rounded-[4px] border border-[#D93832]/50 bg-[#D93832]/15 px-2 py-0.5 text-[9.5px] font-bold tracking-[0.14em] text-[#FF8A85]">
                   {item.code} &nbsp;•&nbsp; {item.kind} &nbsp;/&nbsp; {item.period}
@@ -329,8 +328,6 @@ export default function ExperienceChapter() {
             key={current.id}
             className="animate-chapter-in lg:col-span-7 relative flex flex-col justify-between overflow-hidden rounded-[8px] border border-white/14 bg-[#181113]/92 p-4 xl:p-6"
           >
-            <span className="absolute left-0 top-0 h-[3px] w-full bg-[#D93832]" />
-
             <div>
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="rounded-[4px] border border-[#D93832]/50 bg-[#D93832]/15 px-2.5 py-0.5 text-[10px] font-bold tracking-[0.16em] text-[#FF8A85]">

@@ -904,13 +904,6 @@ export default function HeroPortfolio() {
                   }}
                 />
 
-                {isActive && (
-                  <span
-                    aria-hidden="true"
-                    className="absolute inset-x-0 top-0 h-[3px] bg-[#D93832]"
-                  />
-                )}
-
                 {isActive ? (
                   <>
                     {/* Expanded Active Layout: Number Pill Top-Left + Big Editorial Title Bottom */}

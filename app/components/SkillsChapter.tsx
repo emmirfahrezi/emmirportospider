@@ -128,12 +128,6 @@ export default function SkillsChapter() {
                     : "border-white/12 bg-[#181113]/90 hover:border-white/25"
                 }`}
               >
-                <span
-                  className={`absolute left-0 top-0 h-[3px] w-full transition-colors duration-300 ${
-                    isActive ? "bg-[#D93832]" : "bg-white/20"
-                  }`}
-                />
-
                 <div className="flex items-center justify-between gap-2">
                   <p
                     className={`text-[11px] font-bold tracking-[0.2em] transition-colors duration-300 ${

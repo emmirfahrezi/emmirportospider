@@ -219,10 +219,6 @@ export default function AboutChapter() {
                       }}
                     />
 
-                    {isFront && (
-                      <span className="absolute left-0 top-0 h-[3px] w-full bg-[#D93832]" />
-                    )}
-
                     <div className="absolute inset-x-0 bottom-0 p-4 lg:p-5">
                       <p className="text-[10px] font-bold tracking-[0.18em] text-[#FF6B66]">
                         {photo.tag}

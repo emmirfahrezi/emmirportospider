@@ -519,8 +519,6 @@ export default function ProjectsWebGallery({
 
             {/* Modal Sheet */}
             <div className="animate-chapter-in relative z-10 flex max-h-[90dvh] w-full max-w-[920px] flex-col overflow-hidden rounded-[8px] border border-white/15 bg-[#140B0D] shadow-[0_28px_80px_rgba(0,0,0,0.9)]">
-              <span className="h-[3px] w-full shrink-0 bg-[#D93832]" />
-
               {/* Top Bar */}
               <div className="flex items-center justify-between gap-4 border-b border-white/12 bg-[#181113]/95 px-4 py-3.5 sm:px-6">
                 <div className="flex flex-wrap items-center gap-2 sm:gap-3">
@@ -795,8 +793,6 @@ export default function ProjectsWebGallery({
                 key={project.id}
                 className="mobile-card-cv relative overflow-hidden rounded-[8px] border border-white/14 bg-[#181113]/92 shadow-[0_14px_34px_rgba(0,0,0,0.65)]"
               >
-                <span className="block h-[3px] w-full bg-[#D93832]" />
-
                 {/* Clickable Image Preview */}
                 <button
                   type="button"
