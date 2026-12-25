@@ -75,7 +75,7 @@ export default function SkillsChapter() {
         }}
       />
       <div
-        className="pointer-events-none hidden md:block absolute left-[35%] top-[8%] h-[460px] w-[620px] rounded-full"
+        className="parallax-glow pointer-events-none hidden md:block absolute left-[35%] top-[8%] h-[460px] w-[620px] rounded-full"
         style={{
           background:
             "radial-gradient(circle, rgba(217,56,50,0.2) 0%, rgba(122,13,16,0.08) 50%, rgba(0,0,0,0) 75%)",
@@ -84,13 +84,13 @@ export default function SkillsChapter() {
 
       <span
         aria-hidden="true"
-        className="pointer-events-none hidden lg:block absolute right-[6%] top-[-16px] text-[180px] xl:text-[210px] font-extrabold leading-none tracking-[-0.04em] text-[#F4F1EE]/[0.035]"
+        className="parallax-watermark pointer-events-none hidden lg:block absolute right-[6%] top-[-16px] text-[180px] xl:text-[210px] font-extrabold leading-none tracking-[-0.04em] text-[#F4F1EE]/[0.035]"
       >
         04
       </span>
 
-      {/* 8pt Grid Main Container (4-Col Mobile / 12-Col Desktop) */}
-      <div className="relative z-20 flex w-full flex-col justify-center px-4 md:pl-[256px] lg:pl-[312px] xl:pl-[368px] md:pr-8 lg:pr-12 xl:pr-14 py-12 md:py-16 xl:py-20">
+      {/* 8pt Grid Main Container with 3D Depth Plate */}
+      <div className="cinema-plate relative z-20 flex w-full flex-col justify-center px-4 md:pl-[256px] lg:pl-[312px] xl:pl-[368px] md:pr-8 lg:pr-12 xl:pr-14 py-12 md:py-16 xl:py-20">
         {/* Header Bar */}
         <div className="css-scroll-reveal flex flex-col lg:flex-row lg:items-end justify-between gap-4">
           <div className="min-w-0">
@@ -112,17 +112,23 @@ export default function SkillsChapter() {
           </p>
         </div>
 
-        {/* 3-Column Interactive Fullstack Matrix (8px Card Radius, 16px/24px Spacing) */}
+        {/* 3-Column Interactive Fullstack Matrix (Staggered Waterfall Parallax on Desktop) */}
         <div className="mt-6 grid grid-cols-1 lg:grid-cols-3 gap-4 xl:gap-6">
-          {PILLARS.map((pillar) => {
+          {PILLARS.map((pillar, idx) => {
             const isActive = activePillar === pillar.id;
+            const staggerClass =
+              idx === 0
+                ? "parallax-stagger-0"
+                : idx === 1
+                  ? "parallax-stagger-1"
+                  : "parallax-stagger-2";
             return (
               <button
                 key={pillar.id}
                 type="button"
                 onMouseEnter={() => setActivePillar(pillar.id)}
                 onClick={() => setActivePillar(pillar.id)}
-                className={`css-scroll-reveal relative w-full min-w-0 overflow-hidden rounded-[8px] border p-4 sm:p-6 text-left transition-all duration-300 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D93832] ${
+                className={`css-scroll-reveal ${staggerClass} relative w-full min-w-0 overflow-hidden rounded-[8px] border p-4 sm:p-6 text-left transition-colors duration-300 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D93832] ${
                   isActive
                     ? "border-[#D93832]/60 bg-[#200D10]/90 shadow-[0_12px_36px_rgba(217,56,50,0.14)]"
                     : "border-white/12 bg-[#181113]/90 hover:border-white/25"

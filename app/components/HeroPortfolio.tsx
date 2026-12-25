@@ -219,13 +219,24 @@ export default function HeroPortfolio() {
       setScrollProgress(pct);
 
       const scrollMarker = scrollY + window.innerHeight * 0.36;
+      const isDesk = window.innerWidth >= 768;
+      const vh = Math.max(1, window.innerHeight - 88);
       let currentIdx = 0;
+
       for (let i = 0; i < CHAPTERS.length; i += 1) {
         const el = sectionRefs.current[i];
         if (el) {
-          const top = el.getBoundingClientRect().top + scrollY;
+          const rect = el.getBoundingClientRect();
+          const top = rect.top + scrollY;
           if (top <= scrollMarker) {
             currentIdx = i;
+          }
+          if (isDesk) {
+            const rawP = (rect.top - 88) / vh;
+            const clampedP = Math.max(-1.15, Math.min(1.15, rawP));
+            const absP = Math.min(1, Math.abs(clampedP));
+            el.style.setProperty("--chapter-p", clampedP.toFixed(4));
+            el.style.setProperty("--chapter-abs", absP.toFixed(4));
           }
         }
       }
@@ -797,10 +808,10 @@ export default function HeroPortfolio() {
             }}
           />
 
-          {/* Desktop Standing Hero with 60fps Circular Spotlight Lens Reveal */}
+          {/* Desktop Standing Hero with 60fps Circular Spotlight Lens Reveal & Depth Parallax */}
           <div
             style={{ perspective: "1300px" }}
-            className="hidden md:block pointer-events-none absolute left-1/2 -bottom-[14%] z-20 -translate-x-[56%] lg:-translate-x-[58%] xl:-translate-x-[57%] h-[112%] aspect-[3/4] max-w-[780px]"
+            className="hidden md:block parallax-hero-figure pointer-events-none absolute left-1/2 -bottom-[14%] z-20 -translate-x-[56%] lg:-translate-x-[58%] xl:-translate-x-[57%] h-[112%] aspect-[3/4] max-w-[780px]"
           >
             <div
               ref={heroBoxRef}
@@ -892,8 +903,8 @@ export default function HeroPortfolio() {
             </div>
           </div>
 
-          {/* Hero Editorial Copy (Mobile bottom stack / Desktop right column) */}
-          <div className="relative z-20 md:pointer-events-none md:absolute md:inset-y-0 md:right-10 lg:right-[4.5%] xl:right-[4.8%] flex flex-col justify-end md:justify-between w-full md:w-[360px] lg:w-[410px] xl:w-[444px]">
+          {/* Hero Editorial Copy (Mobile bottom stack / Desktop right column with Counter-Parallax) */}
+          <div className="parallax-hero-copy relative z-20 md:pointer-events-none md:absolute md:inset-y-0 md:right-10 lg:right-[4.5%] xl:right-[4.8%] flex flex-col justify-end md:justify-between w-full md:w-[360px] lg:w-[410px] xl:w-[444px]">
             <div className="css-enter css-enter-d1 md:mt-[17vh] lg:mt-[20vh] max-w-[440px]">
               <p className="text-[19px] sm:text-[26px] lg:text-[34px] xl:text-[38px] font-light leading-[1.16] tracking-[0.03em] text-[#F4F1EE]">
                 &ldquo;WITH GREAT CODE
@@ -940,7 +951,7 @@ export default function HeroPortfolio() {
             sectionRefs.current[1] = el;
           }}
           id="chapter-1"
-          className="scroll-mt-16 md:scroll-mt-[88px] relative w-full border-t border-white/10"
+          className="chapter-horizon-seam cinema-stage-perspective scroll-mt-16 md:scroll-mt-[88px] relative w-full overflow-x-clip"
         >
           <AboutChapter />
         </section>
@@ -951,7 +962,7 @@ export default function HeroPortfolio() {
             sectionRefs.current[2] = el;
           }}
           id="chapter-2"
-          className="scroll-mt-16 md:scroll-mt-[88px] relative w-full border-t border-white/10"
+          className="chapter-horizon-seam cinema-stage-perspective scroll-mt-16 md:scroll-mt-[88px] relative w-full overflow-x-clip"
         >
           <ExperienceChapter />
         </section>
@@ -962,18 +973,18 @@ export default function HeroPortfolio() {
             sectionRefs.current[3] = el;
           }}
           id="chapter-3"
-          className="scroll-mt-16 md:scroll-mt-[88px] relative w-full border-t border-white/10"
+          className="chapter-horizon-seam cinema-stage-perspective scroll-mt-16 md:scroll-mt-[88px] relative w-full overflow-x-clip"
         >
           <SkillsChapter />
         </section>
 
-        {/* SECTION 05: FEATURED PROJECTS */}
+        {/* SECTION 05: FEATURED PROJECTS (Sticky Runway — NO transform/overflow on ancestor) */}
         <section
           ref={(el) => {
             sectionRefs.current[4] = el;
           }}
           id="chapter-4"
-          className="scroll-mt-16 md:scroll-mt-[88px] relative w-full border-t border-white/10"
+          className="chapter-horizon-seam scroll-mt-16 md:scroll-mt-[88px] relative w-full"
         >
           <ProjectsWebGallery onNotify={notify} />
         </section>
@@ -984,7 +995,7 @@ export default function HeroPortfolio() {
             sectionRefs.current[5] = el;
           }}
           id="chapter-5"
-          className="scroll-mt-16 md:scroll-mt-[88px] relative w-full border-t border-white/10"
+          className="chapter-horizon-seam cinema-stage-perspective scroll-mt-16 md:scroll-mt-[88px] relative w-full overflow-x-clip"
         >
           <ContactServicesChapter
             onCopyEmail={handleCopyEmail}

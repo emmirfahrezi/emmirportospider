@@ -90,31 +90,31 @@ export default function AboutChapter() {
         }}
       />
       <div
-        className="pointer-events-none hidden md:block absolute left-[26%] top-[14%] h-[520px] w-[520px] rounded-full"
+        className="parallax-glow pointer-events-none hidden md:block absolute left-[26%] top-[14%] h-[520px] w-[520px] rounded-full"
         style={{
           background:
             "radial-gradient(circle, rgba(217,56,50,0.24) 0%, rgba(120,14,16,0.1) 48%, rgba(0,0,0,0) 72%)",
         }}
       />
 
-      {/* Giant Subtle Background Watermarks (Desktop) */}
+      {/* Giant Subtle Background Watermarks (Desktop Deep Parallax) */}
       <span
         aria-hidden="true"
-        className="pointer-events-none hidden md:block absolute left-[28.5%] top-[12px] text-[180px] xl:text-[220px] font-extrabold leading-none tracking-[-0.04em] text-[#F4F1EE]/[0.035]"
+        className="parallax-watermark pointer-events-none hidden md:block absolute left-[28.5%] top-[12px] text-[180px] xl:text-[220px] font-extrabold leading-none tracking-[-0.04em] text-[#F4F1EE]/[0.035]"
       >
         02
       </span>
       <span
         aria-hidden="true"
-        className="pointer-events-none hidden md:block absolute left-[27.5%] top-[235px] text-[88px] xl:text-[110px] font-extrabold leading-none tracking-[0.12em] text-[#D93832]/[0.055]"
+        className="parallax-watermark pointer-events-none hidden md:block absolute left-[27.5%] top-[235px] text-[88px] xl:text-[110px] font-extrabold leading-none tracking-[0.12em] text-[#D93832]/[0.055]"
       >
         ABOUT
       </span>
 
-      {/* Responsive Proximity Container (Tight, Balanced Pairing at 1280px, 1440px, 1920px+ & Mobile!) */}
-      <div className="about-proximity-layout relative z-20">
-        {/* Interactive 3D Personal Photo Card Stack (Height-Adaptive so it NEVER hits bottom timeline!) */}
-        <div className="css-scroll-reveal flex w-full md:w-auto shrink-0 flex-col items-center overflow-x-clip px-3 md:overflow-visible md:px-0">
+      {/* Responsive Proximity Container with 3D Depth Plate */}
+      <div className="cinema-plate about-proximity-layout relative z-20">
+        {/* Interactive 3D Personal Photo Card Stack */}
+        <div className="css-scroll-reveal parallax-col-left flex w-full md:w-auto shrink-0 flex-col items-center overflow-x-clip px-3 md:overflow-visible md:px-0">
           <div
             style={{ perspective: "1100px" }}
             className="relative h-[300px] w-[228px] sm:h-[360px] sm:w-[276px] md:h-[clamp(270px,48vh,432px)] md:w-auto md:aspect-[3/4]"
@@ -277,8 +277,8 @@ export default function AboutChapter() {
           </div>
         </div>
 
-        {/* Right Editorial About Dossier (8pt Grid, Compact Vertical Fit for All Zoom Levels) */}
-        <section className="css-scroll-reveal about-dossier-col relative z-20 flex min-w-0 flex-col">
+        {/* Right Editorial About Dossier (Counter-Parallax Depth) */}
+        <section className="css-scroll-reveal parallax-col-right about-dossier-col relative z-20 flex min-w-0 flex-col">
           <p className="text-[11px] xl:text-[12px] font-bold tracking-[0.22em] text-[#F05650]">
             02 &nbsp;/&nbsp; BEHIND THE MASK
           </p>

@@ -283,7 +283,7 @@ body {
 }
 
 @supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
+  @media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
     .css-scroll-reveal {
       animation: cssScrollReveal linear both;
       animation-timeline: view();
@@ -297,6 +297,100 @@ body {
   .css-enter-fade,
   .css-scroll-reveal {
     animation: none !important;
+  }
+}
+
+/* =========================================================
+   DESKTOP CINEMA SCROLL-PARALLAX & 3D DEPTH ENGINE
+   Driven by --chapter-p (-1..1) & --chapter-abs (0..1)
+   Zero React re-renders, GPU-only transforms on >= 768px
+   ========================================================= */
+.chapter-horizon-seam {
+  position: relative;
+}
+
+.chapter-horizon-seam::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(217, 56, 50, 0.48) 32%,
+    rgba(244, 241, 238, 0.22) 56%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  pointer-events: none;
+  z-index: 25;
+}
+
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .cinema-stage-perspective {
+    perspective: 1600px;
+  }
+
+  .cinema-plate {
+    transform: translate3d(0, calc(var(--chapter-p, 0) * 28px), 0)
+      scale(calc(1 - var(--chapter-abs, 0) * 0.045))
+      rotateX(calc(var(--chapter-p, 0) * 3.5deg));
+    opacity: calc(1 - var(--chapter-abs, 0) * 0.42);
+    transform-origin: center center;
+    will-change: transform, opacity;
+  }
+
+  .parallax-watermark {
+    transform: translate3d(0, calc(var(--chapter-p, 0) * -120px), 0);
+    will-change: transform;
+  }
+
+  .parallax-glow {
+    transform: translate3d(
+      calc(var(--chapter-p, 0) * 52px),
+      calc(var(--chapter-p, 0) * 90px),
+      0
+    );
+    will-change: transform;
+  }
+
+  .parallax-hero-figure {
+    transform: translate3d(0, calc(var(--chapter-p, 0) * -110px), 0)
+      scale(calc(1 - var(--chapter-abs, 0) * 0.08));
+    opacity: calc(1 - var(--chapter-abs, 0) * 0.55);
+    will-change: transform, opacity;
+  }
+
+  .parallax-hero-copy {
+    transform: translate3d(0, calc(var(--chapter-p, 0) * 65px), 0);
+    opacity: calc(1 - var(--chapter-abs, 0) * 0.65);
+    will-change: transform, opacity;
+  }
+
+  .parallax-col-left {
+    transform: translate3d(0, calc(var(--chapter-p, 0) * -32px), 0);
+    will-change: transform;
+  }
+
+  .parallax-col-right {
+    transform: translate3d(0, calc(var(--chapter-p, 0) * 26px), 0);
+    will-change: transform;
+  }
+
+  .parallax-stagger-0 {
+    transform: translate3d(0, calc(var(--chapter-p, 0) * -14px), 0);
+    will-change: transform;
+  }
+
+  .parallax-stagger-1 {
+    transform: translate3d(0, calc(var(--chapter-p, 0) * -38px), 0);
+    will-change: transform;
+  }
+
+  .parallax-stagger-2 {
+    transform: translate3d(0, calc(var(--chapter-p, 0) * -62px), 0);
+    will-change: transform;
   }
 }
 

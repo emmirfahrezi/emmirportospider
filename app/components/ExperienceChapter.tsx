@@ -158,23 +158,23 @@ export default function ExperienceChapter() {
         }}
       />
       <div
-        className="pointer-events-none hidden md:block absolute right-[18%] top-[10%] h-[480px] w-[560px] rounded-full"
+        className="parallax-glow pointer-events-none hidden md:block absolute right-[18%] top-[10%] h-[480px] w-[560px] rounded-full"
         style={{
           background:
             "radial-gradient(circle, rgba(217,56,50,0.2) 0%, rgba(122,13,16,0.08) 52%, rgba(0,0,0,0) 76%)",
         }}
       />
 
-      {/* Giant Subtle Background Watermark (Desktop) */}
+      {/* Giant Subtle Background Watermark (Desktop Deep Parallax) */}
       <span
         aria-hidden="true"
-        className="pointer-events-none hidden lg:block absolute right-[5%] top-[-16px] text-[180px] xl:text-[210px] font-extrabold leading-none tracking-[-0.04em] text-[#F4F1EE]/[0.035]"
+        className="parallax-watermark pointer-events-none hidden lg:block absolute right-[5%] top-[-16px] text-[180px] xl:text-[210px] font-extrabold leading-none tracking-[-0.04em] text-[#F4F1EE]/[0.035]"
       >
         03
       </span>
 
-      {/* Main 8pt Grid Container */}
-      <div className="relative z-20 flex w-full flex-col justify-center px-4 md:pl-[256px] lg:pl-[312px] xl:pl-[368px] md:pr-8 lg:pr-12 xl:pr-14 py-12 md:py-16 xl:py-20">
+      {/* Main 8pt Grid Container with 3D Depth Plate */}
+      <div className="cinema-plate relative z-20 flex w-full flex-col justify-center px-4 md:pl-[256px] lg:pl-[312px] xl:pl-[368px] md:pr-8 lg:pr-12 xl:pr-14 py-12 md:py-16 xl:py-20">
         {/* Header Bar */}
         <div className="css-scroll-reveal flex flex-col lg:flex-row lg:items-end justify-between gap-2.5">
           <div>
@@ -269,7 +269,7 @@ export default function ExperienceChapter() {
         {/* Desktop Interactive Split Dossier: Left Timeline Selector + Right Role Detail */}
         <div className="mt-3.5 xl:mt-5 hidden md:grid grid-cols-1 lg:grid-cols-12 gap-3.5 xl:gap-6 items-stretch">
           {/* Left Column (5 Cols): Clean Vertical Track Selector */}
-          <div className="lg:col-span-5 flex flex-col gap-1.5 xl:gap-2">
+          <div className="parallax-col-left lg:col-span-5 flex flex-col gap-1.5 xl:gap-2">
             {EXPERIENCES.map((item, idx) => {
               const isSelected = idx === selectedIdx;
               return (
@@ -326,7 +326,7 @@ export default function ExperienceChapter() {
           {/* Right Column (7 Cols): Focused Role Dossier */}
           <section
             key={current.id}
-            className="animate-chapter-in lg:col-span-7 relative flex flex-col justify-between overflow-hidden rounded-[8px] border border-white/14 bg-[#181113]/92 p-4 xl:p-6"
+            className="animate-chapter-in parallax-col-right lg:col-span-7 relative flex flex-col justify-between overflow-hidden rounded-[8px] border border-white/14 bg-[#181113]/92 p-4 xl:p-6"
           >
             <div>
               <div className="flex flex-wrap items-center justify-between gap-2">

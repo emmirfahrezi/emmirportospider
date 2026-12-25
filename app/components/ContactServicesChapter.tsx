@@ -78,22 +78,22 @@ export default function ContactServicesChapter({
         }}
       />
       <div
-        className="pointer-events-none hidden md:block absolute right-[12%] top-[12%] h-[480px] w-[540px] rounded-full"
+        className="parallax-glow pointer-events-none hidden md:block absolute right-[12%] top-[12%] h-[480px] w-[540px] rounded-full"
         style={{
           background:
             "radial-gradient(circle, rgba(217,56,50,0.2) 0%, rgba(122,13,16,0.08) 52%, rgba(0,0,0,0) 76%)",
         }}
       />
 
-      {/* Giant Watermark (Desktop) */}
+      {/* Giant Watermark (Desktop Deep Parallax) */}
       <span
         aria-hidden="true"
-        className="pointer-events-none hidden lg:block absolute right-[5%] top-[-16px] text-[180px] xl:text-[210px] font-extrabold leading-none tracking-[-0.04em] text-[#F4F1EE]/[0.035]"
+        className="parallax-watermark pointer-events-none hidden lg:block absolute right-[5%] top-[-16px] text-[180px] xl:text-[210px] font-extrabold leading-none tracking-[-0.04em] text-[#F4F1EE]/[0.035]"
       >
         06
       </span>
 
-      <div className="relative z-20 flex w-full flex-col justify-center px-4 md:pl-[256px] lg:pl-[312px] xl:pl-[368px] md:pr-8 lg:pr-12 xl:pr-14 py-12 md:py-16 xl:py-20">
+      <div className="cinema-plate relative z-20 flex w-full flex-col justify-center px-4 md:pl-[256px] lg:pl-[312px] xl:pl-[368px] md:pr-8 lg:pr-12 xl:pr-14 py-12 md:py-16 xl:py-20">
         {/* Header Bar */}
         <div className="css-scroll-reveal flex flex-col lg:flex-row lg:items-end justify-between gap-2.5">
           <div className="min-w-0">
@@ -118,7 +118,7 @@ export default function ContactServicesChapter({
         {/* Main 2-Column Split: Services (Left 7 Cols) + Interactive Brief Hub (Right 5 Cols) */}
         <div className="mt-5 grid grid-cols-1 lg:grid-cols-12 gap-4 xl:gap-5 items-stretch">
           {/* Left: 3 Concrete Service Cards */}
-          <div className="lg:col-span-7 flex flex-col gap-3">
+          <div className="parallax-col-left lg:col-span-7 flex flex-col gap-3">
             {SERVICES.map((svc) => (
               <article
                 key={svc.code}
@@ -152,7 +152,7 @@ export default function ContactServicesChapter({
           </div>
 
           {/* Right: Quick Project Brief & Direct Channels */}
-          <section className="css-scroll-reveal lg:col-span-5 flex min-w-0 flex-col justify-between rounded-[8px] border border-white/14 bg-[#181113]/92 p-4 xl:p-5">
+          <section className="css-scroll-reveal parallax-col-right lg:col-span-5 flex min-w-0 flex-col justify-between rounded-[8px] border border-white/14 bg-[#181113]/92 p-4 xl:p-5">
             <div className="min-w-0">
               <div className="flex items-center justify-between gap-2">
                 <p className="text-[10.5px] font-bold tracking-[0.2em] text-[#F05650]">
