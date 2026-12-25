@@ -119,7 +119,7 @@ export default function VercelStudiosIntro({
       />
       <div
         aria-hidden="true"
-        className="studio-film-grain pointer-events-none absolute inset-0 mix-blend-overlay"
+        className="studio-film-grain pointer-events-none absolute inset-0"
       />
 
       {/* Widescreen Cinema Letterbox Bars */}

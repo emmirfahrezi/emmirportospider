@@ -201,7 +201,7 @@ export default function ExperienceChapter() {
           {EXPERIENCES.map((item) => (
             <article
               key={item.id}
-              className="relative overflow-hidden rounded-[8px] border border-white/14 bg-[#181113]/92 p-4"
+              className="mobile-card-cv relative overflow-hidden rounded-[8px] border border-white/14 bg-[#181113]/92 p-4"
             >
               <span className="absolute left-0 top-0 h-[3px] w-full bg-[#D93832]" />
               <div className="flex flex-wrap items-center justify-between gap-2">

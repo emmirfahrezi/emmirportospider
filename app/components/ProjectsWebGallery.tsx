@@ -103,7 +103,36 @@ const PROJECTS: ProjectPrint[] = [
   {
     id: 2,
     code: "03",
-    shortTitle: "03 — KAI ANALYTICS",
+    shortTitle: "03 — FLEETX TELEMATICS",
+    fullTitle: "FLEETX — TELEMATICS & DISPATCH",
+    subtitle: "High-Throughput Go Backend, GPS Telemetry Ingestion & Multi-Tenant PBAC",
+    meta: "GO • GIN • POSTGRES/POSTGIS • KAFKA • REDIS",
+    category: "BACKEND & GIS",
+    role: "Backend Engineer",
+    year: "2026",
+    description:
+      "Industrial fleet telematics & dispatch backend (fleetx-BE) engineered in Go with PostGIS geofencing, Kafka & Redis 5,240 RPS telemetry ingestion, and multi-tenant PBAC.",
+    overview:
+      "FleetX (fleetx-BE) is an enterprise-grade Fleet Telematics & Dispatch Management backend built in Go (Gin + GORM + Swagger) with PostgreSQL/PostGIS, Apache Kafka, and Redis. Designed to monitor thousands of active vehicles in real time, enforce route geofencing, manage tenant onboarding and Permission-Based Access Control (PBAC), and sustain high-concurrency telemetry ingestion.",
+    highlights: [
+      "Engineered modular Go REST services (Gin, GORM, golang-migrate, Swagger) structured with clean handler–service–repository separation and containerized via Docker.",
+      "High-concurrency GPS telemetry ingestion pipeline using Apache Kafka & Redis sustaining 5,240 RPS across 5,095+ active fleet units with 99.6% SLA.",
+      "Built multi-tenant Super Admin backend covering Tenant Onboarding, User & PBAC Matrix, Fleet Quota enforcement, System Configuration, and Global Audit Trail.",
+      "Spatial dispatch & geofencing capabilities powered by PostgreSQL + PostGIS for real-time fleet status splits (On-Duty, Muat/Bongkar, Standby, Bengkel).",
+    ],
+    metrics: [
+      { value: "5.2K RPS", label: "KAFKA & REDIS INGESTION" },
+      { value: "GO + GIS", label: "GIN, GORM & POSTGIS" },
+      { value: "99.6% SLA", label: "MULTI-TENANT PBAC" },
+    ],
+    tags: ["GO", "GIN", "POSTGIS", "KAFKA", "REDIS", "DOCKER", "SWAGGER"],
+    image: "/images/proj-fleetx.jpg",
+    imagePosition: "top",
+  },
+  {
+    id: 3,
+    code: "04",
+    shortTitle: "04 — KAI ANALYTICS",
     fullTitle: "KAI MOBILITY ANALYTICS",
     subtitle: "12-Year Indonesian Railway Passenger Analytics & Rule Alert Dashboard",
     meta: "NEXT.JS 16 • TYPESCRIPT • BPS API • SVG CHARTS",
@@ -130,9 +159,9 @@ const PROJECTS: ProjectPrint[] = [
     imagePosition: "top",
   },
   {
-    id: 3,
-    code: "04",
-    shortTitle: "04 — POS KODINGIN.ID",
+    id: 4,
+    code: "05",
+    shortTitle: "05 — POS KODINGIN.ID",
     fullTitle: "POS KODINGIN.ID — LARAVEL BE",
     subtitle: "Cafe POS & Self-Ordering Backend Following Kodingin.id Laravel BE Guidelines",
     meta: "LARAVEL • BE GUIDELINE • REST API • POS",
@@ -159,9 +188,9 @@ const PROJECTS: ProjectPrint[] = [
     imagePosition: "left",
   },
   {
-    id: 4,
-    code: "05",
-    shortTitle: "05 — JENJI CAFFE POS",
+    id: 5,
+    code: "06",
+    shortTitle: "06 — JENJI CAFFE POS",
     fullTitle: "JENJI CAFFE POS — NESTJS",
     subtitle: "In-House Cafe POS Backend with Offline-First Sync & Granular Division RBAC",
     meta: "NESTJS 11 • PRISMA 7 • POSTGRESQL • SWAGGER",
@@ -184,12 +213,12 @@ const PROJECTS: ProjectPrint[] = [
       { value: "RBAC + PIN", label: "UNLIMITED STAFF & VOID" },
     ],
     tags: ["NESTJS", "PRISMA", "POSTGRESQL", "TYPESCRIPT", "SWAGGER", "RBAC"],
-    image: "/images/proj-03-saas.jpg",
+    image: "/images/proj-jenjicaffe-nest.jpg",
   },
   {
-    id: 5,
-    code: "06",
-    shortTitle: "06 — BPU ARAYA CATALOG",
+    id: 6,
+    code: "07",
+    shortTitle: "07 — BPU ARAYA CATALOG",
     fullTitle: "BPU ARAYA — ERP CATALOG BE",
     subtitle: "Backend Catalog & Commercial Portal API for Araya System UNPAS",
     meta: "BACKEND • ERP CATALOG • REST API • MULTI-MITRA",
@@ -216,9 +245,65 @@ const PROJECTS: ProjectPrint[] = [
     imagePosition: "top",
   },
   {
-    id: 6,
-    code: "07",
-    shortTitle: "07 — EMMIR PORTO",
+    id: 7,
+    code: "08",
+    shortTitle: "08 — HAMPERSKUE BANDUNG",
+    fullTitle: "HAMPERSKUE — BAKERY & GIFT",
+    subtitle: "Artisan Bakery & Gift Hampers Storefront with NestJS + Prisma Backend",
+    meta: "NESTJS 11 • PRISMA 7 • NEXT.JS • POSTGRESQL",
+    category: "FULLSTACK",
+    role: "Fullstack Developer",
+    year: "2026",
+    description:
+      "Fullstack artisan bakery & gift hampers e-commerce platform (hamperskue_Bandung) pairing a warm interactive storefront and WhatsApp ordering flow with a NestJS 11 + Prisma 7 backend.",
+    overview:
+      "Hamperskue Bandung is a fullstack bakery & curated gift hamper commerce platform connecting a warm editorial Next.js storefront (hampers-kue-fe) with a modular NestJS 11 + Prisma 7 + PostgreSQL backend (hamperskue_Bandung). Built with category & product catalog management, dynamic store settings, JWT role/permission guards, Swagger API docs, and instant WhatsApp Admin consultation.",
+    highlights: [
+      "Warm artisan storefront showcasing curated hamper catalogs, video previews, cart actions, user login/register, and direct WhatsApp Admin consultation.",
+      "Modular NestJS 11 + Prisma 7 + PostgreSQL backend with seeded product, category, user, and store configuration tables.",
+      "JWT Passport authentication with custom Role & Permission decorators and standardized API response DTOs.",
+      "Auto-generated Swagger documentation and class-validator request pipes ensuring reliable frontend-to-backend contracts.",
+    ],
+    metrics: [
+      { value: "NEST + NEXT", label: "FULLSTACK E-COMMERCE" },
+      { value: "PRISMA 7", label: "POSTGRESQL CATALOG" },
+      { value: "WA + CART", label: "DIRECT ORDER & CHAT" },
+    ],
+    tags: ["NESTJS", "PRISMA", "NEXT.JS", "TYPESCRIPT", "POSTGRESQL", "SWAGGER"],
+    image: "/images/proj-hamperskue.jpg",
+  },
+  {
+    id: 8,
+    code: "09",
+    shortTitle: "09 — FLEURE PARFUME",
+    fullTitle: "FLEURE PARFUME — E-COMMERCE",
+    subtitle: "Luxury Perfume Storefront with Midtrans Payment, Google OAuth & PDF Invoices",
+    meta: "LARAVEL 12 • MIDTRANS • SOCIALITE • TAILWIND V4",
+    category: "FULLSTACK",
+    role: "Fullstack Developer",
+    year: "2026",
+    description:
+      "Full-featured luxury perfume e-commerce platform (FleureParfume) built on Laravel 12 with Midtrans payment gateway, Google OAuth login, DomPDF invoices, and Sanctum REST APIs.",
+    overview:
+      "Fleure Parfume is a complete artisanal fragrance e-commerce web application built with Laravel 12, PHP 8.2, and Tailwind CSS v4. It handles end-to-end customer journeys from browsing fragrance collections and managing shopping carts to Google Socialite sign-in, Midtrans payment checkout, downloadable DomPDF order invoices, and full admin order & user management.",
+    highlights: [
+      "Integrated Midtrans PHP payment gateway (PaymentController & BuyController) supporting seamless online checkout and payment status callbacks.",
+      "Implemented multi-channel authentication with Laravel Sanctum API tokens, Google OAuth via Laravel Socialite, and password recovery flows.",
+      "Automated PDF invoice generation via Laravel DomPDF alongside Scramble auto-generated OpenAPI documentation.",
+      "Built complete Admin Dashboard managing products, categories, customer orders (AdminOrderController), user accounts, and contact inquiries.",
+    ],
+    metrics: [
+      { value: "LARAVEL 12", label: "PHP 8.2 & TAILWIND V4" },
+      { value: "MIDTRANS", label: "ONLINE PAYMENT GATEWAY" },
+      { value: "OAUTH + PDF", label: "SOCIALITE & DOMPDF" },
+    ],
+    tags: ["LARAVEL 12", "MIDTRANS", "SANCTUM", "SOCIALITE", "DOMPDF", "TAILWIND V4"],
+    image: "/images/proj-fleure.jpg",
+  },
+  {
+    id: 9,
+    code: "10",
+    shortTitle: "10 — EMMIR PORTO",
     fullTitle: "EMMIR PORTO SPIDER",
     subtitle: "Cinematic 3D Interactive Personal Portfolio",
     meta: "NEXT.JS 16 • TYPESCRIPT • 3D UI",
@@ -244,12 +329,12 @@ const PROJECTS: ProjectPrint[] = [
     image: "/images/proj-02-porto.jpg",
   },
   {
-    id: 7,
-    code: "08",
-    shortTitle: "08 — TOURISM GIS",
+    id: 10,
+    code: "11",
+    shortTitle: "11 — TOURISM GIS",
     fullTitle: "TOURISM INFO SYSTEM",
     subtitle: "Interactive Geospatial Destination Directory",
-    meta: "LARAVEL • POSTGIS • LEAFLET",
+    meta: "LARAVEL • POSTGIS • LEAFLET • GEOJSON",
     category: "BACKEND & GIS",
     role: "Fullstack & GIS Developer",
     year: "2025",
@@ -269,43 +354,15 @@ const PROJECTS: ProjectPrint[] = [
       { value: "POSTGIS", label: "PROXIMITY QUERIES" },
     ],
     tags: ["LARAVEL", "POSTGIS", "LEAFLET", "GEOJSON", "POSTGRESQL"],
-    image: "/images/proj-01-app.jpg",
+    image: "/images/proj-tourism-gis.jpg",
   },
   {
-    id: 8,
-    code: "09",
-    shortTitle: "09 — REST API & GO",
-    fullTitle: "REST API & FLEETX BE",
-    subtitle: "Reusable Backend Templates & Go Service Architecture",
-    meta: "NESTJS • GO • EXPRESS • SWAGGER",
-    category: "BACKEND & GIS",
-    role: "Backend Engineer",
-    year: "2025",
-    description:
-      "Reusable REST API implementations covering JWT auth, validation middleware, error handling, Swagger docs, and Go backend architecture (fleetx-BE).",
-    overview:
-      "Collection of production-oriented backend architectures designed for speed, maintainability, and consistent API contracts across Node.js (NestJS / Express / PPLM5) and Go (fleetx-BE), complete with automated request validation and Swagger specifications.",
-    highlights: [
-      "Modular NestJS and Express REST foundations with standardized DTO validation and error filters.",
-      "Stateless JWT authentication, permission-based access control, and protected route guards.",
-      "Go backend service (fleetx-BE) structured around clean handler-service-repository separation.",
-      "OpenAPI / Swagger documentation enabling effortless testing and frontend consumption.",
-    ],
-    metrics: [
-      { value: "MULTI-LANG", label: "NESTJS, EXPRESS & GO" },
-      { value: "JWT AUTH", label: "MIDDLEWARE & GUARDS" },
-      { value: "OPENAPI", label: "SWAGGER CONTRACTS" },
-    ],
-    tags: ["NESTJS", "EXPRESS", "GO", "SWAGGER", "JWT", "REST API"],
-    image: "/images/proj-04-ai.jpg",
-  },
-  {
-    id: 9,
-    code: "10",
-    shortTitle: "10 — KNN ML & UNITY",
+    id: 11,
+    code: "12",
+    shortTitle: "12 — KNN ML & UNITY",
     fullTitle: "STOCK KNN & ECO GAME",
     subtitle: "Applied Machine Learning & 3D Educational Game",
-    meta: "PYTHON • SCIKIT-LEARN • UNITY C#",
+    meta: "PYTHON • SCIKIT-LEARN • UNITY C# • BLENDER",
     category: "AI & GAME",
     role: "ML Researcher & 3D Game Developer",
     year: "2025",
@@ -325,7 +382,7 @@ const PROJECTS: ProjectPrint[] = [
       { value: "BLENDER", label: "CUSTOM 3D ASSETS" },
     ],
     tags: ["PYTHON", "SCIKIT-LEARN", "PANDAS", "UNITY", "C#", "BLENDER"],
-    image: "/images/proj-06-ai-game.jpg",
+    image: "/images/proj-knn-eco.jpg",
   },
 ];
 
@@ -451,7 +508,7 @@ export default function ProjectsWebGallery({
             {/* Dark Backdrop */}
             <div
               onClick={closeDetails}
-              className="absolute inset-0 bg-[#080304]/85 backdrop-blur-md"
+              className="absolute inset-0 bg-[#080304]/90 md:bg-[#080304]/82 md:backdrop-blur-sm"
             />
 
             {/* Modal Sheet */}
@@ -730,7 +787,7 @@ export default function ProjectsWebGallery({
             {visibleProjects.map((project, idx) => (
               <article
                 key={project.id}
-                className="relative overflow-hidden rounded-[8px] border border-white/14 bg-[#181113]/92 shadow-[0_14px_34px_rgba(0,0,0,0.65)]"
+                className="mobile-card-cv relative overflow-hidden rounded-[8px] border border-white/14 bg-[#181113]/92 shadow-[0_14px_34px_rgba(0,0,0,0.65)]"
               >
                 <span className="block h-[3px] w-full bg-[#D93832]" />
 
@@ -935,6 +992,7 @@ export default function ProjectsWebGallery({
           >
             {visibleProjects.map((project, idx) => {
               const offset = idx - safeIdx;
+              if (Math.abs(offset) > 3) return null;
               const isActive = offset === 0;
               const isHovered = hoveredId === project.id;
               const isLoaded = Boolean(loadedMap[project.id]);

@@ -6,6 +6,7 @@ import {
   useRef,
   useCallback,
   useEffect,
+  useSyncExternalStore,
   type MouseEvent,
   type WheelEvent,
 } from "react";
@@ -110,9 +111,28 @@ const CHAPTERS: ChapterMeta[] = [
 ];
 
 const HERO_MASKED_SRC = "/images/hero-masked.png";
-const TRANSITION_MS = 640;
+const TRANSITION_MS = 560;
+
+const subscribeDesktopQuery = (callback: () => void) => {
+  if (typeof window === "undefined") return () => {};
+  const mq = window.matchMedia("(min-width: 768px)");
+  mq.addEventListener("change", callback);
+  return () => mq.removeEventListener("change", callback);
+};
+
+const getDesktopSnapshot = () =>
+  typeof window !== "undefined"
+    ? window.matchMedia("(min-width: 768px)").matches
+    : true;
+
+const getDesktopServerSnapshot = () => true;
 
 export default function HeroPortfolio() {
+  const isDesktop = useSyncExternalStore(
+    subscribeDesktopQuery,
+    getDesktopSnapshot,
+    getDesktopServerSnapshot
+  );
   const [activeChapterIdx, setActiveChapterIdx] = useState(0);
   const [exitingChapterIdx, setExitingChapterIdx] = useState<number | null>(
     null
@@ -121,7 +141,6 @@ export default function HeroPortfolio() {
   const [transitionTick, setTransitionTick] = useState(0);
   const [menuOpen, setMenuOpen] = useState(false);
   const [heroHovered, setHeroHovered] = useState(false);
-  const [parallax, setParallax] = useState({ x: 0, y: 0 });
   const [toast, setToast] = useState<ToastState | null>(null);
   const [showStudioIntro, setShowStudioIntro] = useState(true);
   const [studioIntroRunId, setStudioIntroRunId] = useState(0);
@@ -132,6 +151,8 @@ export default function HeroPortfolio() {
   const exitTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const railWheelLockRef = useRef(0);
+  const parallaxRafRef = useRef(0);
+  const lensRafRef = useRef(0);
   const lensStateRef = useRef({
     targetX: 380,
     targetY: 250,
@@ -195,9 +216,9 @@ export default function HeroPortfolio() {
 
   // Sync active mobile bottom-dock tab while scrolling vertically through all 5 sections (native window scroll)
   useEffect(() => {
+    if (isDesktop) return;
     let rafId = 0;
     const updateActiveOnScroll = () => {
-      if (window.innerWidth >= 768) return;
       const scrollMarker = window.scrollY + window.innerHeight * 0.35;
       let currentIdx = 0;
       for (let i = 0; i < CHAPTERS.length; i += 1) {
@@ -222,12 +243,14 @@ export default function HeroPortfolio() {
       window.removeEventListener("scroll", onScroll);
       if (rafId) cancelAnimationFrame(rafId);
     };
-  }, []);
+  }, [isDesktop]);
 
   useEffect(() => {
     return () => {
       if (exitTimerRef.current) clearTimeout(exitTimerRef.current);
       if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+      if (parallaxRafRef.current) cancelAnimationFrame(parallaxRafRef.current);
+      if (lensRafRef.current) cancelAnimationFrame(lensRafRef.current);
     };
   }, []);
 
@@ -244,15 +267,25 @@ export default function HeroPortfolio() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [goToChapter]);
 
-  // Smooth 60fps lerp for Chapter 01 circular spotlight lens reveal
-  useEffect(() => {
-    if (activeChapterIdx !== 0 && exitingChapterIdx !== 0) return;
-    let rafId = 0;
+  // On-demand 60fps lerp for Chapter 01 circular spotlight lens reveal (stops automatically when settled)
+  const startLensLoop = useCallback(() => {
+    if (lensRafRef.current) return;
     const tick = () => {
       const s = lensStateRef.current;
       s.currentX += (s.targetX - s.currentX) * 0.18;
       s.currentY += (s.targetY - s.currentY) * 0.18;
-      s.currentR += (s.targetR - s.currentR) * 0.14;
+      s.currentR += (s.targetR - s.currentR) * 0.16;
+
+      const settled =
+        Math.abs(s.targetX - s.currentX) < 0.2 &&
+        Math.abs(s.targetY - s.currentY) < 0.2 &&
+        Math.abs(s.targetR - s.currentR) < 0.2;
+
+      if (settled) {
+        s.currentX = s.targetX;
+        s.currentY = s.targetY;
+        s.currentR = s.targetR;
+      }
 
       if (heroBoxRef.current) {
         heroBoxRef.current.style.setProperty(
@@ -273,74 +306,112 @@ export default function HeroPortfolio() {
           ringOpacity.toFixed(3)
         );
       }
-      rafId = requestAnimationFrame(tick);
-    };
-    rafId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(rafId);
-  }, [activeChapterIdx, exitingChapterIdx]);
 
-  const handleStageMouseMove = useCallback((e: MouseEvent<HTMLElement>) => {
-    if (!stageRef.current) return;
-    const rect = stageRef.current.getBoundingClientRect();
-    const nx = (e.clientX - rect.left) / rect.width - 0.5;
-    const ny = (e.clientY - rect.top) / rect.height - 0.5;
-    setParallax({ x: nx, y: ny });
+      if (!settled) {
+        lensRafRef.current = requestAnimationFrame(tick);
+      } else {
+        lensRafRef.current = 0;
+      }
+    };
+    lensRafRef.current = requestAnimationFrame(tick);
   }, []);
+
+  // Zero-re-render CSS custom property parallax on desktop mousemove
+  const handleStageMouseMove = useCallback(
+    (e: MouseEvent<HTMLElement>) => {
+      if (!isDesktop || !stageRef.current) return;
+      const clientX = e.clientX;
+      const clientY = e.clientY;
+      if (parallaxRafRef.current) return;
+      parallaxRafRef.current = requestAnimationFrame(() => {
+        parallaxRafRef.current = 0;
+        const el = stageRef.current;
+        if (!el) return;
+        const rect = el.getBoundingClientRect();
+        const nx = (clientX - rect.left) / rect.width - 0.5;
+        const ny = (clientY - rect.top) / rect.height - 0.5;
+        el.style.setProperty("--px", nx.toFixed(4));
+        el.style.setProperty("--py", ny.toFixed(4));
+      });
+    },
+    [isDesktop]
+  );
 
   const handleStageMouseLeave = useCallback(() => {
-    setParallax({ x: 0, y: 0 });
+    if (!stageRef.current) return;
+    stageRef.current.style.setProperty("--px", "0");
+    stageRef.current.style.setProperty("--py", "0");
   }, []);
 
-  const handleHeroMouseEnter = useCallback((e: MouseEvent<HTMLDivElement>) => {
-    const rect = (heroBoxRef.current ?? e.currentTarget).getBoundingClientRect();
-    const px = e.clientX - rect.left;
-    const py = e.clientY - rect.top;
-    const s = lensStateRef.current;
-    s.targetX = px;
-    s.targetY = py;
-    if (s.currentR < 2) {
-      s.currentX = px;
-      s.currentY = py;
-    }
-    s.targetR = 148;
-    s.active = true;
-    setHeroHovered(true);
-  }, []);
-
-  const handleHeroMouseMove = useCallback((e: MouseEvent<HTMLDivElement>) => {
-    const rect = (heroBoxRef.current ?? e.currentTarget).getBoundingClientRect();
-    const s = lensStateRef.current;
-    s.targetX = e.clientX - rect.left;
-    s.targetY = e.clientY - rect.top;
-    if (!s.active) {
+  const handleHeroMouseEnter = useCallback(
+    (e: MouseEvent<HTMLDivElement>) => {
+      const rect = (
+        heroBoxRef.current ?? e.currentTarget
+      ).getBoundingClientRect();
+      const px = e.clientX - rect.left;
+      const py = e.clientY - rect.top;
+      const s = lensStateRef.current;
+      s.targetX = px;
+      s.targetY = py;
+      if (s.currentR < 2) {
+        s.currentX = px;
+        s.currentY = py;
+      }
       s.targetR = 148;
       s.active = true;
       setHeroHovered(true);
-    }
-  }, []);
+      startLensLoop();
+    },
+    [startLensLoop]
+  );
+
+  const handleHeroMouseMove = useCallback(
+    (e: MouseEvent<HTMLDivElement>) => {
+      const rect = (
+        heroBoxRef.current ?? e.currentTarget
+      ).getBoundingClientRect();
+      const s = lensStateRef.current;
+      s.targetX = e.clientX - rect.left;
+      s.targetY = e.clientY - rect.top;
+      if (!s.active) {
+        s.targetR = 148;
+        s.active = true;
+        setHeroHovered(true);
+      }
+      startLensLoop();
+    },
+    [startLensLoop]
+  );
 
   const handleHeroMouseLeave = useCallback(() => {
     const s = lensStateRef.current;
     s.targetR = 0;
     s.active = false;
     setHeroHovered(false);
-  }, []);
+    startLensLoop();
+  }, [startLensLoop]);
 
-  const handleHeroClick = useCallback((e: MouseEvent<HTMLDivElement>) => {
-    const rect = (heroBoxRef.current ?? e.currentTarget).getBoundingClientRect();
-    const s = lensStateRef.current;
-    if (s.targetR > 10) {
-      s.targetR = 0;
-      s.active = false;
-      setHeroHovered(false);
-    } else {
-      s.targetX = e.clientX - rect.left;
-      s.targetY = e.clientY - rect.top;
-      s.targetR = 135;
-      s.active = true;
-      setHeroHovered(true);
-    }
-  }, []);
+  const handleHeroClick = useCallback(
+    (e: MouseEvent<HTMLDivElement>) => {
+      const rect = (
+        heroBoxRef.current ?? e.currentTarget
+      ).getBoundingClientRect();
+      const s = lensStateRef.current;
+      if (s.targetR > 10) {
+        s.targetR = 0;
+        s.active = false;
+        setHeroHovered(false);
+      } else {
+        s.targetX = e.clientX - rect.left;
+        s.targetY = e.clientY - rect.top;
+        s.targetR = 135;
+        s.active = true;
+        setHeroHovered(true);
+      }
+      startLensLoop();
+    },
+    [startLensLoop]
+  );
 
   const handleRailWheel = useCallback(
     (e: WheelEvent<HTMLElement>) => {
@@ -439,7 +510,7 @@ export default function HeroPortfolio() {
         </section>
       );
     }
-    if (idx === 1) return <AboutChapter parallax={parallax} />;
+    if (idx === 1) return <AboutChapter />;
     if (idx === 2) return <ExperienceChapter />;
     if (idx === 3) return <SkillsChapter />;
     return <ProjectsWebGallery onNotify={notify} />;
@@ -471,13 +542,9 @@ export default function HeroPortfolio() {
         className="pointer-events-none fixed inset-0 overflow-hidden md:absolute"
       >
         <div
-          className="pointer-events-none absolute -inset-8 transition-transform duration-[950ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
+          className="pointer-events-none absolute -inset-8 transition-transform duration-700 ease-out"
           style={{
-            transform: `translate3d(${
-              chapter.bgCamera.x + parallax.x * -18
-            }px, ${chapter.bgCamera.y + parallax.y * -14}px, 0) scale(${
-              chapter.bgCamera.scale
-            })`,
+            transform: `translate3d(calc(${chapter.bgCamera.x}px + var(--px, 0) * -18px), calc(${chapter.bgCamera.y}px + var(--py, 0) * -14px), 0) scale(${chapter.bgCamera.scale})`,
             background:
               "radial-gradient(ellipse 95% 85% at 50% 45%, #1A0A0D 0%, #100608 48%, #090405 100%)",
           }}
@@ -511,14 +578,14 @@ export default function HeroPortfolio() {
           />
         </div>
 
-        {/* Subtle Architectural Micro-Dot Grid & Organic Cinema Film Grain */}
+        {/* Subtle Architectural Micro-Dot Grid */}
         <div
           aria-hidden="true"
           className="studio-dot-grid pointer-events-none absolute inset-0"
         />
         <div
           aria-hidden="true"
-          className="studio-film-grain pointer-events-none absolute inset-0 mix-blend-overlay"
+          className="studio-film-grain pointer-events-none hidden md:block absolute inset-0"
         />
 
         {/* Volumetric Crimson Light-Sweep Flash on Chapter Switch */}
@@ -556,7 +623,7 @@ export default function HeroPortfolio() {
       </div>
 
       {/* 2. Redesigned Top Navigation Bar (Sticky on Mobile, Relative on Desktop) */}
-      <header className="sticky top-0 z-30 md:relative md:z-20 w-full border-b border-white/20 bg-[#0E0708]/85 md:bg-[#0E0708]/45 backdrop-blur-md">
+      <header className="sticky top-0 z-30 md:relative md:z-20 w-full border-b border-white/20 bg-[#0E0708]/95 md:bg-[#0E0708]/55 md:backdrop-blur-sm">
         <div className="relative mx-auto flex h-16 md:h-[84px] lg:h-[92px] w-full max-w-[1600px] items-center justify-between px-4 md:px-8 lg:px-12 xl:px-14">
           {/* Left: Custom Geometric "E" Monogram Brand */}
           <button
@@ -671,7 +738,8 @@ export default function HeroPortfolio() {
         </div>
       </header>
 
-      {/* 3A. MOBILE VERTICAL SCROLLABLE PORTFOLIO (< md): Native Window Scroll Through All 5 Chapters */}
+      {/* 3A. MOBILE VERTICAL SCROLLABLE PORTFOLIO (< md): Mounted ONLY on Mobile */}
+      {!isDesktop && (
       <div className="md:hidden relative z-20 w-full">
         {/* Mobile Section 01: INTRO HERO */}
         <section
@@ -754,7 +822,7 @@ export default function HeroPortfolio() {
           id="mobile-chapter-1"
           className="scroll-mt-16 relative w-full border-t border-white/10"
         >
-          <AboutChapter parallax={{ x: 0, y: 0 }} />
+          <AboutChapter />
         </section>
 
         {/* Mobile Section 03: EXPERIENCE */}
@@ -790,8 +858,10 @@ export default function HeroPortfolio() {
           <ProjectsWebGallery onNotify={notify} />
         </section>
       </div>
+      )}
 
-      {/* 3B. DESKTOP 3D Perspective Stage Body (>= md, Zoom-Proof Centered Max-1600px Container) */}
+      {/* 3B. DESKTOP 3D Perspective Stage Body (>= md): Mounted ONLY on Desktop */}
+      {isDesktop && (
       <div className="hidden md:block stage-3d-viewport relative mx-auto h-[calc(100%-84px)] lg:h-[calc(100%-92px)] w-full max-w-[1600px]">
         {/* Desktop Scrollable Accordion Focus Rail (Active Expanded Large, Inactive Compact Strip) */}
         <aside
@@ -985,9 +1055,10 @@ export default function HeroPortfolio() {
           </div>
         </footer>
       </div>
+      )}
 
-      {/* 4. CHAPTER 01 Standing Foreground Hero (Desktop Only — Visual z-30 over navbar divider, pointer hitbox cleanly below navbar!) */}
-      {showStandingHero && (
+      {/* 4. CHAPTER 01 Standing Foreground Hero (Desktop Only — Mounted ONLY on Desktop) */}
+      {isDesktop && showStandingHero && (
         <div
           style={{ perspective: "1300px" }}
           className="hidden md:block pointer-events-none absolute left-1/2 -bottom-[15%] z-30 -translate-x-[56%] lg:-translate-x-[58%] xl:-translate-x-[57%] h-[112%] aspect-[3/4] max-w-[780px]"
@@ -1018,33 +1089,21 @@ export default function HeroPortfolio() {
                 onMouseMove={handleHeroMouseMove}
                 onClick={handleHeroClick}
                 aria-label="Hover to reveal face beneath Spider-Man mask"
-                className="hidden md:block pointer-events-auto absolute inset-x-[15%] top-[92px] bottom-[22%] z-30 cursor-crosshair"
+                className="pointer-events-auto absolute inset-x-[15%] top-[92px] bottom-[22%] z-30 cursor-crosshair"
               />
             )}
             <div
-              className="relative h-full w-full transition-transform duration-500 ease-out will-change-transform"
+              className="relative h-full w-full transition-transform duration-300 ease-out"
               style={{
-                transform: `translate3d(${parallax.x * 16}px, ${
-                  parallax.y * 10
-                }px, 0) scale(${heroHovered ? 1.018 : 1})`,
+                transform: `translate3d(calc(var(--px, 0) * 16px), calc(var(--py, 0) * 10px), 0) scale(${
+                  heroHovered ? 1.018 : 1
+                })`,
               }}
             >
               <div className="hero-float relative h-full w-full">
-                {/* MOBILE (< md): Directly Show Unmasked Real Portrait (No Mask on Mobile!) */}
-                <div className="md:hidden pointer-events-none absolute inset-0">
-                  <Image
-                    src="/images/hero-unmasked.png"
-                    alt="Emmir Fahrezi portrait in red and black Spider-Man suit"
-                    fill
-                    priority
-                    sizes="90vw"
-                    className="object-contain object-bottom brightness-105 contrast-[1.03] drop-shadow-[0_12px_40px_rgba(0,0,0,0.78)]"
-                  />
-                </div>
-
                 {/* DESKTOP (>= md): Masked Base + 60fps Circular Spotlight Reveal Layer */}
                 <div
-                  className="hidden md:block pointer-events-none absolute inset-0"
+                  className="pointer-events-none absolute inset-0"
                   style={{
                     maskImage:
                       "radial-gradient(circle var(--mr) at var(--mx) var(--my), transparent 58%, rgba(0,0,0,0.35) 80%, #000 100%)",
@@ -1063,7 +1122,7 @@ export default function HeroPortfolio() {
                 </div>
 
                 <div
-                  className="hidden md:block pointer-events-none absolute inset-0"
+                  className="pointer-events-none absolute inset-0"
                   style={{
                     maskImage:
                       "radial-gradient(circle var(--mr) at var(--mx) var(--my), #000 58%, rgba(0,0,0,0.65) 80%, transparent 100%)",
@@ -1105,7 +1164,7 @@ export default function HeroPortfolio() {
       {/* 5. Mobile Bottom Chapter Navigation Dock (5-Col Grid, 44px Tall Touch Targets) */}
       <nav
         aria-label="Mobile chapters"
-        className="md:hidden fixed bottom-0 inset-x-0 z-40 border-t border-white/15 bg-[#0E0708]/95 px-3 py-2.5 backdrop-blur-xl"
+        className="md:hidden fixed bottom-0 inset-x-0 z-40 border-t border-white/15 bg-[#0E0708]/[0.97] px-3 py-2.5"
       >
         <div className="grid grid-cols-5 gap-1.5">
           {CHAPTERS.map((item, idx) => {
@@ -1160,10 +1219,10 @@ export default function HeroPortfolio() {
       >
         <div
           onClick={() => setMenuOpen(false)}
-          className="absolute inset-0 bg-black/70 backdrop-blur-sm"
+          className="absolute inset-0 bg-black/75 md:backdrop-blur-sm"
         />
         <div
-          className={`absolute right-0 top-0 flex h-full w-full max-w-[360px] flex-col justify-between border-l border-white/15 bg-[#140B0D]/95 p-8 pt-24 backdrop-blur-xl transition-transform duration-500 ease-out ${
+          className={`absolute right-0 top-0 flex h-full w-full max-w-[360px] flex-col justify-between border-l border-white/15 bg-[#140B0D]/[0.97] p-8 pt-24 transition-transform duration-300 ease-out ${
             menuOpen ? "translate-x-0" : "translate-x-full"
           }`}
         >

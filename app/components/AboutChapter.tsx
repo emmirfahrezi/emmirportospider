@@ -3,10 +3,6 @@
 import Image from "next/image";
 import { useState, useCallback } from "react";
 
-interface AboutChapterProps {
-  parallax: { x: number; y: number };
-}
-
 interface PersonalPhoto {
   id: number;
   src: string;
@@ -61,7 +57,7 @@ const CORE_ARSENAL_ROW_2 = [
   { label: "DOCKER", primary: false },
 ];
 
-export default function AboutChapter({ parallax }: AboutChapterProps) {
+export default function AboutChapter() {
   const [photoIdx, setPhotoIdx] = useState(0);
   const [loadedMap, setLoadedMap] = useState<Record<number, boolean>>({});
   const [errorMap, setErrorMap] = useState<Record<number, boolean>>({});
@@ -122,12 +118,11 @@ export default function AboutChapter({ parallax }: AboutChapterProps) {
             className="relative h-[330px] w-[254px] sm:h-[360px] sm:w-[276px] md:h-[clamp(270px,48vh,432px)] md:w-auto md:aspect-[3/4]"
           >
             <div
-              className="relative h-full w-full transition-transform duration-500 ease-out will-change-transform"
+              className="relative h-full w-full transition-transform duration-300 ease-out"
               style={{
                 transformStyle: "preserve-3d",
-                transform: `rotateY(${parallax.x * 10}deg) rotateX(${
-                  parallax.y * -8
-                }deg)`,
+                transform:
+                  "rotateY(calc(var(--px, 0) * 10deg)) rotateX(calc(var(--py, 0) * -8deg))",
               }}
             >
               {PERSONAL_PHOTOS.map((photo, idx) => {

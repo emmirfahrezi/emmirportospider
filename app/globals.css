@@ -88,13 +88,11 @@ body {
 @keyframes chapterEnterForward {
   0% {
     opacity: 0;
-    filter: blur(10px) brightness(0.85);
-    transform: translate3d(0, 56px, -160px) rotateX(-9deg) rotateY(4deg)
-      scale(0.94);
+    transform: translate3d(0, 48px, -140px) rotateX(-8deg) rotateY(3.5deg)
+      scale(0.95);
   }
   100% {
     opacity: 1;
-    filter: blur(0px) brightness(1);
     transform: translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg) scale(1);
   }
 }
@@ -102,27 +100,23 @@ body {
 @keyframes chapterExitForward {
   0% {
     opacity: 1;
-    filter: blur(0px) brightness(1);
     transform: translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg) scale(1);
   }
   100% {
     opacity: 0;
-    filter: blur(12px) brightness(0.65);
-    transform: translate3d(0, -52px, -210px) rotateX(10deg) rotateY(-4deg)
-      scale(0.9);
+    transform: translate3d(0, -44px, -180px) rotateX(8deg) rotateY(-3.5deg)
+      scale(0.92);
   }
 }
 
 @keyframes chapterEnterBackward {
   0% {
     opacity: 0;
-    filter: blur(10px) brightness(0.85);
-    transform: translate3d(0, -56px, -160px) rotateX(9deg) rotateY(-4deg)
-      scale(0.94);
+    transform: translate3d(0, -48px, -140px) rotateX(8deg) rotateY(-3.5deg)
+      scale(0.95);
   }
   100% {
     opacity: 1;
-    filter: blur(0px) brightness(1);
     transform: translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg) scale(1);
   }
 }
@@ -130,26 +124,22 @@ body {
 @keyframes chapterExitBackward {
   0% {
     opacity: 1;
-    filter: blur(0px) brightness(1);
     transform: translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg) scale(1);
   }
   100% {
     opacity: 0;
-    filter: blur(12px) brightness(0.65);
-    transform: translate3d(0, 52px, 110px) rotateX(-9deg) rotateY(4deg)
-      scale(1.06);
+    transform: translate3d(0, 44px, 90px) rotateX(-8deg) rotateY(3.5deg)
+      scale(1.04);
   }
 }
 
 @keyframes hero3DEnter {
   0% {
     opacity: 0;
-    filter: blur(12px) brightness(0.75);
-    transform: translate3d(0, 68px, -120px) rotateY(-10deg) scale(0.92);
+    transform: translate3d(0, 56px, -100px) rotateY(-8deg) scale(0.94);
   }
   100% {
     opacity: 1;
-    filter: blur(0px) brightness(1);
     transform: translate3d(0, 0, 0) rotateY(0deg) scale(1);
   }
 }
@@ -157,13 +147,11 @@ body {
 @keyframes hero3DExit {
   0% {
     opacity: 1;
-    filter: blur(0px) brightness(1);
     transform: translate3d(0, 0, 0) rotateY(0deg) scale(1);
   }
   100% {
     opacity: 0;
-    filter: blur(14px) brightness(0.6);
-    transform: translate3d(-44px, -48px, -180px) rotateY(12deg) scale(0.88);
+    transform: translate3d(-36px, -40px, -150px) rotateY(10deg) scale(0.9);
   }
 }
 
@@ -182,33 +170,33 @@ body {
 }
 
 .chapter-enter-forward {
-  animation: chapterEnterForward 720ms cubic-bezier(0.19, 1, 0.22, 1) forwards;
-  will-change: transform, opacity, filter;
+  animation: chapterEnterForward 600ms cubic-bezier(0.19, 1, 0.22, 1) forwards;
+  will-change: transform, opacity;
 }
 
 .chapter-exit-forward {
-  animation: chapterExitForward 580ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
-  will-change: transform, opacity, filter;
+  animation: chapterExitForward 480ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  will-change: transform, opacity;
 }
 
 .chapter-enter-backward {
-  animation: chapterEnterBackward 720ms cubic-bezier(0.19, 1, 0.22, 1) forwards;
-  will-change: transform, opacity, filter;
+  animation: chapterEnterBackward 600ms cubic-bezier(0.19, 1, 0.22, 1) forwards;
+  will-change: transform, opacity;
 }
 
 .chapter-exit-backward {
-  animation: chapterExitBackward 580ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
-  will-change: transform, opacity, filter;
+  animation: chapterExitBackward 480ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  will-change: transform, opacity;
 }
 
 .hero-3d-enter {
-  animation: hero3DEnter 780ms cubic-bezier(0.19, 1, 0.22, 1) forwards;
-  will-change: transform, opacity, filter;
+  animation: hero3DEnter 660ms cubic-bezier(0.19, 1, 0.22, 1) forwards;
+  will-change: transform, opacity;
 }
 
 .hero-3d-exit {
-  animation: hero3DExit 540ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
-  will-change: transform, opacity, filter;
+  animation: hero3DExit 460ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  will-change: transform, opacity;
 }
 
 .crimson-sweep-flash {
@@ -355,9 +343,22 @@ body {
   );
 }
 
+/* Mobile offscreen paint optimization for long vertical card stacks */
+@media (max-width: 767px) {
+  .mobile-card-cv {
+    content-visibility: auto;
+    contain-intrinsic-size: 0 500px;
+  }
+}
+
+/* Zero-filter subtle ambient sheen (replaces heavy SVG feTurbulence filter) */
 .studio-film-grain {
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
-  opacity: 0.032;
+  background-image: radial-gradient(
+    rgba(255, 255, 255, 0.03) 1px,
+    transparent 0
+  );
+  background-size: 6px 6px;
+  opacity: 0.35;
 }
 
 /* =========================================================
@@ -366,16 +367,13 @@ body {
 @keyframes vcuLogoPullback {
   0% {
     opacity: 0;
-    filter: blur(8px) brightness(1.45) contrast(1.2);
-    transform: perspective(1000px) scale(1.34) translate3d(0, 6px, 90px);
+    transform: perspective(1000px) scale(1.26) translate3d(0, 6px, 70px);
   }
   35% {
     opacity: 1;
-    filter: blur(0px) brightness(1.12) contrast(1.06);
   }
   100% {
     opacity: 1;
-    filter: blur(0px) brightness(1) contrast(1);
     transform: perspective(1000px) scale(1) translate3d(0, 0, 0);
   }
 }
@@ -423,8 +421,8 @@ body {
 }
 
 .vcu-logo-pullback {
-  animation: vcuLogoPullback 1450ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  will-change: transform, opacity, filter;
+  animation: vcuLogoPullback 1250ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
 }
 
 .vcu-sheen-sweep {
