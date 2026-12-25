@@ -4,10 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   useState,
-  useRef,
   useCallback,
   useMemo,
-  type WheelEvent,
 } from "react";
 import {
   PROJECTS,
@@ -34,7 +32,6 @@ export default function ProjectsWebGallery({
   const [loadedMap, setLoadedMap] = useState<Record<number, boolean>>({});
   const [errorMap, setErrorMap] = useState<Record<number, boolean>>({});
   const [detailProjectId, setDetailProjectId] = useState<number | null>(null);
-  const wheelLockRef = useRef(0);
 
   const visibleProjects = useMemo(
     () =>
@@ -100,24 +97,8 @@ export default function ProjectsWebGallery({
     setDetailProjectId(null);
   }, []);
 
-  const handleWheel = useCallback(
-    (e: WheelEvent<HTMLDivElement>) => {
-      if (detailProjectId !== null) return;
-      if (visibleCount <= 1) return;
-      const now = Date.now();
-      if (now - wheelLockRef.current < 260) return;
-      if (Math.abs(e.deltaY) < 12) return;
-      wheelLockRef.current = now;
-      stepProject(e.deltaY > 0 ? 1 : -1);
-    },
-    [detailProjectId, stepProject, visibleCount]
-  );
-
   return (
-    <div
-      onWheel={handleWheel}
-      className="animate-chapter-in relative w-full md:h-full md:overflow-hidden"
-    >
+    <div className="relative w-full md:h-[calc(100svh-88px)] md:min-h-[760px] md:max-h-[920px] md:overflow-hidden">
       {/* 60% Neutral Dark Gallery Wash & Crimson Backlight */}
       <div
         className="pointer-events-none absolute inset-0"
@@ -394,8 +375,8 @@ export default function ProjectsWebGallery({
               ))}
             </div>
 
-            {/* Single Focused CTA: View Project Details Only */}
-            <div className="mt-6 flex items-center">
+            {/* Primary CTA + Prev/Next Print Controls */}
+            <div className="mt-6 flex items-center gap-2.5">
               <button
                 type="button"
                 onClick={() => openDetails(activeProject)}
@@ -406,12 +387,35 @@ export default function ProjectsWebGallery({
                   →
                 </span>
               </button>
+
+              {visibleProjects.length > 1 && (
+                <div className="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => stepProject(-1)}
+                    disabled={safeIdx === 0}
+                    aria-label="Previous project"
+                    className="flex h-11 w-11 items-center justify-center rounded-[8px] border border-white/18 bg-[#181113] text-[14px] font-bold text-[#F4F1EE] transition-colors hover:border-[#D93832] disabled:opacity-30 cursor-pointer disabled:cursor-default"
+                  >
+                    ←
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => stepProject(1)}
+                    disabled={safeIdx === visibleProjects.length - 1}
+                    aria-label="Next project"
+                    className="flex h-11 w-11 items-center justify-center rounded-[8px] border border-white/18 bg-[#181113] text-[14px] font-bold text-[#F4F1EE] transition-colors hover:border-[#D93832] disabled:opacity-30 cursor-pointer disabled:cursor-default"
+                  >
+                    →
+                  </button>
+                </div>
+              )}
             </div>
           </div>
         )}
 
         <p className="mt-6 xl:mt-8 text-[11px] font-medium tracking-[0.16em] text-[#A69EA0]">
-          ↕ &nbsp;SCROLL OR CLICK 3D CARDS TO BROWSE
+          CLICK 3D CARDS OR ARROWS TO BROWSE PRINTS
         </p>
       </section>
 

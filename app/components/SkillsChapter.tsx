@@ -65,7 +65,7 @@ export default function SkillsChapter() {
   const [activePillar, setActivePillar] = useState(0);
 
   return (
-    <div className="animate-chapter-in subtle-scroll relative w-full md:h-[calc(100%-82px)] md:overflow-y-auto">
+    <div className="relative w-full md:flex md:min-h-[calc(100svh-88px)] md:items-center">
       {/* 60% Neutral Dark Wash + Subtle Crimson Glow */}
       <div
         className="pointer-events-none absolute inset-0"
@@ -89,8 +89,8 @@ export default function SkillsChapter() {
         04
       </span>
 
-      {/* 8pt Grid Main Container (4-Col Mobile / 12-Col Desktop — Zoom-Proof Safe Area) */}
-      <div className="relative z-20 flex min-h-full flex-col justify-center px-4 md:pl-[256px] lg:pl-[312px] xl:pl-[368px] md:pr-8 lg:pr-12 xl:pr-14 py-10 md:py-5">
+      {/* 8pt Grid Main Container (4-Col Mobile / 12-Col Desktop) */}
+      <div className="relative z-20 flex w-full flex-col justify-center px-4 md:pl-[256px] lg:pl-[312px] xl:pl-[368px] md:pr-8 lg:pr-12 xl:pr-14 py-12 md:py-16 xl:py-20">
         {/* Header Bar */}
         <div className="css-scroll-reveal flex flex-col lg:flex-row lg:items-end justify-between gap-4">
           <div className="min-w-0">

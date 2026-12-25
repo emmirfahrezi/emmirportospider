@@ -339,8 +339,8 @@ body {
     align-items: center;
     justify-content: center;
     gap: 36px;
-    padding: 8px 32px 12px 256px;
-    min-height: 100%;
+    padding: 56px 32px 56px 256px;
+    width: 100%;
   }
 
   .about-dossier-col {
@@ -351,7 +351,7 @@ body {
 @media (min-width: 1024px) {
   .about-proximity-layout {
     gap: 48px;
-    padding: 8px 48px 12px 312px;
+    padding: 64px 48px 64px 312px;
   }
 
   .about-dossier-col {
@@ -362,7 +362,7 @@ body {
 @media (min-width: 1280px) {
   .about-proximity-layout {
     gap: 56px;
-    padding: 8px 56px 12px 368px;
+    padding: 64px 56px 64px 368px;
   }
 
   .about-dossier-col {

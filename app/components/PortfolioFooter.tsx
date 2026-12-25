@@ -15,7 +15,7 @@ interface PortfolioFooterProps {
   onSelectChapter: (idx: number) => void;
   onCopyEmail: () => void;
   onReplayIntro: () => void;
-  variant?: "mobile" | "desktop-drawer";
+  variant?: "inline" | "mobile" | "desktop-drawer";
   onClose?: () => void;
 }
 
@@ -55,7 +55,7 @@ export default function PortfolioFooter({
       }relative w-full overflow-hidden border-t border-white/15 bg-[#0A0405] ${
         isDrawer
           ? "rounded-t-[12px] border-x border-white/15 px-8 py-7 shadow-[0_-24px_70px_rgba(0,0,0,0.9)]"
-          : "px-4 pt-12 pb-28"
+          : "px-4 sm:px-8 lg:px-12 xl:px-14 pt-12 md:pt-16 pb-28 md:pb-24"
       }`}
     >
       {/* Subtle Crimson Ambient Glow */}
@@ -76,11 +76,7 @@ export default function PortfolioFooter({
 
       <div className="relative z-10 mx-auto max-w-[1360px]">
         {/* Top Brand + CTA Row */}
-        <div
-          className={`flex flex-col gap-6 ${
-            isDrawer ? "lg:flex-row lg:items-end lg:justify-between" : ""
-          }`}
-        >
+        <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-[520px]">
             <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-2.5">
@@ -151,13 +147,7 @@ export default function PortfolioFooter({
           </div>
 
           {/* Right Navigation & Social Grid */}
-          <div
-            className={`grid gap-4 sm:gap-5 ${
-              isDrawer
-                ? "grid-cols-2 lg:min-w-[420px] lg:gap-8"
-                : "grid-cols-2 border-t border-white/10 pt-5"
-            }`}
-          >
+          <div className="grid grid-cols-2 gap-4 sm:gap-5 border-t border-white/10 pt-5 lg:min-w-[420px] lg:gap-8 lg:border-t-0 lg:pt-0">
             {/* Chapters Column */}
             <div className="min-w-0">
               <p className="text-[10px] font-bold tracking-[0.22em] text-[#A69EA0]">

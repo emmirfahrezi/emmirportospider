@@ -80,7 +80,7 @@ export default function AboutChapter() {
   }, []);
 
   return (
-    <div className="animate-chapter-in subtle-scroll relative w-full md:h-[calc(100%-96px)] md:overflow-y-auto">
+    <div className="relative w-full md:flex md:min-h-[calc(100svh-88px)] md:items-center">
       {/* 60% Dark Atmospheric Wash + Soft Crimson Backlight */}
       <div
         className="pointer-events-none absolute inset-0"

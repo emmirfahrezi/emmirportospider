@@ -68,7 +68,7 @@ export default function ContactServicesChapter({
   }, [brief, onCopyEmail, onNotify, selectedScope, senderName]);
 
   return (
-    <div className="animate-chapter-in subtle-scroll relative w-full md:h-[calc(100%-86px)] md:overflow-y-auto">
+    <div className="relative w-full md:flex md:min-h-[calc(100svh-88px)] md:items-center">
       {/* Atmospheric Dark Wash + Soft Crimson Studio Rim */}
       <div
         className="pointer-events-none absolute inset-0"
@@ -93,7 +93,7 @@ export default function ContactServicesChapter({
         06
       </span>
 
-      <div className="relative z-20 flex min-h-full flex-col justify-center px-4 md:pl-[256px] lg:pl-[312px] xl:pl-[368px] md:pr-8 lg:pr-12 xl:pr-14 py-10 md:py-4">
+      <div className="relative z-20 flex w-full flex-col justify-center px-4 md:pl-[256px] lg:pl-[312px] xl:pl-[368px] md:pr-8 lg:pr-12 xl:pr-14 py-12 md:py-16 xl:py-20">
         {/* Header Bar */}
         <div className="css-scroll-reveal flex flex-col lg:flex-row lg:items-end justify-between gap-2.5">
           <div className="min-w-0">
