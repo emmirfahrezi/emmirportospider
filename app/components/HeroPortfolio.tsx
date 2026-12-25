@@ -128,6 +128,8 @@ export default function HeroPortfolio() {
 
   const stageRef = useRef<HTMLElement>(null);
   const heroBoxRef = useRef<HTMLDivElement>(null);
+  const mobileScrollRef = useRef<HTMLDivElement>(null);
+  const mobileSectionRefs = useRef<(HTMLElement | null)[]>([]);
   const exitTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const railWheelLockRef = useRef(0);
@@ -155,11 +157,22 @@ export default function HeroPortfolio() {
     []
   );
 
-  // Orchestrate smooth 3D directional transition between chapters
+  // Orchestrate smooth 3D directional transition between chapters (desktop)
+  // or smooth vertical scroll to section (mobile)
   const goToChapter = useCallback(
     (nextIdx: number) => {
-      if (nextIdx === activeChapterIdx) return;
       if (nextIdx < 0 || nextIdx >= CHAPTERS.length) return;
+
+      if (typeof window !== "undefined" && window.innerWidth < 768) {
+        setActiveChapterIdx(nextIdx);
+        const target = mobileSectionRefs.current[nextIdx];
+        if (target) {
+          target.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+        return;
+      }
+
+      if (nextIdx === activeChapterIdx) return;
 
       if (exitTimerRef.current) clearTimeout(exitTimerRef.current);
 
@@ -180,6 +193,37 @@ export default function HeroPortfolio() {
     },
     [activeChapterIdx]
   );
+
+  // Sync active mobile bottom-dock tab while scrolling vertically through all 5 sections
+  useEffect(() => {
+    const container = mobileScrollRef.current;
+    if (!container) return;
+
+    let rafId = 0;
+    const updateActiveOnScroll = () => {
+      if (window.innerWidth >= 768) return;
+      const scrollMarker = container.scrollTop + container.clientHeight * 0.35;
+      let currentIdx = 0;
+      for (let i = 0; i < CHAPTERS.length; i += 1) {
+        const el = mobileSectionRefs.current[i];
+        if (el && el.offsetTop <= scrollMarker) {
+          currentIdx = i;
+        }
+      }
+      setActiveChapterIdx((prev) => (prev === currentIdx ? prev : currentIdx));
+    };
+
+    const onScroll = () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(updateActiveOnScroll);
+    };
+
+    container.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      container.removeEventListener("scroll", onScroll);
+      if (rafId) cancelAnimationFrame(rafId);
+    };
+  }, []);
 
   useEffect(() => {
     return () => {
@@ -623,8 +667,131 @@ export default function HeroPortfolio() {
         </div>
       </header>
 
-      {/* 3. Main 3D Perspective Stage Body (Zoom-Proof Centered Max-1600px Container) */}
-      <div className="stage-3d-viewport relative mx-auto h-[calc(100%-64px)] md:h-[calc(100%-84px)] lg:h-[calc(100%-92px)] w-full max-w-[1600px]">
+      {/* 3A. MOBILE VERTICAL SCROLLABLE PORTFOLIO (< md): Scroll Down Through All 5 Chapters */}
+      <div
+        ref={mobileScrollRef}
+        className="md:hidden relative z-20 h-[calc(100%-64px)] w-full overflow-y-auto scroll-smooth"
+      >
+        {/* Mobile Section 01: INTRO HERO */}
+        <section
+          ref={(el) => {
+            mobileSectionRefs.current[0] = el;
+          }}
+          id="mobile-chapter-0"
+          className="relative flex min-h-[calc(100dvh-64px)] w-full flex-col justify-end overflow-hidden px-4 pb-24 pt-6"
+        >
+          {/* Unmasked Hero Portrait */}
+          <div className="mobile-hero-bottom-blend pointer-events-none absolute left-1/2 top-2 z-10 h-[62svh] max-h-[520px] aspect-[3/4] max-w-[420px] -translate-x-1/2">
+            <div className="hero-float relative h-full w-full">
+              <Image
+                src="/images/hero-unmasked.png"
+                alt="Emmir Fahrezi portrait in red and black Spider-Man suit"
+                fill
+                priority
+                sizes="90vw"
+                className="object-contain object-bottom brightness-105 contrast-[1.03] drop-shadow-[0_12px_40px_rgba(0,0,0,0.78)]"
+              />
+            </div>
+          </div>
+
+          {/* Bottom Scrim for WCAG >= 7:1 Contrast */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-[340px]"
+            style={{
+              background:
+                "linear-gradient(180deg, rgba(14,7,8,0) 0%, rgba(14,7,8,0.88) 40%, rgba(14,7,8,0.98) 100%)",
+            }}
+          />
+
+          <div className="relative z-20">
+            <div className="max-w-[440px]">
+              <p className="text-[20px] sm:text-[26px] font-light leading-[1.16] tracking-[0.03em] text-[#F4F1EE]">
+                &ldquo;WITH GREAT CODE
+                <br />
+                COMES GREAT
+              </p>
+              <p className="text-[22px] sm:text-[28px] font-extrabold leading-[1.14] tracking-[0.04em] text-[#D93832]">
+                EXPERIENCE&rdquo;
+              </p>
+            </div>
+
+            <div className="mt-4">
+              <p className="text-[9.5px] font-bold tracking-[0.26em] text-[#D8CA72]/90">
+                VERCEL CODING UNIVERSE PRESENTS
+              </p>
+              <p className="mt-1 text-[12px] font-medium tracking-[0.08em] text-[#D0C9CB]">
+                PERSONAL PORTFOLIO :
+              </p>
+              <h1 className="mt-0.5 text-[28px] sm:text-[34px] font-extrabold leading-[1.1] tracking-[0.02em] text-[#F4F1EE]">
+                EMMIR FAHREZI
+              </h1>
+              <p className="mt-1.5 flex items-center gap-2 text-[13px] tracking-[0.08em]">
+                <span className="font-bold text-[#F05650]">FULLSTACK</span>
+                <span className="font-normal text-[#F4F1EE]/90">DEVELOPER</span>
+              </p>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => goToChapter(1)}
+              className="mt-5 inline-flex min-h-[40px] items-center gap-2 rounded-[8px] border border-white/15 bg-[#181113]/80 px-3.5 text-[10.5px] font-bold tracking-[0.18em] text-[#D6CFD1] transition-colors hover:border-[#D93832] hover:text-[#F4F1EE] cursor-pointer"
+            >
+              <span>SCROLL TO EXPLORE</span>
+              <span aria-hidden="true" className="text-[#F05650]">
+                ↓
+              </span>
+            </button>
+          </div>
+        </section>
+
+        {/* Mobile Section 02: ABOUT ME */}
+        <section
+          ref={(el) => {
+            mobileSectionRefs.current[1] = el;
+          }}
+          id="mobile-chapter-1"
+          className="relative w-full border-t border-white/10"
+        >
+          <AboutChapter parallax={{ x: 0, y: 0 }} />
+        </section>
+
+        {/* Mobile Section 03: EXPERIENCE */}
+        <section
+          ref={(el) => {
+            mobileSectionRefs.current[2] = el;
+          }}
+          id="mobile-chapter-2"
+          className="relative w-full border-t border-white/10"
+        >
+          <ExperienceChapter />
+        </section>
+
+        {/* Mobile Section 04: SKILLS & STACK */}
+        <section
+          ref={(el) => {
+            mobileSectionRefs.current[3] = el;
+          }}
+          id="mobile-chapter-3"
+          className="relative w-full border-t border-white/10"
+        >
+          <SkillsChapter />
+        </section>
+
+        {/* Mobile Section 05: FEATURED PROJECTS */}
+        <section
+          ref={(el) => {
+            mobileSectionRefs.current[4] = el;
+          }}
+          id="mobile-chapter-4"
+          className="relative w-full border-t border-white/10"
+        >
+          <ProjectsWebGallery onNotify={notify} />
+        </section>
+      </div>
+
+      {/* 3B. DESKTOP 3D Perspective Stage Body (>= md, Zoom-Proof Centered Max-1600px Container) */}
+      <div className="hidden md:block stage-3d-viewport relative mx-auto h-[calc(100%-84px)] lg:h-[calc(100%-92px)] w-full max-w-[1600px]">
         {/* Desktop Scrollable Accordion Focus Rail (Active Expanded Large, Inactive Compact Strip) */}
         <aside
           aria-label="Portfolio chapters"
@@ -818,11 +985,11 @@ export default function HeroPortfolio() {
         </footer>
       </div>
 
-      {/* 4. CHAPTER 01 Standing Foreground Hero (Visual z-30 over navbar divider, pointer hitbox cleanly below navbar!) */}
+      {/* 4. CHAPTER 01 Standing Foreground Hero (Desktop Only — Visual z-30 over navbar divider, pointer hitbox cleanly below navbar!) */}
       {showStandingHero && (
         <div
           style={{ perspective: "1300px" }}
-          className="mobile-hero-bottom-blend pointer-events-none absolute left-1/2 top-[52px] md:top-auto md:-bottom-[15%] z-[15] md:z-30 -translate-x-1/2 md:-translate-x-[56%] lg:-translate-x-[58%] xl:-translate-x-[57%] h-[64vh] md:h-[112%] aspect-[3/4] max-w-[420px] md:max-w-[780px]"
+          className="hidden md:block pointer-events-none absolute left-1/2 -bottom-[15%] z-30 -translate-x-[56%] lg:-translate-x-[58%] xl:-translate-x-[57%] h-[112%] aspect-[3/4] max-w-[780px]"
         >
           <div
             ref={heroBoxRef}

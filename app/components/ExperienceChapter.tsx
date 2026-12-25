@@ -148,10 +148,10 @@ export default function ExperienceChapter() {
   const current = EXPERIENCES[selectedIdx] ?? EXPERIENCES[0];
 
   return (
-    <div className="animate-chapter-in subtle-scroll relative h-full md:h-[calc(100%-86px)] w-full overflow-y-auto">
+    <div className="animate-chapter-in subtle-scroll relative w-full md:h-[calc(100%-86px)] md:overflow-y-auto">
       {/* 60% Neutral Dark Atmospheric Wash + Subtle Crimson Backlight */}
       <div
-        className="pointer-events-none fixed md:absolute inset-0"
+        className="pointer-events-none absolute inset-0"
         style={{
           background:
             "linear-gradient(90deg, rgba(14,7,8,0.88) 0%, rgba(16,7,9,0.68) 46%, rgba(14,7,8,0.88) 100%)",
@@ -174,7 +174,7 @@ export default function ExperienceChapter() {
       </span>
 
       {/* Main 8pt Grid Container (Zoom-Proof Safe Area Above Bottom Scrubber) */}
-      <div className="relative z-20 flex min-h-full flex-col justify-center px-4 md:pl-[256px] lg:pl-[312px] xl:pl-[368px] md:pr-8 lg:pr-12 xl:pr-14 pt-5 pb-28 md:py-3 xl:py-5">
+      <div className="relative z-20 flex min-h-full flex-col justify-center px-4 md:pl-[256px] lg:pl-[312px] xl:pl-[368px] md:pr-8 lg:pr-12 xl:pr-14 py-10 md:py-3 xl:py-5">
         {/* Header Bar */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-2.5">
           <div>
@@ -196,8 +196,79 @@ export default function ExperienceChapter() {
           </p>
         </div>
 
-        {/* Interactive Split Dossier: Left Timeline Selector + Right Role Detail */}
-        <div className="mt-3.5 xl:mt-5 grid grid-cols-1 lg:grid-cols-12 gap-3.5 xl:gap-6 items-stretch">
+        {/* Mobile Vertical Scrollable Experience Cards (No Tap-Only Switching Needed) */}
+        <div className="mt-5 flex flex-col gap-4 md:hidden">
+          {EXPERIENCES.map((item) => (
+            <article
+              key={item.id}
+              className="relative overflow-hidden rounded-[8px] border border-white/14 bg-[#181113]/92 p-4"
+            >
+              <span className="absolute left-0 top-0 h-[3px] w-full bg-[#D93832]" />
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="rounded-[4px] border border-[#D93832]/50 bg-[#D93832]/15 px-2 py-0.5 text-[9.5px] font-bold tracking-[0.14em] text-[#FF8A85]">
+                  {item.code} &nbsp;•&nbsp; {item.kind} &nbsp;/&nbsp; {item.period}
+                </span>
+                <span className="text-[10.5px] font-medium text-[#B8B0B2]">
+                  {item.location}
+                </span>
+              </div>
+
+              <h2 className="mt-2.5 text-[18px] font-extrabold leading-tight text-[#F4F1EE]">
+                {item.role}
+              </h2>
+              <p className="mt-0.5 text-[12.5px] font-semibold text-[#F05650]">
+                {item.organization} &nbsp;—&nbsp;{" "}
+                <span className="font-medium text-[#D6CFD1]">
+                  {item.projectFocus}
+                </span>
+              </p>
+
+              <p className="mt-2 text-[13px] leading-[1.55] text-[#C9C1C3]">
+                {item.summary}
+              </p>
+
+              <ul className="mt-3 flex flex-col gap-1.5 border-t border-white/10 pt-3">
+                {item.highlights.map((bullet) => (
+                  <li
+                    key={bullet}
+                    className="flex items-start gap-2 text-[12.5px] leading-[1.45] text-[#E6E1E3]"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="mt-0.5 text-[11px] font-bold text-[#F05650]"
+                    >
+                      ▸
+                    </span>
+                    <span>{bullet}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="mt-3.5 flex flex-wrap gap-1.5">
+                {item.stack.map((tag) => (
+                  <span
+                    key={tag}
+                    className="rounded-[4px] border border-white/14 bg-[#0E0708] px-2 py-1 text-[9.5px] font-semibold tracking-[0.1em] text-[#D6CFD1]"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </article>
+          ))}
+
+          <a
+            href="https://www.linkedin.com/in/emmir-fahrezi-a939b9281/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-[44px] w-full items-center justify-center rounded-[8px] border border-[#D93832]/60 bg-[#D93832]/15 px-4 text-[11px] font-bold tracking-[0.14em] text-[#F4F1EE] transition-colors hover:bg-[#D93832]"
+          >
+            LINKEDIN PROFILE ↗
+          </a>
+        </div>
+
+        {/* Desktop Interactive Split Dossier: Left Timeline Selector + Right Role Detail */}
+        <div className="mt-3.5 xl:mt-5 hidden md:grid grid-cols-1 lg:grid-cols-12 gap-3.5 xl:gap-6 items-stretch">
           {/* Left Column (5 Cols): Clean Vertical Track Selector */}
           <div className="lg:col-span-5 flex flex-col gap-1.5 xl:gap-2">
             {EXPERIENCES.map((item, idx) => {

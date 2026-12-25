@@ -255,7 +255,7 @@ body {
   display: flex;
   flex-direction: column;
   gap: 28px;
-  padding: 24px 16px 112px 16px;
+  padding: 40px 16px 44px 16px;
   min-height: 100%;
 }
 

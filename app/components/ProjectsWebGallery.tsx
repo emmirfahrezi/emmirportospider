@@ -1,21 +1,38 @@
 "use client";
 
 import Image from "next/image";
-import { useState, useRef, useCallback, type WheelEvent } from "react";
+import {
+  useState,
+  useRef,
+  useCallback,
+  useEffect,
+  useMemo,
+  type WheelEvent,
+} from "react";
+import { createPortal } from "react-dom";
+
+export interface ProjectMetric {
+  label: string;
+  value: string;
+}
 
 export interface ProjectPrint {
   id: number;
   code: string;
   shortTitle: string;
   fullTitle: string;
+  subtitle: string;
   meta: string;
   category: "BACKEND & GIS" | "FULLSTACK" | "AI & GAME";
+  role: string;
+  year: string;
   description: string;
+  overview: string;
+  highlights: string[];
+  metrics: ProjectMetric[];
   tags: string[];
   image: string;
-  demoUrl: string;
-  demoLabel: string;
-  repoUrl: string;
+  imagePosition?: "center" | "top" | "left";
 }
 
 interface ProjectsWebGalleryProps {
@@ -29,118 +46,302 @@ const PROJECTS: ProjectPrint[] = [
   {
     id: 0,
     code: "01",
-    shortTitle: "01 — URBAN TRIPLET",
-    fullTitle: "URBAN DIGITAL TRIPLET",
-    meta: "LARAVEL • NESTJS • POSTGIS",
+    shortTitle: "01 — BIMA SMART BUILDING",
+    fullTitle: "BIMA — SMART BUILDING BE",
+    subtitle: "Backend Telemetry, MQTT IoT Pipeline & Smart Building Automation API",
+    meta: "BACKEND • MQTT • REST API • IOT",
     category: "BACKEND & GIS",
+    role: "Backend Engineer",
+    year: "2026",
     description:
-      "Backend platform developed at UrbanSolv for spatial data management, geospatial analysis, JWT RBAC authorization, and documented REST APIs.",
-    tags: ["LARAVEL", "NESTJS", "POSTGIS", "PRISMA"],
-    image: "/images/proj-05-gis.jpg",
-    demoUrl: "https://github.com/emmirfahrezi/POSTGIS_learning",
-    demoLabel: "GIS EXPLORE ↗",
-    repoUrl: "https://github.com/emmirfahrezi",
+      "Backend platform powering the BIMA 3D Smart Building system — ingesting real-time MQTT IoT telemetry, serving energy & comfort analytics APIs, and handling floor automation controls.",
+    overview:
+      "Built the backend architecture and real-time data pipelines powering the BIMA Smart Building Digital Twin platform (9th Floor Automation Node). Focused on reliable MQTT sensor ingestion, REST APIs for energy cost and thermal comfort analytics, remote device control endpoints (Lamp, AC, Water), and backend services backing Monitoring, Analytics, Simulation, and Ask AI.",
+    highlights: [
+      "Engineered live MQTT telemetry ingestion pipelines processing Power Monitoring (kWh, voltage, current, active load, power factor), Smart Lighting (lux & dimming), HVAC Node (temp, humidity, setpoint), and Air Quality (AQI/ISPU, CO2, PM2.5).",
+      "Designed backend aggregation APIs for real-time Floor Total Cost breakdowns (HVAC Chiller, Lighting LED, Water Hydro) plus monthly and annual reporting.",
+      "Built remote automation command endpoints controlling Lamp, AC, and Water actuators alongside live occupancy and Comfort Rate (PMV, Comfort Index, PPD) calculations.",
+      "Delivered structured backend services powering Monitoring, Analytics, Simulation modes, and the Ask AI assistant on top of spatial floor node data.",
+    ],
+    metrics: [
+      { value: "MQTT BE", label: "REAL-TIME IOT INGESTION" },
+      { value: "4 NODES", label: "SENSOR TELEMETRY APIS" },
+      { value: "AUTO API", label: "ANALYTICS & AI BACKEND" },
+    ],
+    tags: ["BACKEND", "MQTT", "IOT TELEMETRY", "REST API", "POSTGRESQL", "AI API"],
+    image: "/images/proj-bima.jpg",
   },
   {
     id: 1,
     code: "02",
-    shortTitle: "02 — EMMIR PORTO",
-    fullTitle: "EMMIR PORTO SPIDER",
-    meta: "NEXT.JS 16 • TYPESCRIPT • 3D UI",
-    category: "FULLSTACK",
+    shortTitle: "02 — URBAN TRIPLET",
+    fullTitle: "URBAN DIGITAL TRIPLET",
+    subtitle: "Platform KKPR DRI — Geospatial Permit & Spatial Zoning System",
+    meta: "LARAVEL • NESTJS • POSTGIS • RDTR",
+    category: "BACKEND & GIS",
+    role: "Backend Developer Intern @ UrbanSolv",
+    year: "2026",
     description:
-      "Cinematic Spider-Man themed interactive portfolio featuring a 60fps circular spotlight lens reveal, 3D chapter transitions, and custom design tokens.",
-    tags: ["NEXT.JS 16", "TYPESCRIPT", "TAILWIND"],
-    image: "/images/proj-02-porto.jpg",
-    demoUrl: "https://emmirportospider.vercel.app",
-    demoLabel: "LIVE DEMO ↗",
-    repoUrl: "https://github.com/emmirfahrezi/emmirportospider",
+      "Geospatial KKPR DRI platform developed at UrbanSolv featuring interactive map & SHP parcel selection, RDTR boundary validation, and automatic KDB/KLB/KDH zoning calculations.",
+    overview:
+      "Engineered core backend and spatial verification pipelines for Platform KKPR DRI (Urban Digital Triplet) at UrbanSolv. The platform streamlines spatial land-use permit submissions through a 4-step workflow — combining interactive satellite map coordinate picking, Shapefile (.SHP) uploads, PostGIS administrative & RDTR boundary verification, automatic building intensity calculations (KDB, KLB, KDH), and JWT RBAC role switching.",
+    highlights: [
+      "4-step KKPR submission wizard covering business details, location & building parameters, document upload, and review/tracking.",
+      "Dual spatial input supporting interactive satellite map coordinate picking (Longitude & Latitude) and Shapefile (SHP) uploads.",
+      "Real-time PostGIS boundary validation against RDTR Kabupaten Sleman with automatic KDB, KLB, and KDH zoning computations.",
+      "Modular Laravel & NestJS REST APIs secured with JWT Role-Based Access Control (RBAC), Prisma ORM, and Swagger documentation.",
+    ],
+    metrics: [
+      { value: "KKPR DRI", label: "4-STEP PERMIT WORKFLOW" },
+      { value: "POSTGIS", label: "RDTR & SHP VALIDATION" },
+      { value: "AUTO GIS", label: "KDB • KLB • KDH CALC" },
+    ],
+    tags: ["LARAVEL", "NESTJS", "POSTGIS", "PRISMA", "POSTGRESQL", "SHP / GIS"],
+    image: "/images/proj-dri-triplet.jpg",
+    imagePosition: "top",
   },
   {
     id: 2,
     code: "03",
-    shortTitle: "03 — TOURISM GIS",
-    fullTitle: "TOURISM INFO SYSTEM",
-    meta: "LARAVEL • POSTGIS • LEAFLET",
-    category: "BACKEND & GIS",
+    shortTitle: "03 — KAI ANALYTICS",
+    fullTitle: "KAI MOBILITY ANALYTICS",
+    subtitle: "12-Year Indonesian Railway Passenger Analytics & Rule Alert Dashboard",
+    meta: "NEXT.JS 16 • TYPESCRIPT • BPS API • SVG CHARTS",
+    category: "FULLSTACK",
+    role: "Fullstack Developer",
+    year: "2026",
     description:
-      "Interactive geospatial tourism platform featuring destination directories, Leaflet maps, spatial database queries, GeoJSON layers, and location search.",
-    tags: ["LARAVEL", "POSTGIS", "LEAFLET", "GEOJSON"],
-    image: "/images/proj-01-app.jpg",
-    demoUrl: "https://github.com/emmirfahrezi?tab=repositories",
-    demoLabel: "REPOSITORIES ↗",
-    repoUrl: "https://github.com/emmirfahrezi",
+      "Mobility analytics dashboard tracking 12 years (2015–2026) of PT KAI & BPS railway passenger trends, YoY growth, intermodal breakdowns, and operational capacity Rule Alerts.",
+    overview:
+      "KAI Analytics (dashboar_KAI) is a Next.js 16 & TypeScript executive dashboard analyzing 12 years of Indonesian rail passenger mobility (2015–2026) backed by official Badan Pusat Statistik (BPS) WebAPI integration. It pairs server-side cached BPS data endpoints with custom SVG visualizations, multi-horizon KPI summaries (5/10/12 years), and a Rule Alert & Audit Log engine for peak capacity monitoring.",
+    highlights: [
+      "Server-to-server BPS WebAPI proxy route (/api/bps-kai) with 1-hour revalidation caching so API credentials stay protected on the server.",
+      "Executive KPI summary tracking 2026 passenger volume (521.80M, +10.4% YoY), 2015–2026 cumulative growth (+60.1%), historical peak, and 2021 Covid-19 trough.",
+      "Custom responsive SVG charts (annual line trend, monthly column charts, Year-over-Year growth bars, and transport mode breakdowns) plus full data exploration tables.",
+      "Operational Rule Alert & Audit Log workflow detecting overcapacity spikes (e.g., July 48.90M & Oct 47.10M) with severity badges, action tracking, and exception logging.",
+    ],
+    metrics: [
+      { value: "12 YRS", label: "2015–2026 MOBILITY DATA" },
+      { value: "BPS API", label: "SERVER-CACHED DATA FEED" },
+      { value: "ALERTS", label: "RULE ENGINE & AUDIT LOG" },
+    ],
+    tags: ["NEXT.JS 16", "REACT 19", "TYPESCRIPT", "TAILWIND V4", "BPS API"],
+    image: "/images/proj-kai.jpg",
+    imagePosition: "top",
   },
   {
     id: 3,
     code: "04",
-    shortTitle: "04 — KAI & POS SUITE",
-    fullTitle: "KAI DASHBOARD & POS",
-    meta: "TYPESCRIPT • LARAVEL • POSTGRES",
+    shortTitle: "04 — JENJI CAFFE POS",
+    fullTitle: "JENJI CAFFE POS & OPS",
+    subtitle: "In-House Cafe Ordering, Offline-First POS & RBAC Operations Suite",
+    meta: "NESTJS 11 • PRISMA 7 • POSTGRES • NEXT.JS",
     category: "FULLSTACK",
+    role: "Backend & Fullstack Engineer",
+    year: "2026",
     description:
-      "Operational dashboards and business systems including KAI Dashboard, Foodcourt POS cashier & receipt printing, and Inventory stock reporting.",
-    tags: ["TYPESCRIPT", "LARAVEL", "POSTGRESQL"],
-    image: "/images/proj-03-saas.jpg",
-    demoUrl: "https://dashboardkai-livid.vercel.app",
-    demoLabel: "LIVE DEMO ↗",
-    repoUrl: "https://github.com/emmirfahrezi/dashboar_KAI",
+      "In-house cafe ordering and offline-first POS platform (jenjicaffe) built with NestJS 11, Prisma 7, and PostgreSQL featuring table selection, granular RBAC, and void PIN controls.",
+    overview:
+      "Jenji Cafe is an in-house cafe web ordering, POS, and operations platform engineered to replace license-limited legacy POS systems. Backed by a modular NestJS 11 + Prisma 7 + PostgreSQL REST API, it supports unlimited division-scoped staff accounts, offline-first PWA sync queues with idempotency keys, 6-digit division PIN authorization for voids, and an intuitive dine-in table menu storefront.",
+    highlights: [
+      "Dine-in menu storefront featuring table number selection, 5 category filters (Makanan Ringan, Minuman Panas/Dingin, Dessert, Makanan Berat), and instant add-to-order actions.",
+      "NestJS 11 + Prisma 7 + PostgreSQL backend with JWT authentication, granular station/division RBAC (Owner, Manajemen, Head Kitchen, Head Bar, Kasir), and Swagger API docs.",
+      "Offline-first PWA transaction resilience designed around IndexedDB, FIFO Sync Queue, and Idempotency Keys to prevent lost or duplicate orders.",
+      "Strict 6-digit division PIN authorization for void/item cancellations, structured request/response logging interceptors, and Unit + E2E test setup.",
+    ],
+    metrics: [
+      { value: "NESTJS 11", label: "PRISMA 7 & POSTGRESQL" },
+      { value: "OFFLINE", label: "PWA SYNC + IDEMPOTENCY" },
+      { value: "RBAC + PIN", label: "UNLIMITED STAFF & VOID" },
+    ],
+    tags: ["NESTJS", "PRISMA", "POSTGRESQL", "TYPESCRIPT", "NEXT.JS", "SWAGGER"],
+    image: "/images/proj-pos.jpg",
+    imagePosition: "left",
   },
   {
     id: 4,
     code: "05",
-    shortTitle: "05 — REST API & GO",
-    fullTitle: "REST API & FLEETX BE",
-    meta: "NESTJS • GO • EXPRESS • SWAGGER",
+    shortTitle: "05 — BPU ARAYA CATALOG",
+    fullTitle: "BPU ARAYA — ERP CATALOG BE",
+    subtitle: "Backend Catalog & Commercial Portal API for Araya System UNPAS",
+    meta: "BACKEND • ERP CATALOG • REST API • MULTI-MITRA",
     category: "BACKEND & GIS",
+    role: "Backend Engineer",
+    year: "2026",
     description:
-      "Reusable REST API implementations covering JWT auth, validation middleware, error handling, Swagger docs, and Go backend architecture (fleetx-BE).",
-    tags: ["NESTJS", "EXPRESS", "GO", "SWAGGER"],
-    image: "/images/proj-04-ai.jpg",
-    demoUrl: "https://servicem5be.vercel.app",
-    demoLabel: "LIVE API ↗",
-    repoUrl: "https://github.com/emmirfahrezi/fleetx-BE",
+      "Backend services for the BPU Universitas Pasundan (Araya System) commercial ERP portal — powering multi-partner product & service catalogs, live stock, guest sessions, and order tracking.",
+    overview:
+      "Engineered the backend APIs driving the commercial catalog portal of BPU Universitas Pasundan (Araya System — Portal Resmi ERP ARAYA). Designed to aggregate verified partner business units (Mitra) into a unified storefront API supporting live search, partner & category filtering (Produk & Jasa), active commodity inventory tracking, guest cart sessions, and order tracking.",
+    highlights: [
+      "Built unified catalog REST APIs aggregating verified business unit partners (Mitra) with dynamic search across products and service units.",
+      "Implemented multi-criteria filtering by verified partner (Mitra) and item type (Produk & Jasa) alongside real-time active commodity counters.",
+      "Managed structured pricing, unit types (Unit, Buah, Set), live stock availability, and item detail endpoints for storefront consumption.",
+      "Supported Guest Mode sessions, shopping cart workflows, order tracking (Lacak Pesanan), and partner onboarding within the ERP Araya backend.",
+    ],
+    metrics: [
+      { value: "BPU ERP", label: "ARAYA SYSTEM UNPAS" },
+      { value: "CATALOG BE", label: "MULTI-MITRA REST API" },
+      { value: "LIVE STOCK", label: "CART & ORDER TRACKING" },
+    ],
+    tags: ["BACKEND", "REST API", "ERP CATALOG", "POSTGRESQL", "MULTI-MITRA"],
+    image: "/images/proj-bpu-araya.png",
+    imagePosition: "top",
   },
   {
     id: 5,
     code: "06",
-    shortTitle: "06 — KNN ML & UNITY",
+    shortTitle: "06 — EMMIR PORTO",
+    fullTitle: "EMMIR PORTO SPIDER",
+    subtitle: "Cinematic 3D Interactive Personal Portfolio",
+    meta: "NEXT.JS 16 • TYPESCRIPT • 3D UI",
+    category: "FULLSTACK",
+    role: "Creator & Frontend Architect",
+    year: "2026",
+    description:
+      "Cinematic Spider-Man themed interactive portfolio featuring a 60fps circular spotlight lens reveal, 3D chapter transitions, and custom design tokens.",
+    overview:
+      "A bespoke cinema-inspired portfolio web experience built with Next.js 16 and Tailwind CSS v4. Designed around a 5-chapter theatrical timeline with GPU-accelerated 3D transitions, a studio opening splash, interactive photo deck, accordion chapter rail, and a 3D perspective project gallery.",
+    highlights: [
+      "60fps circular spotlight mask reveal driven by requestAnimationFrame lerp interpolation.",
+      "GPU-accelerated directional 3D chapter transitions with volumetric crimson light sweep.",
+      "Scrollable accordion focus rail, bottom timeline scrubber, and keyboard chapter shortcuts (1-5).",
+      "WCAG-conscious obsidian & crimson 60-30-10 design system across desktop and mobile.",
+    ],
+    metrics: [
+      { value: "60 FPS", label: "SPOTLIGHT LENS ENGINE" },
+      { value: "5 CHAPTERS", label: "3D STAGE TRANSITIONS" },
+      { value: "NEXT 16", label: "TAILWIND V4 & TS" },
+    ],
+    tags: ["NEXT.JS 16", "TYPESCRIPT", "TAILWIND", "3D CSS", "UI/UX"],
+    image: "/images/proj-02-porto.jpg",
+  },
+  {
+    id: 6,
+    code: "07",
+    shortTitle: "07 — TOURISM GIS",
+    fullTitle: "TOURISM INFO SYSTEM",
+    subtitle: "Interactive Geospatial Destination Directory",
+    meta: "LARAVEL • POSTGIS • LEAFLET",
+    category: "BACKEND & GIS",
+    role: "Fullstack & GIS Developer",
+    year: "2025",
+    description:
+      "Interactive geospatial tourism platform featuring destination directories, Leaflet maps, spatial database queries, GeoJSON layers, and location search.",
+    overview:
+      "A web-based Geographic Information System built to help visitors discover regional tourism destinations on an interactive map. Combines PostGIS spatial indexing with custom GeoJSON overlays and structured destination management in Laravel.",
+    highlights: [
+      "Interactive Leaflet map rendering custom destination markers, clusters, and GeoJSON layers.",
+      "PostGIS spatial queries powering proximity search, coordinate filtering, and category lookups.",
+      "Structured Laravel admin workflows for managing destination metadata and map geometries.",
+      "Responsive map and directory experience tailored for quick exploration on desktop and mobile.",
+    ],
+    metrics: [
+      { value: "LEAFLET", label: "INTERACTIVE MAP UI" },
+      { value: "GEOJSON", label: "SPATIAL LAYER PIPELINE" },
+      { value: "POSTGIS", label: "PROXIMITY QUERIES" },
+    ],
+    tags: ["LARAVEL", "POSTGIS", "LEAFLET", "GEOJSON", "POSTGRESQL"],
+    image: "/images/proj-01-app.jpg",
+  },
+  {
+    id: 7,
+    code: "08",
+    shortTitle: "08 — REST API & GO",
+    fullTitle: "REST API & FLEETX BE",
+    subtitle: "Reusable Backend Templates & Go Service Architecture",
+    meta: "NESTJS • GO • EXPRESS • SWAGGER",
+    category: "BACKEND & GIS",
+    role: "Backend Engineer",
+    year: "2025",
+    description:
+      "Reusable REST API implementations covering JWT auth, validation middleware, error handling, Swagger docs, and Go backend architecture (fleetx-BE).",
+    overview:
+      "Collection of production-oriented backend architectures designed for speed, maintainability, and consistent API contracts across Node.js (NestJS / Express / PPLM5) and Go (fleetx-BE), complete with automated request validation and Swagger specifications.",
+    highlights: [
+      "Modular NestJS and Express REST foundations with standardized DTO validation and error filters.",
+      "Stateless JWT authentication, permission-based access control, and protected route guards.",
+      "Go backend service (fleetx-BE) structured around clean handler-service-repository separation.",
+      "OpenAPI / Swagger documentation enabling effortless testing and frontend consumption.",
+    ],
+    metrics: [
+      { value: "MULTI-LANG", label: "NESTJS, EXPRESS & GO" },
+      { value: "JWT AUTH", label: "MIDDLEWARE & GUARDS" },
+      { value: "OPENAPI", label: "SWAGGER CONTRACTS" },
+    ],
+    tags: ["NESTJS", "EXPRESS", "GO", "SWAGGER", "JWT", "REST API"],
+    image: "/images/proj-04-ai.jpg",
+  },
+  {
+    id: 8,
+    code: "09",
+    shortTitle: "09 — KNN ML & UNITY",
     fullTitle: "STOCK KNN & ECO GAME",
+    subtitle: "Applied Machine Learning & 3D Educational Game",
     meta: "PYTHON • SCIKIT-LEARN • UNITY C#",
     category: "AI & GAME",
+    role: "ML Researcher & 3D Game Developer",
+    year: "2025",
     description:
       "Stock price prediction research using K-Nearest Neighbor (Pandas, NumPy, Matplotlib) alongside a 3D Educational Ecosystem Game built with Unity & Blender.",
-    tags: ["PYTHON", "SCIKIT-LEARN", "UNITY", "C#"],
+    overview:
+      "Two complementary academic engineering projects exploring applied data science and interactive 3D simulation: a Python KNN forecasting pipeline for historical stock prices, and a custom 3D environmental education game crafted in Unity with original Blender assets.",
+    highlights: [
+      "Implemented K-Nearest Neighbor regression/classification experiments in Python with Scikit-Learn.",
+      "Built data preprocessing, feature scaling, and Matplotlib evaluation visualizations using Pandas & NumPy.",
+      "Designed 3D environment assets in Blender and gameplay mechanics in Unity C# for ecosystem learning.",
+      "Balanced model accuracy evaluation with interactive visual storytelling across both tracks.",
+    ],
+    metrics: [
+      { value: "KNN ML", label: "SCIKIT-LEARN PIPELINE" },
+      { value: "UNITY 3D", label: "C# GAMEPLAY ENGINE" },
+      { value: "BLENDER", label: "CUSTOM 3D ASSETS" },
+    ],
+    tags: ["PYTHON", "SCIKIT-LEARN", "PANDAS", "UNITY", "C#", "BLENDER"],
     image: "/images/proj-06-ai-game.jpg",
-    demoUrl: "https://github.com/emmirfahrezi?tab=repositories",
-    demoLabel: "VIEW GITHUB ↗",
-    repoUrl: "https://github.com/emmirfahrezi",
   },
 ];
 
+const pad2 = (n: number) => String(n).padStart(2, "0");
+
 export default function ProjectsWebGallery({
-  onNotify,
+  onNotify: _onNotify,
 }: ProjectsWebGalleryProps) {
+  void _onNotify;
   const [filter, setFilter] = useState<FilterType>("ALL");
-  const [activeIdx, setActiveIdx] = useState(1);
+  const [activeIdx, setActiveIdx] = useState(0);
   const [hoveredId, setHoveredId] = useState<number | null>(null);
   const [loadedMap, setLoadedMap] = useState<Record<number, boolean>>({});
   const [errorMap, setErrorMap] = useState<Record<number, boolean>>({});
+  const [detailProjectId, setDetailProjectId] = useState<number | null>(null);
   const wheelLockRef = useRef(0);
 
-  const visibleProjects =
-    filter === "ALL"
-      ? PROJECTS
-      : PROJECTS.filter((p) => p.category === filter);
+  const visibleProjects = useMemo(
+    () =>
+      filter === "ALL"
+        ? PROJECTS
+        : PROJECTS.filter((p) => p.category === filter),
+    [filter]
+  );
   const visibleCount = visibleProjects.length;
 
   const safeIdx =
     visibleCount === 0 ? 0 : Math.min(activeIdx, visibleCount - 1);
   const activeProject = visibleProjects[safeIdx] ?? null;
 
+  const detailProjectIdx =
+    detailProjectId === null
+      ? -1
+      : visibleProjects.findIndex((p) => p.id === detailProjectId);
+  const detailProject =
+    detailProjectIdx >= 0
+      ? visibleProjects[detailProjectIdx]
+      : detailProjectId !== null
+        ? (PROJECTS.find((p) => p.id === detailProjectId) ?? null)
+        : null;
+
   const handleFilterChange = useCallback((next: FilterType) => {
     setFilter(next);
-    setActiveIdx(next === "ALL" ? 1 : 0);
+    setActiveIdx(0);
   }, []);
 
   const stepProject = useCallback(
@@ -154,8 +355,51 @@ export default function ProjectsWebGallery({
     [visibleCount]
   );
 
+  const stepDetailProject = useCallback(
+    (dir: 1 | -1) => {
+      if (visibleCount <= 1 || detailProjectIdx < 0) return;
+      const nextIdx = Math.max(
+        0,
+        Math.min(visibleCount - 1, detailProjectIdx + dir)
+      );
+      const nextProject = visibleProjects[nextIdx];
+      if (nextProject) {
+        setActiveIdx(nextIdx);
+        setDetailProjectId(nextProject.id);
+      }
+    },
+    [detailProjectIdx, visibleCount, visibleProjects]
+  );
+
+  const openDetails = useCallback((project: ProjectPrint) => {
+    setDetailProjectId(project.id);
+  }, []);
+
+  const closeDetails = useCallback(() => {
+    setDetailProjectId(null);
+  }, []);
+
+  useEffect(() => {
+    if (detailProjectId === null) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        closeDetails();
+      } else if (e.key === "ArrowRight") {
+        e.preventDefault();
+        stepDetailProject(1);
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        stepDetailProject(-1);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [detailProjectId, closeDetails, stepDetailProject]);
+
   const handleWheel = useCallback(
     (e: WheelEvent<HTMLDivElement>) => {
+      if (detailProjectId !== null) return;
       if (visibleCount <= 1) return;
       const now = Date.now();
       if (now - wheelLockRef.current < 260) return;
@@ -163,17 +407,215 @@ export default function ProjectsWebGallery({
       wheelLockRef.current = now;
       stepProject(e.deltaY > 0 ? 1 : -1);
     },
-    [stepProject, visibleCount]
+    [detailProjectId, stepProject, visibleCount]
   );
+
+  const modalNode =
+    detailProject && typeof document !== "undefined"
+      ? createPortal(
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="project-detail-title"
+            onWheel={(e) => e.stopPropagation()}
+            className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6 md:p-8"
+          >
+            {/* Dark Backdrop */}
+            <div
+              onClick={closeDetails}
+              className="absolute inset-0 bg-[#080304]/85 backdrop-blur-md"
+            />
+
+            {/* Modal Sheet */}
+            <div className="animate-chapter-in relative z-10 flex max-h-[90dvh] w-full max-w-[920px] flex-col overflow-hidden rounded-[8px] border border-white/15 bg-[#140B0D] shadow-[0_28px_80px_rgba(0,0,0,0.9)]">
+              <span className="h-[3px] w-full shrink-0 bg-[#D93832]" />
+
+              {/* Top Bar */}
+              <div className="flex items-center justify-between gap-4 border-b border-white/12 bg-[#181113]/95 px-4 py-3.5 sm:px-6">
+                <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+                  <span className="rounded-[4px] bg-[#D93832] px-2 py-0.5 text-[10px] font-bold tracking-[0.16em] text-[#F4F1EE]">
+                    PRINT {detailProject.code}
+                  </span>
+                  <span className="rounded-[4px] border border-white/15 bg-[#0E0708] px-2.5 py-0.5 text-[10px] font-bold tracking-[0.14em] text-[#FF8A85]">
+                    {detailProject.category}
+                  </span>
+                  <span className="text-[11px] font-semibold tracking-[0.14em] text-[#A69EA0]">
+                    {detailProject.year}
+                  </span>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={closeDetails}
+                  aria-label="Close project details"
+                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[8px] border border-white/15 bg-[#0E0708] text-[16px] font-bold text-[#C9C1C3] transition-colors hover:border-[#D93832] hover:bg-[#D93832]/15 hover:text-[#F4F1EE] cursor-pointer"
+                >
+                  ✕
+                </button>
+              </div>
+
+              {/* Scrollable Detail Content */}
+              <div className="subtle-scroll flex-1 overflow-y-auto p-4 sm:p-6">
+                {/* Full Uncropped Project Showcase Frame */}
+                <div className="relative overflow-hidden rounded-[8px] border border-white/12 bg-[#090405]">
+                  <div className="relative h-[220px] sm:h-[340px] md:h-[400px] w-full">
+                    <Image
+                      src={detailProject.image}
+                      alt={detailProject.fullTitle}
+                      fill
+                      sizes="(max-width: 960px) 95vw, 860px"
+                      className="object-contain object-center"
+                    />
+                  </div>
+                </div>
+
+                {/* Title & Role Header */}
+                <div className="mt-5 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+                  <div>
+                    <p className="text-[11px] font-bold tracking-[0.2em] text-[#F05650]">
+                      {detailProject.meta}
+                    </p>
+                    <h2
+                      id="project-detail-title"
+                      className="mt-1 text-[22px] sm:text-[28px] font-extrabold leading-tight tracking-[0.02em] text-[#F4F1EE]"
+                    >
+                      {detailProject.fullTitle}
+                    </h2>
+                    <p className="mt-1 text-[13px] sm:text-[14px] font-medium text-[#D6CFD1]">
+                      {detailProject.subtitle}
+                    </p>
+                  </div>
+
+                  <div className="shrink-0 rounded-[8px] border border-white/12 bg-[#181113] px-3.5 py-2">
+                    <p className="text-[9.5px] font-bold tracking-[0.18em] text-[#A69EA0]">
+                      ROLE
+                    </p>
+                    <p className="mt-0.5 text-[12px] font-semibold text-[#F4F1EE]">
+                      {detailProject.role}
+                    </p>
+                  </div>
+                </div>
+
+                {/* Highlight Metrics Strip */}
+                <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-3">
+                  {detailProject.metrics.map((metric) => (
+                    <div
+                      key={metric.label}
+                      className="rounded-[8px] border border-white/12 bg-[#181113]/90 px-4 py-3"
+                    >
+                      <p className="text-[16px] sm:text-[18px] font-extrabold tracking-[0.04em] text-[#F05650]">
+                        {metric.value}
+                      </p>
+                      <p className="mt-0.5 text-[10px] font-bold tracking-[0.14em] text-[#C9C1C3]">
+                        {metric.label}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Overview */}
+                <div className="mt-5">
+                  <p className="text-[10.5px] font-bold tracking-[0.22em] text-[#B8B0B2]">
+                    PROJECT OVERVIEW
+                  </p>
+                  <p className="mt-2 text-[14px] leading-[1.65] text-[#D6CFD1]">
+                    {detailProject.overview}
+                  </p>
+                </div>
+
+                {/* Key Features & Architecture */}
+                <div className="mt-5 rounded-[8px] border border-white/12 bg-[#181113]/85 p-4 sm:p-5">
+                  <p className="text-[10.5px] font-bold tracking-[0.22em] text-[#F05650]">
+                    KEY FEATURES &amp; ARCHITECTURE
+                  </p>
+                  <ul className="mt-3 flex flex-col gap-2.5">
+                    {detailProject.highlights.map((item) => (
+                      <li
+                        key={item}
+                        className="flex items-start gap-2.5 text-[13.5px] leading-[1.55] text-[#E6E1E3]"
+                      >
+                        <span
+                          aria-hidden="true"
+                          className="mt-0.5 shrink-0 text-[11px] font-bold text-[#F05650]"
+                        >
+                          ▸
+                        </span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                {/* Tech Stack */}
+                <div className="mt-5">
+                  <p className="text-[10.5px] font-bold tracking-[0.22em] text-[#B8B0B2]">
+                    TECH STACK
+                  </p>
+                  <div className="mt-2.5 flex flex-wrap gap-2">
+                    {detailProject.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="rounded-[4px] border border-white/15 bg-[#0E0708] px-3 py-1.5 text-[10.5px] font-semibold tracking-[0.14em] text-[#E6E1E3]"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              {/* Footer Controls (Browse Details Only — No External Open Project Button) */}
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/12 bg-[#181113]/95 px-4 py-3 sm:px-6">
+                {visibleCount > 1 && detailProjectIdx >= 0 ? (
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => stepDetailProject(-1)}
+                      disabled={detailProjectIdx === 0}
+                      className="inline-flex min-h-[44px] items-center justify-center rounded-[8px] border border-white/20 bg-[#0E0708] px-3.5 text-[11px] font-bold tracking-[0.14em] text-[#F4F1EE] transition-colors hover:border-[#D93832] disabled:opacity-30 cursor-pointer disabled:cursor-default"
+                    >
+                      ← PREV
+                    </button>
+                    <span className="px-1 text-[11px] font-bold tracking-[0.16em] text-[#A69EA0]">
+                      {pad2(detailProjectIdx + 1)} / {pad2(visibleCount)}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => stepDetailProject(1)}
+                      disabled={detailProjectIdx === visibleCount - 1}
+                      className="inline-flex min-h-[44px] items-center justify-center rounded-[8px] border border-white/20 bg-[#0E0708] px-3.5 text-[11px] font-bold tracking-[0.14em] text-[#F4F1EE] transition-colors hover:border-[#D93832] disabled:opacity-30 cursor-pointer disabled:cursor-default"
+                    >
+                      NEXT →
+                    </button>
+                  </div>
+                ) : (
+                  <span className="text-[11px] font-semibold tracking-[0.16em] text-[#A69EA0]">
+                    PROJECT DOSSIER
+                  </span>
+                )}
+
+                <button
+                  type="button"
+                  onClick={closeDetails}
+                  className="inline-flex min-h-[44px] items-center justify-center rounded-[8px] bg-[#D93832] px-5 text-[11px] font-bold tracking-[0.16em] text-[#F4F1EE] transition-colors hover:bg-[#E6453F] cursor-pointer"
+                >
+                  CLOSE DETAILS
+                </button>
+              </div>
+            </div>
+          </div>,
+          document.body
+        )
+      : null;
 
   return (
     <div
       onWheel={handleWheel}
-      className="animate-chapter-in relative h-full w-full overflow-y-auto md:overflow-hidden"
+      className="animate-chapter-in relative w-full md:h-full md:overflow-hidden"
     >
       {/* 60% Neutral Dark Gallery Wash & Crimson Backlight */}
       <div
-        className="pointer-events-none fixed md:absolute inset-0"
+        className="pointer-events-none absolute inset-0"
         style={{
           background:
             "linear-gradient(90deg, rgba(14,7,8,0.88) 0%, rgba(16,7,9,0.66) 50%, rgba(14,7,8,0.82) 100%)",
@@ -195,9 +637,9 @@ export default function ProjectsWebGallery({
       </span>
 
       {/* =========================================================
-          MOBILE LAYOUT (< md): 4-Col Stack with Clean 3D Card + Details
+          MOBILE LAYOUT (< md): Vertical Scrollable Project Stack
          ========================================================= */}
-      <div className="relative z-20 flex flex-col gap-6 px-4 pt-6 pb-28 md:hidden">
+      <div className="relative z-20 flex flex-col gap-5 px-4 pt-10 pb-28 md:hidden">
         <div>
           <p className="text-[12px] font-bold tracking-[0.22em] text-[#F05650]">
             05 &nbsp;/&nbsp; SELECTED WORKS
@@ -205,6 +647,10 @@ export default function ProjectsWebGallery({
           <h1 className="mt-1 text-[28px] font-extrabold leading-tight text-[#F4F1EE]">
             FEATURED PROJECTS
           </h1>
+          <p className="mt-1.5 text-[13px] leading-[1.5] text-[#C9C1C3]">
+            Scroll to explore all works, or tap any project to view full
+            details.
+          </p>
         </div>
 
         {/* Category Filter Tabs (44px Touch Height) */}
@@ -228,8 +674,8 @@ export default function ProjectsWebGallery({
           })}
         </div>
 
-        {/* Mobile Empty State vs Active 3D Hanging Card */}
-        {!activeProject ? (
+        {/* Mobile Empty State vs Scrollable Cards List */}
+        {visibleProjects.length === 0 ? (
           <div className="flex flex-col items-center gap-4 rounded-[8px] border border-white/15 bg-[#181113] p-8 text-center">
             <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#241315] text-[20px] text-[#F05650]">
               ◌
@@ -239,8 +685,8 @@ export default function ProjectsWebGallery({
                 No {filter} projects published yet
               </p>
               <p className="mt-1 text-[14px] leading-[1.5] text-[#C9C1C3]">
-                Mobile case studies are currently in production. Reset the
-                filter to view all live builds.
+                Case studies are currently in production. Reset the filter to
+                view all projects.
               </p>
             </div>
             <button
@@ -252,121 +698,92 @@ export default function ProjectsWebGallery({
             </button>
           </div>
         ) : (
-          <>
-            {/* Mobile 3D Project Showcase Preview */}
-            <div className="relative py-2">
-              <div
-                style={{ perspective: "900px" }}
-                className="relative mx-auto w-full max-w-[320px]"
+          <div className="flex flex-col gap-5">
+            {visibleProjects.map((project, idx) => (
+              <article
+                key={project.id}
+                className="relative overflow-hidden rounded-[8px] border border-white/14 bg-[#181113]/92 shadow-[0_14px_34px_rgba(0,0,0,0.65)]"
               >
-                <div
-                  className="relative rounded-[8px] bg-[#F6F3EF] p-3 ring-2 ring-[#D93832]/80 shadow-[0_20px_44px_rgba(0,0,0,0.8)]"
-                  style={{ transform: "rotateY(-8deg) rotateX(3deg)" }}
-                >
-                  <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[4px] bg-[#140B0C]">
-                    <Image
-                      src={activeProject.image}
-                      alt={activeProject.fullTitle}
-                      fill
-                      sizes="320px"
-                      className="object-cover"
-                    />
-                  </div>
-                  <div className="mt-3 flex items-center justify-between px-1">
-                    <div>
-                      <p className="text-[12px] font-extrabold text-[#140D0F]">
-                        {activeProject.shortTitle}
-                      </p>
-                      <p className="text-[9px] font-bold tracking-[0.12em] text-[#C82E29]">
-                        {activeProject.meta}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
+                <span className="block h-[3px] w-full bg-[#D93832]" />
 
-              {/* Mobile 44x44px Next/Prev Controls */}
-              {visibleProjects.length > 1 && (
-                <div className="mt-5 flex items-center justify-center gap-4">
+                {/* Clickable Image Preview */}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setActiveIdx(idx);
+                    openDetails(project);
+                  }}
+                  aria-label={`View details for ${project.fullTitle}`}
+                  className="group relative block aspect-[16/10] w-full overflow-hidden bg-[#0E0708] text-left cursor-pointer"
+                >
+                  <Image
+                    src={project.image}
+                    alt={project.fullTitle}
+                    fill
+                    sizes="(max-width: 768px) 92vw, 360px"
+                    className={`object-cover transition-transform duration-500 group-hover:scale-[1.03] ${
+                      project.imagePosition === "top"
+                        ? "object-top"
+                        : project.imagePosition === "left"
+                          ? "object-left-top"
+                          : "object-center"
+                    }`}
+                  />
+                  <div
+                    className="pointer-events-none absolute inset-0"
+                    style={{
+                      background:
+                        "linear-gradient(180deg, rgba(14,7,8,0.12) 0%, rgba(14,7,8,0) 45%, rgba(14,7,8,0.82) 100%)",
+                    }}
+                  />
+                  <div className="absolute inset-x-3 top-3 flex items-center justify-between gap-2">
+                    <span className="rounded-[4px] bg-[#D93832] px-2 py-0.5 text-[10px] font-bold tracking-[0.14em] text-[#F4F1EE]">
+                      {pad2(idx + 1)} / {pad2(visibleProjects.length)}
+                    </span>
+                    <span className="rounded-[4px] border border-white/20 bg-[#0E0708]/80 px-2 py-0.5 text-[9.5px] font-bold tracking-[0.12em] text-[#F4F1EE]">
+                      {project.category}
+                    </span>
+                  </div>
+                </button>
+
+                {/* Project Info + Single Details Button */}
+                <div className="p-4">
+                  <p className="text-[10px] font-bold tracking-[0.16em] text-[#F05650]">
+                    {project.meta}
+                  </p>
+                  <h2 className="mt-1 text-[20px] font-extrabold leading-tight text-[#F4F1EE]">
+                    {project.fullTitle}
+                  </h2>
+                  <p className="mt-2 text-[13.5px] leading-[1.55] text-[#C9C1C3]">
+                    {project.description}
+                  </p>
+
+                  <div className="mt-3.5 flex flex-wrap gap-1.5">
+                    {project.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="rounded-[4px] border border-white/15 bg-[#0E0708] px-2.5 py-1 text-[10px] font-semibold tracking-[0.1em] text-[#D6CFD1]"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+
                   <button
                     type="button"
-                    onClick={() => stepProject(-1)}
-                    disabled={safeIdx === 0}
-                    aria-label="Previous project"
-                    className="flex h-11 w-11 items-center justify-center rounded-[8px] border border-white/20 bg-[#181113] text-[#F4F1EE] disabled:opacity-30 cursor-pointer"
+                    onClick={() => {
+                      setActiveIdx(idx);
+                      openDetails(project);
+                    }}
+                    className="mt-4 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-[8px] bg-[#D93832] px-5 text-[11.5px] font-bold tracking-[0.14em] text-[#F4F1EE] shadow-[0_6px_18px_rgba(217,56,50,0.35)] transition-colors hover:bg-[#E6453F] cursor-pointer"
                   >
-                    ←
-                  </button>
-                  <span className="text-[12px] font-bold tracking-[0.16em] text-[#C9C1C3]">
-                    0{safeIdx + 1} / 0{visibleProjects.length}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => stepProject(1)}
-                    disabled={safeIdx === visibleProjects.length - 1}
-                    aria-label="Next project"
-                    className="flex h-11 w-11 items-center justify-center rounded-[8px] border border-white/20 bg-[#181113] text-[#F4F1EE] disabled:opacity-30 cursor-pointer"
-                  >
-                    →
+                    <span>VIEW PROJECT DETAILS</span>
+                    <span aria-hidden="true">→</span>
                   </button>
                 </div>
-              )}
-            </div>
-
-            {/* Mobile Project Info & 44px Primary/Secondary CTAs */}
-            <div className="rounded-[8px] border border-white/12 bg-[#181113]/90 p-5">
-              <p className="text-[11px] font-bold tracking-[0.18em] text-[#F05650]">
-                PRINT {activeProject.code} &nbsp;/&nbsp; 0
-                {visibleProjects.length} &nbsp;•&nbsp; FOCUSED
-              </p>
-              <h2 className="mt-1.5 text-[22px] font-extrabold text-[#F4F1EE]">
-                {activeProject.fullTitle}
-              </h2>
-              <p className="mt-2.5 text-[14px] leading-[1.6] text-[#C9C1C3]">
-                {activeProject.description}
-              </p>
-              <div className="mt-4 flex flex-wrap gap-2">
-                {activeProject.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="rounded-[4px] border border-white/15 bg-[#0E0708] px-2.5 py-1.5 text-[11px] font-semibold tracking-[0.1em] text-[#D6CFD1]"
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </div>
-              <div className="mt-5 grid grid-cols-2 gap-3">
-                <a
-                  href={activeProject.demoUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() =>
-                    onNotify?.(
-                      `Opening ${activeProject.fullTitle}`,
-                      "success"
-                    )
-                  }
-                  className="inline-flex min-h-[44px] items-center justify-center rounded-[8px] bg-[#D93832] px-4 text-[12px] font-bold tracking-[0.12em] text-[#F4F1EE] shadow-[0_6px_18px_rgba(217,56,50,0.35)]"
-                >
-                  {activeProject.demoLabel}
-                </a>
-                <a
-                  href={activeProject.repoUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() =>
-                    onNotify?.(
-                      `Opening GitHub for ${activeProject.fullTitle}`,
-                      "success"
-                    )
-                  }
-                  className="inline-flex min-h-[44px] items-center justify-center rounded-[8px] border border-white/25 bg-transparent px-4 text-[12px] font-semibold tracking-[0.12em] text-[#F4F1EE]"
-                >
-                  GITHUB REPO
-                </a>
-              </div>
-            </div>
-          </>
+              </article>
+            ))}
+          </div>
         )}
       </div>
 
@@ -418,8 +835,8 @@ export default function ProjectsWebGallery({
               No {filter} builds yet
             </h2>
             <p className="mt-2 text-[14px] leading-[1.6] text-[#C9C1C3]">
-              Native mobile apps are currently in progress. Reset the filter to
-              explore published fullstack &amp; 3D web projects.
+              Case studies for this category are currently in progress. Reset
+              the filter to explore all projects.
             </p>
             <button
               type="button"
@@ -432,8 +849,8 @@ export default function ProjectsWebGallery({
         ) : (
           <div key={activeProject.id} className="animate-chapter-in">
             <p className="text-[11px] font-bold tracking-[0.2em] text-[#F05650]">
-              PRINT {activeProject.code} &nbsp;/&nbsp; 0{visibleProjects.length}{" "}
-              &nbsp;•&nbsp; FOCUSED
+              PRINT {activeProject.code} &nbsp;/&nbsp;{" "}
+              {pad2(visibleProjects.length)} &nbsp;•&nbsp; FOCUSED
             </p>
             <h2 className="mt-2 text-[22px] xl:text-[26px] font-extrabold leading-tight tracking-[0.02em] text-[#F4F1EE]">
               {activeProject.fullTitle}
@@ -454,36 +871,18 @@ export default function ProjectsWebGallery({
               ))}
             </div>
 
-            {/* Clear Hierarchy: 1 Solid Primary CTA + 1 Outline Secondary (44px Tall, 8px Radius) */}
-            <div className="mt-6 flex items-center gap-3">
-              <a
-                href={activeProject.demoUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() =>
-                  onNotify?.(
-                    `Opening ${activeProject.fullTitle}`,
-                    "success"
-                  )
-                }
-                className="inline-flex min-h-[44px] items-center justify-center rounded-[8px] bg-[#D93832] px-5 text-[11px] font-bold tracking-[0.18em] text-[#F4F1EE] shadow-[0_6px_18px_rgba(217,56,50,0.35)] transition-all duration-200 hover:bg-[#E6453F]"
+            {/* Single Focused CTA: View Project Details Only */}
+            <div className="mt-6 flex items-center">
+              <button
+                type="button"
+                onClick={() => openDetails(activeProject)}
+                className="inline-flex min-h-[44px] items-center justify-center gap-2.5 rounded-[8px] bg-[#D93832] px-6 text-[11px] font-bold tracking-[0.18em] text-[#F4F1EE] shadow-[0_6px_18px_rgba(217,56,50,0.35)] transition-all duration-200 hover:bg-[#E6453F] cursor-pointer"
               >
-                {activeProject.demoLabel}
-              </a>
-              <a
-                href={activeProject.repoUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() =>
-                  onNotify?.(
-                    `Opening GitHub for ${activeProject.fullTitle}`,
-                    "success"
-                  )
-                }
-                className="inline-flex min-h-[44px] items-center justify-center rounded-[8px] border border-white/25 bg-[#181113]/60 px-5 text-[11px] font-semibold tracking-[0.18em] text-[#F4F1EE] transition-all duration-200 hover:border-white/45 hover:bg-white/10"
-              >
-                GITHUB REPO
-              </a>
+                <span>VIEW PROJECT DETAILS</span>
+                <span aria-hidden="true" className="text-[13px] leading-none">
+                  →
+                </span>
+              </button>
             </div>
           </div>
         )}
@@ -545,10 +944,20 @@ export default function ProjectsWebGallery({
                 <button
                   key={project.id}
                   type="button"
-                  onClick={() => setActiveIdx(idx)}
+                  onClick={() => {
+                    if (isActive) {
+                      openDetails(project);
+                    } else {
+                      setActiveIdx(idx);
+                    }
+                  }}
                   onMouseEnter={() => setHoveredId(project.id)}
                   onMouseLeave={() => setHoveredId(null)}
-                  aria-label={`Focus project ${project.fullTitle}`}
+                  aria-label={
+                    isActive
+                      ? `View details for ${project.fullTitle}`
+                      : `Focus project ${project.fullTitle}`
+                  }
                   className="pointer-events-auto group absolute left-[18%] lg:left-[22%] top-[28%] w-[260px] lg:w-[300px] xl:w-[330px] text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D93832]"
                   style={{
                     zIndex,
@@ -559,7 +968,7 @@ export default function ProjectsWebGallery({
                     transformStyle: "preserve-3d",
                   }}
                 >
-                  {/* 3D Matte Gallery Sheet (Clean Floating 3D Perspective — No Pin/Web Clutter) */}
+                  {/* 3D Matte Gallery Sheet */}
                   <div
                     className={`relative overflow-hidden rounded-[8px] p-2.5 lg:p-3 transition-all duration-500 ${
                       isActive
@@ -593,9 +1002,13 @@ export default function ProjectsWebGallery({
                               [project.id]: true,
                             }))
                           }
-                          className={`object-cover object-center transition-all duration-500 group-hover:scale-105 ${
-                            isLoaded ? "opacity-100" : "opacity-0"
-                          }`}
+                          className={`object-cover transition-all duration-500 group-hover:scale-105 ${
+                            project.imagePosition === "top"
+                              ? "object-top"
+                              : project.imagePosition === "left"
+                                ? "object-left-top"
+                                : "object-center"
+                          } ${isLoaded ? "opacity-100" : "opacity-0"}`}
                         />
                       )}
                       <div
@@ -663,6 +1076,9 @@ export default function ProjectsWebGallery({
           </button>
         </div>
       )}
+
+      {/* Project Detail Modal Portal */}
+      {modalNode}
     </div>
   );
 }

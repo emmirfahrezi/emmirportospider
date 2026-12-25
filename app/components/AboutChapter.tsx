@@ -82,10 +82,10 @@ export default function AboutChapter({ parallax }: AboutChapterProps) {
   }, []);
 
   return (
-    <div className="animate-chapter-in subtle-scroll relative h-full md:h-[calc(100%-96px)] w-full overflow-y-auto">
+    <div className="animate-chapter-in subtle-scroll relative w-full md:h-[calc(100%-96px)] md:overflow-y-auto">
       {/* 60% Dark Atmospheric Wash + Soft Crimson Backlight */}
       <div
-        className="pointer-events-none fixed md:absolute inset-0"
+        className="pointer-events-none absolute inset-0"
         style={{
           background:
             "linear-gradient(90deg, rgba(14,7,8,0.82) 0%, rgba(14,7,8,0.4) 42%, rgba(14,7,8,0.86) 72%, rgba(14,7,8,0.94) 100%)",
