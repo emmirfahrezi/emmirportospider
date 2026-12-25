@@ -728,7 +728,7 @@ export default function ProjectsWebGallery({
       {/* =========================================================
           MOBILE LAYOUT (< md): Vertical Scrollable Project Stack
          ========================================================= */}
-      <div className="relative z-20 flex flex-col gap-5 px-4 pt-10 pb-28 md:hidden">
+      <div className="relative z-20 flex flex-col gap-5 px-4 pt-10 pb-12 md:hidden">
         <div>
           <p className="text-[12px] font-bold tracking-[0.22em] text-[#F05650]">
             05 &nbsp;/&nbsp; SELECTED WORKS

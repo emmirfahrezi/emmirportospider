@@ -15,6 +15,7 @@ import ExperienceChapter from "./ExperienceChapter";
 import SkillsChapter from "./SkillsChapter";
 import ProjectsWebGallery from "./ProjectsWebGallery";
 import VercelStudiosIntro from "./VercelStudiosIntro";
+import PortfolioFooter from "./PortfolioFooter";
 
 interface ChapterMeta {
   id: number;
@@ -140,6 +141,7 @@ export default function HeroPortfolio() {
   const [transitionDir, setTransitionDir] = useState<1 | -1>(1);
   const [transitionTick, setTransitionTick] = useState(0);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [footerOpen, setFooterOpen] = useState(false);
   const [heroHovered, setHeroHovered] = useState(false);
   const [toast, setToast] = useState<ToastState | null>(null);
   const [showStudioIntro, setShowStudioIntro] = useState(true);
@@ -254,9 +256,14 @@ export default function HeroPortfolio() {
     };
   }, []);
 
-  // Keyboard shortcuts: 1-5 to jump chapters
+  // Keyboard shortcuts: 1-5 to jump chapters, Escape to close footer drawer
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setFooterOpen(false);
+        setMenuOpen(false);
+        return;
+      }
       if (e.key === "1") goToChapter(0);
       else if (e.key === "2") goToChapter(1);
       else if (e.key === "3") goToChapter(2);
@@ -857,6 +864,16 @@ export default function HeroPortfolio() {
         >
           <ProjectsWebGallery onNotify={notify} />
         </section>
+
+        {/* Mobile End-Credits Footer */}
+        <PortfolioFooter
+          chapters={CHAPTERS}
+          activeChapterIdx={activeChapterIdx}
+          onSelectChapter={goToChapter}
+          onCopyEmail={handleCopyEmail}
+          onReplayIntro={replayStudioIntro}
+          variant="mobile"
+        />
       </div>
       )}
 
@@ -1044,7 +1061,59 @@ export default function HeroPortfolio() {
               </button>
             </div>
 
-            <span>{chapter.metaRight}</span>
+            <div className="flex items-center gap-3.5">
+              <div className="hidden lg:flex items-center gap-3 text-[11px] font-semibold tracking-[0.14em] text-[#B8B0B2]">
+                <a
+                  href="https://github.com/emmirfahrezi"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="transition-colors hover:text-[#F4F1EE]"
+                >
+                  GITHUB
+                </a>
+                <span className="text-white/25">/</span>
+                <a
+                  href="https://www.linkedin.com/in/emmir-fahrezi-a939b9281/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="transition-colors hover:text-[#F4F1EE]"
+                >
+                  LINKEDIN
+                </a>
+                <span className="text-white/25">/</span>
+                <a
+                  href="https://www.instagram.com/_emmir0/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="transition-colors hover:text-[#F4F1EE]"
+                >
+                  IG
+                </a>
+              </div>
+
+              <span
+                className="hidden lg:inline-block h-3.5 w-px bg-white/25"
+                aria-hidden="true"
+              />
+
+              <button
+                type="button"
+                onClick={() => setFooterOpen((prev) => !prev)}
+                aria-expanded={footerOpen}
+                className={`inline-flex items-center gap-1.5 rounded-[6px] border px-2.5 py-1 text-[10px] font-bold tracking-[0.16em] transition-colors cursor-pointer ${
+                  footerOpen
+                    ? "border-[#D93832] bg-[#D93832] text-[#F4F1EE]"
+                    : "border-white/15 bg-[#140B0D]/80 text-[#D6CFD1] hover:border-[#D93832]/70 hover:text-[#F4F1EE]"
+                }`}
+              >
+                <span>CREDITS</span>
+                <span aria-hidden="true">{footerOpen ? "↓" : "↑"}</span>
+              </button>
+
+              <span className="hidden xl:inline text-[14px] text-[#C9C1C3]">
+                {chapter.metaRight}
+              </span>
+            </div>
           </div>
         </footer>
       </div>
@@ -1330,6 +1399,32 @@ export default function HeroPortfolio() {
           </div>
         </div>
       </div>
+
+      {/* 7B. Desktop Expandable End-Credits Footer Sheet (Root-Level Fixed Above Stage) */}
+      {isDesktop && footerOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Portfolio end credits and contact footer"
+          className="fixed inset-0 z-50 flex flex-col justify-end"
+        >
+          <div
+            onClick={() => setFooterOpen(false)}
+            className="absolute inset-0 bg-black/70"
+          />
+          <div className="animate-chapter-in relative z-10 mx-auto w-full max-w-[1440px] px-8 lg:px-12">
+            <PortfolioFooter
+              chapters={CHAPTERS}
+              activeChapterIdx={activeChapterIdx}
+              onSelectChapter={goToChapter}
+              onCopyEmail={handleCopyEmail}
+              onReplayIntro={replayStudioIntro}
+              variant="desktop-drawer"
+              onClose={() => setFooterOpen(false)}
+            />
+          </div>
+        </div>
+      )}
 
       {/* 8. VERCEL STUDIOS — Vercel Coding Universe Opening Cinema Splash */}
       {showStudioIntro && (
