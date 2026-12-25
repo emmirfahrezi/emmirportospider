@@ -23,7 +23,7 @@ export interface ProjectPrint {
   fullTitle: string;
   subtitle: string;
   meta: string;
-  category: "BACKEND & GIS" | "FULLSTACK" | "AI & GAME";
+  category: "BACKEND" | "BACKEND & GIS" | "FULLSTACK" | "AI & GAME";
   role: string;
   year: string;
   description: string;
@@ -39,7 +39,13 @@ interface ProjectsWebGalleryProps {
   onNotify?: (message: string, tone?: "success" | "error") => void;
 }
 
-const FILTERS = ["ALL", "BACKEND & GIS", "FULLSTACK", "AI & GAME"] as const;
+const FILTERS = [
+  "ALL",
+  "BACKEND",
+  "BACKEND & GIS",
+  "FULLSTACK",
+  "AI & GAME",
+] as const;
 type FilterType = (typeof FILTERS)[number];
 
 const PROJECTS: ProjectPrint[] = [
@@ -50,7 +56,7 @@ const PROJECTS: ProjectPrint[] = [
     fullTitle: "BIMA — SMART BUILDING BE",
     subtitle: "Backend Telemetry, MQTT IoT Pipeline & Smart Building Automation API",
     meta: "BACKEND • MQTT • REST API • IOT",
-    category: "BACKEND & GIS",
+    category: "BACKEND",
     role: "Backend Engineer",
     year: "2026",
     description:
@@ -165,7 +171,7 @@ const PROJECTS: ProjectPrint[] = [
     fullTitle: "POS KODINGIN.ID — LARAVEL BE",
     subtitle: "Cafe POS & Self-Ordering Backend Following Kodingin.id Laravel BE Guidelines",
     meta: "LARAVEL • BE GUIDELINE • REST API • POS",
-    category: "BACKEND & GIS",
+    category: "BACKEND",
     role: "Backend Developer Intern @ Kodingin.id",
     year: "2025",
     description:
@@ -194,7 +200,7 @@ const PROJECTS: ProjectPrint[] = [
     fullTitle: "JENJI CAFFE POS — NESTJS",
     subtitle: "In-House Cafe POS Backend with Offline-First Sync & Granular Division RBAC",
     meta: "NESTJS 11 • PRISMA 7 • POSTGRESQL • SWAGGER",
-    category: "BACKEND & GIS",
+    category: "BACKEND",
     role: "Backend Engineer",
     year: "2026",
     description:
@@ -222,7 +228,7 @@ const PROJECTS: ProjectPrint[] = [
     fullTitle: "BPU ARAYA — ERP CATALOG BE",
     subtitle: "Backend Catalog & Commercial Portal API for Araya System UNPAS",
     meta: "BACKEND • ERP CATALOG • REST API • MULTI-MITRA",
-    category: "BACKEND & GIS",
+    category: "BACKEND",
     role: "Backend Engineer",
     year: "2026",
     description:
