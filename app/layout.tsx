@@ -21,7 +21,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${montserrat.variable} h-full antialiased dark`}
     >
-      <body className="min-h-full bg-[#0B0304] text-white font-sans overflow-x-hidden selection:bg-[#C82E29] selection:text-white">
+      <body className="min-h-full bg-[#0B0304] text-white font-sans overflow-x-clip selection:bg-[#C82E29] selection:text-white">
         {children}
       </body>
     </html>

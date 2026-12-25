@@ -222,12 +222,18 @@ body {
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: none;
   }
 }
 
 .animate-chapter-in {
-  animation: fadeSlideUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: fadeSlideUp 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (max-width: 767px) {
+  .animate-chapter-in {
+    animation: none;
+  }
 }
 
 /* Smooth bottom alpha fade on mobile hero cutout (no hard horizontal edge) */

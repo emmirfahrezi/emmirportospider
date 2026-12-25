@@ -128,7 +128,6 @@ export default function HeroPortfolio() {
 
   const stageRef = useRef<HTMLElement>(null);
   const heroBoxRef = useRef<HTMLDivElement>(null);
-  const mobileScrollRef = useRef<HTMLDivElement>(null);
   const mobileSectionRefs = useRef<(HTMLElement | null)[]>([]);
   const exitTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -194,20 +193,20 @@ export default function HeroPortfolio() {
     [activeChapterIdx]
   );
 
-  // Sync active mobile bottom-dock tab while scrolling vertically through all 5 sections
+  // Sync active mobile bottom-dock tab while scrolling vertically through all 5 sections (native window scroll)
   useEffect(() => {
-    const container = mobileScrollRef.current;
-    if (!container) return;
-
     let rafId = 0;
     const updateActiveOnScroll = () => {
       if (window.innerWidth >= 768) return;
-      const scrollMarker = container.scrollTop + container.clientHeight * 0.35;
+      const scrollMarker = window.scrollY + window.innerHeight * 0.35;
       let currentIdx = 0;
       for (let i = 0; i < CHAPTERS.length; i += 1) {
         const el = mobileSectionRefs.current[i];
-        if (el && el.offsetTop <= scrollMarker) {
-          currentIdx = i;
+        if (el) {
+          const top = el.getBoundingClientRect().top + window.scrollY;
+          if (top <= scrollMarker) {
+            currentIdx = i;
+          }
         }
       }
       setActiveChapterIdx((prev) => (prev === currentIdx ? prev : currentIdx));
@@ -218,9 +217,9 @@ export default function HeroPortfolio() {
       rafId = requestAnimationFrame(updateActiveOnScroll);
     };
 
-    container.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => {
-      container.removeEventListener("scroll", onScroll);
+      window.removeEventListener("scroll", onScroll);
       if (rafId) cancelAnimationFrame(rafId);
     };
   }, []);
@@ -464,95 +463,100 @@ export default function HeroPortfolio() {
       ref={stageRef}
       onMouseMove={handleStageMouseMove}
       onMouseLeave={handleStageMouseLeave}
-      className="relative h-dvh w-full overflow-hidden bg-[#0E0708] select-none"
+      className="relative min-h-dvh md:h-dvh w-full overflow-x-clip md:overflow-hidden bg-[#0E0708] select-none"
     >
-      {/* 1. Natural Procedural Cinema Studio Backdrop (Zero Raster Image — Pure Volumetric Light + Subtle Grain) */}
+      {/* 1. Natural Procedural Cinema Studio Backdrop (Fixed on Mobile Scroll, Absolute on Desktop Stage) */}
       <div
-        className="pointer-events-none absolute -inset-8 transition-transform duration-[950ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
-        style={{
-          transform: `translate3d(${
-            chapter.bgCamera.x + parallax.x * -18
-          }px, ${chapter.bgCamera.y + parallax.y * -14}px, 0) scale(${
-            chapter.bgCamera.scale
-          })`,
-          background:
-            "radial-gradient(ellipse 95% 85% at 50% 45%, #1A0A0D 0%, #100608 48%, #090405 100%)",
-        }}
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 overflow-hidden md:absolute"
       >
-        {/* Warm Crimson Studio Rim Light (Natural Key-Light Behind Hero) */}
         <div
-          className="studio-ambient-drift absolute left-[44%] top-[44%] -translate-x-1/2 -translate-y-1/2 h-[720px] w-[780px] rounded-full transition-opacity duration-700"
+          className="pointer-events-none absolute -inset-8 transition-transform duration-[950ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
           style={{
-            opacity: activeChapterIdx === 0 ? 1 : 0.6,
+            transform: `translate3d(${
+              chapter.bgCamera.x + parallax.x * -18
+            }px, ${chapter.bgCamera.y + parallax.y * -14}px, 0) scale(${
+              chapter.bgCamera.scale
+            })`,
             background:
-              "radial-gradient(circle, rgba(196, 36, 34, 0.28) 0%, rgba(122, 16, 20, 0.14) 38%, rgba(58, 8, 12, 0.04) 64%, rgba(0, 0, 0, 0) 78%)",
+              "radial-gradient(ellipse 95% 85% at 50% 45%, #1A0A0D 0%, #100608 48%, #090405 100%)",
+          }}
+        >
+          {/* Warm Crimson Studio Rim Light (Natural Key-Light Behind Hero) */}
+          <div
+            className="studio-ambient-drift absolute left-[44%] top-[44%] -translate-x-1/2 -translate-y-1/2 h-[720px] w-[780px] rounded-full transition-opacity duration-700"
+            style={{
+              opacity: activeChapterIdx === 0 ? 1 : 0.6,
+              background:
+                "radial-gradient(circle, rgba(196, 36, 34, 0.28) 0%, rgba(122, 16, 20, 0.14) 38%, rgba(58, 8, 12, 0.04) 64%, rgba(0, 0, 0, 0) 78%)",
+            }}
+          />
+
+          {/* Soft Deep-Garnet Ambient Fill (Upper Right Editorial Warmth) */}
+          <div
+            className="absolute right-[4%] top-[8%] h-[560px] w-[620px] rounded-full"
+            style={{
+              background:
+                "radial-gradient(circle, rgba(154, 24, 28, 0.2) 0%, rgba(74, 10, 14, 0.08) 48%, rgba(0, 0, 0, 0) 76%)",
+            }}
+          />
+
+          {/* Cool Deep Obsidian Counter-Shadow (Bottom Left Depth) */}
+          <div
+            className="absolute -left-[8%] bottom-[-10%] h-[580px] w-[640px] rounded-full"
+            style={{
+              background:
+                "radial-gradient(circle, rgba(6, 3, 5, 0.92) 0%, rgba(10, 5, 7, 0.4) 55%, rgba(0, 0, 0, 0) 80%)",
+            }}
+          />
+        </div>
+
+        {/* Subtle Architectural Micro-Dot Grid & Organic Cinema Film Grain */}
+        <div
+          aria-hidden="true"
+          className="studio-dot-grid pointer-events-none absolute inset-0"
+        />
+        <div
+          aria-hidden="true"
+          className="studio-film-grain pointer-events-none absolute inset-0 mix-blend-overlay"
+        />
+
+        {/* Volumetric Crimson Light-Sweep Flash on Chapter Switch */}
+        {transitionTick > 0 && (
+          <div
+            key={`sweep-${transitionTick}`}
+            aria-hidden="true"
+            className="crimson-sweep-flash pointer-events-none absolute inset-y-0 left-0 z-10 w-[45%]"
+            style={{
+              background:
+                "linear-gradient(90deg, rgba(217,56,50,0) 0%, rgba(217,56,50,0.14) 50%, rgba(217,56,50,0) 100%)",
+            }}
+          />
+        )}
+
+        {/* Subtle Natural Edge Vignette */}
+        <div
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(ellipse 88% 84% at 50% 48%, rgba(0,0,0,0) 48%, rgba(8,3,4,0.72) 100%)",
           }}
         />
 
-        {/* Soft Deep-Garnet Ambient Fill (Upper Right Editorial Warmth) */}
+        {/* Interactive Hero Hover Rim-Light Bloom (Chapter 01) */}
         <div
-          className="absolute right-[4%] top-[8%] h-[560px] w-[620px] rounded-full"
+          className="pointer-events-none absolute left-1/2 top-[48%] -translate-x-[54%] -translate-y-1/2 h-[640px] w-[640px] rounded-full transition-all duration-700"
           style={{
-            background:
-              "radial-gradient(circle, rgba(154, 24, 28, 0.2) 0%, rgba(74, 10, 14, 0.08) 48%, rgba(0, 0, 0, 0) 76%)",
-          }}
-        />
-
-        {/* Cool Deep Obsidian Counter-Shadow (Bottom Left Depth) */}
-        <div
-          className="absolute -left-[8%] bottom-[-10%] h-[580px] w-[640px] rounded-full"
-          style={{
-            background:
-              "radial-gradient(circle, rgba(6, 3, 5, 0.92) 0%, rgba(10, 5, 7, 0.4) 55%, rgba(0, 0, 0, 0) 80%)",
+            opacity: activeChapterIdx === 0 ? 1 : 0,
+            background: heroHovered
+              ? "radial-gradient(circle, rgba(217,56,50,0.3) 0%, rgba(110,12,16,0.12) 50%, rgba(0,0,0,0) 72%)"
+              : "radial-gradient(circle, rgba(168,24,26,0.14) 0%, rgba(92,10,12,0.05) 52%, rgba(0,0,0,0) 72%)",
           }}
         />
       </div>
 
-      {/* Subtle Architectural Micro-Dot Grid & Organic Cinema Film Grain */}
-      <div
-        aria-hidden="true"
-        className="studio-dot-grid pointer-events-none absolute inset-0"
-      />
-      <div
-        aria-hidden="true"
-        className="studio-film-grain pointer-events-none absolute inset-0 mix-blend-overlay"
-      />
-
-      {/* Volumetric Crimson Light-Sweep Flash on Chapter Switch */}
-      {transitionTick > 0 && (
-        <div
-          key={`sweep-${transitionTick}`}
-          aria-hidden="true"
-          className="crimson-sweep-flash pointer-events-none absolute inset-y-0 left-0 z-10 w-[45%]"
-          style={{
-            background:
-              "linear-gradient(90deg, rgba(217,56,50,0) 0%, rgba(217,56,50,0.14) 50%, rgba(217,56,50,0) 100%)",
-          }}
-        />
-      )}
-
-      {/* Subtle Natural Edge Vignette */}
-      <div
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            "radial-gradient(ellipse 88% 84% at 50% 48%, rgba(0,0,0,0) 48%, rgba(8,3,4,0.72) 100%)",
-        }}
-      />
-
-      {/* Interactive Hero Hover Rim-Light Bloom (Chapter 01) */}
-      <div
-        className="pointer-events-none absolute left-1/2 top-[48%] -translate-x-[54%] -translate-y-1/2 h-[640px] w-[640px] rounded-full transition-all duration-700"
-        style={{
-          opacity: activeChapterIdx === 0 ? 1 : 0,
-          background: heroHovered
-            ? "radial-gradient(circle, rgba(217,56,50,0.3) 0%, rgba(110,12,16,0.12) 50%, rgba(0,0,0,0) 72%)"
-            : "radial-gradient(circle, rgba(168,24,26,0.14) 0%, rgba(92,10,12,0.05) 52%, rgba(0,0,0,0) 72%)",
-        }}
-      />
-
-      {/* 2. Redesigned Top Navigation Bar (Left Brand | Centered 4-Chapter Nav | Right Hire Me + Menu) */}
-      <header className="relative z-20 w-full border-b border-white/20 bg-[#0E0708]/45 backdrop-blur-md">
+      {/* 2. Redesigned Top Navigation Bar (Sticky on Mobile, Relative on Desktop) */}
+      <header className="sticky top-0 z-30 md:relative md:z-20 w-full border-b border-white/20 bg-[#0E0708]/85 md:bg-[#0E0708]/45 backdrop-blur-md">
         <div className="relative mx-auto flex h-16 md:h-[84px] lg:h-[92px] w-full max-w-[1600px] items-center justify-between px-4 md:px-8 lg:px-12 xl:px-14">
           {/* Left: Custom Geometric "E" Monogram Brand */}
           <button
@@ -667,18 +671,15 @@ export default function HeroPortfolio() {
         </div>
       </header>
 
-      {/* 3A. MOBILE VERTICAL SCROLLABLE PORTFOLIO (< md): Scroll Down Through All 5 Chapters */}
-      <div
-        ref={mobileScrollRef}
-        className="md:hidden relative z-20 h-[calc(100%-64px)] w-full overflow-y-auto scroll-smooth"
-      >
+      {/* 3A. MOBILE VERTICAL SCROLLABLE PORTFOLIO (< md): Native Window Scroll Through All 5 Chapters */}
+      <div className="md:hidden relative z-20 w-full">
         {/* Mobile Section 01: INTRO HERO */}
         <section
           ref={(el) => {
             mobileSectionRefs.current[0] = el;
           }}
           id="mobile-chapter-0"
-          className="relative flex min-h-[calc(100dvh-64px)] w-full flex-col justify-end overflow-hidden px-4 pb-24 pt-6"
+          className="scroll-mt-16 relative flex min-h-[calc(100svh-64px)] w-full flex-col justify-end overflow-hidden px-4 pb-24 pt-6"
         >
           {/* Unmasked Hero Portrait */}
           <div className="mobile-hero-bottom-blend pointer-events-none absolute left-1/2 top-2 z-10 h-[62svh] max-h-[520px] aspect-[3/4] max-w-[420px] -translate-x-1/2">
@@ -751,7 +752,7 @@ export default function HeroPortfolio() {
             mobileSectionRefs.current[1] = el;
           }}
           id="mobile-chapter-1"
-          className="relative w-full border-t border-white/10"
+          className="scroll-mt-16 relative w-full border-t border-white/10"
         >
           <AboutChapter parallax={{ x: 0, y: 0 }} />
         </section>
@@ -762,7 +763,7 @@ export default function HeroPortfolio() {
             mobileSectionRefs.current[2] = el;
           }}
           id="mobile-chapter-2"
-          className="relative w-full border-t border-white/10"
+          className="scroll-mt-16 relative w-full border-t border-white/10"
         >
           <ExperienceChapter />
         </section>
@@ -773,7 +774,7 @@ export default function HeroPortfolio() {
             mobileSectionRefs.current[3] = el;
           }}
           id="mobile-chapter-3"
-          className="relative w-full border-t border-white/10"
+          className="scroll-mt-16 relative w-full border-t border-white/10"
         >
           <SkillsChapter />
         </section>
@@ -784,7 +785,7 @@ export default function HeroPortfolio() {
             mobileSectionRefs.current[4] = el;
           }}
           id="mobile-chapter-4"
-          className="relative w-full border-t border-white/10"
+          className="scroll-mt-16 relative w-full border-t border-white/10"
         >
           <ProjectsWebGallery onNotify={notify} />
         </section>
