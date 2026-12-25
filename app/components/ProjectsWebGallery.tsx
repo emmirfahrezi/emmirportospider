@@ -729,11 +729,11 @@ export default function ProjectsWebGallery({
           MOBILE LAYOUT (< md): Vertical Scrollable Project Stack
          ========================================================= */}
       <div className="relative z-20 flex flex-col gap-5 px-4 pt-10 pb-12 md:hidden">
-        <div>
+        <div className="css-scroll-reveal">
           <p className="text-[12px] font-bold tracking-[0.22em] text-[#F05650]">
             05 &nbsp;/&nbsp; SELECTED WORKS
           </p>
-          <h1 className="mt-1 text-[28px] font-extrabold leading-tight text-[#F4F1EE]">
+          <h1 className="mt-1 text-[26px] sm:text-[28px] font-extrabold leading-tight text-[#F4F1EE]">
             FEATURED PROJECTS
           </h1>
           <p className="mt-1.5 text-[13px] leading-[1.5] text-[#C9C1C3]">
@@ -743,7 +743,7 @@ export default function ProjectsWebGallery({
         </div>
 
         {/* Category Filter Tabs (44px Touch Height) */}
-        <div className="flex flex-wrap gap-2">
+        <div className="css-scroll-reveal flex flex-wrap gap-2">
           {FILTERS.map((f) => {
             const isSel = filter === f;
             return (
@@ -751,7 +751,7 @@ export default function ProjectsWebGallery({
                 key={f}
                 type="button"
                 onClick={() => handleFilterChange(f)}
-                className={`min-h-[44px] rounded-[8px] border px-3.5 text-[11px] font-bold tracking-[0.12em] transition-colors cursor-pointer ${
+                className={`min-h-[40px] rounded-[8px] border px-3 text-[10.5px] font-bold tracking-[0.1em] transition-colors cursor-pointer ${
                   isSel
                     ? "border-[#D93832] bg-[#D93832] text-[#F4F1EE]"
                     : "border-white/15 bg-[#181113] text-[#C9C1C3] hover:border-white/35"
@@ -791,7 +791,7 @@ export default function ProjectsWebGallery({
             {visibleProjects.map((project, idx) => (
               <article
                 key={project.id}
-                className="mobile-card-cv relative overflow-hidden rounded-[8px] border border-white/14 bg-[#181113]/92 shadow-[0_14px_34px_rgba(0,0,0,0.65)]"
+                className="css-scroll-reveal relative w-full min-w-0 overflow-hidden rounded-[8px] border border-white/14 bg-[#181113]/92 shadow-[0_14px_34px_rgba(0,0,0,0.65)]"
               >
                 {/* Clickable Image Preview */}
                 <button
@@ -834,14 +834,14 @@ export default function ProjectsWebGallery({
                 </button>
 
                 {/* Project Info + Single Details Button */}
-                <div className="p-4">
-                  <p className="text-[10px] font-bold tracking-[0.16em] text-[#F05650]">
+                <div className="min-w-0 p-4">
+                  <p className="text-[10px] font-bold leading-snug tracking-[0.12em] text-[#F05650] break-words">
                     {project.meta}
                   </p>
-                  <h2 className="mt-1 text-[20px] font-extrabold leading-tight text-[#F4F1EE]">
+                  <h2 className="mt-1 text-[18px] sm:text-[20px] font-extrabold leading-tight text-[#F4F1EE] break-words">
                     {project.fullTitle}
                   </h2>
-                  <p className="mt-2 text-[13.5px] leading-[1.55] text-[#C9C1C3]">
+                  <p className="mt-2 text-[13px] sm:text-[13.5px] leading-[1.55] text-[#C9C1C3] break-words">
                     {project.description}
                   </p>
 

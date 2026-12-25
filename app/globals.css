@@ -224,6 +224,82 @@ body {
   }
 }
 
+/* Lightweight Pure-CSS Entrance & Scroll-Driven Reveal Animations (Zero JS) */
+@keyframes cssEnterUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes cssEnterFade {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.css-enter {
+  animation: cssEnterUp 540ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.css-enter-fade {
+  animation: cssEnterFade 620ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.css-enter-d1 {
+  animation-delay: 80ms;
+}
+
+.css-enter-d2 {
+  animation-delay: 160ms;
+}
+
+.css-enter-d3 {
+  animation-delay: 240ms;
+}
+
+.css-enter-d4 {
+  animation-delay: 320ms;
+}
+
+@keyframes cssScrollReveal {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .css-scroll-reveal {
+      animation: cssScrollReveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 22%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .css-enter,
+  .css-enter-fade,
+  .css-scroll-reveal {
+    animation: none !important;
+  }
+}
+
 /* Smooth bottom alpha fade on mobile hero cutout (no hard horizontal edge) */
 @media (max-width: 767px) {
   .mobile-hero-bottom-blend {

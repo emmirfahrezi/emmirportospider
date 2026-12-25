@@ -112,10 +112,10 @@ export default function AboutChapter() {
       {/* Responsive Proximity Container (Tight, Balanced Pairing at 1280px, 1440px, 1920px+ & Mobile!) */}
       <div className="about-proximity-layout relative z-20">
         {/* Interactive 3D Personal Photo Card Stack (Height-Adaptive so it NEVER hits bottom timeline!) */}
-        <div className="flex shrink-0 flex-col items-center">
+        <div className="css-scroll-reveal flex w-full md:w-auto shrink-0 flex-col items-center overflow-x-clip px-3 md:overflow-visible md:px-0">
           <div
             style={{ perspective: "1100px" }}
-            className="relative h-[330px] w-[254px] sm:h-[360px] sm:w-[276px] md:h-[clamp(270px,48vh,432px)] md:w-auto md:aspect-[3/4]"
+            className="relative h-[300px] w-[228px] sm:h-[360px] sm:w-[276px] md:h-[clamp(270px,48vh,432px)] md:w-auto md:aspect-[3/4]"
           >
             <div
               className="relative h-full w-full transition-transform duration-300 ease-out"
@@ -276,14 +276,14 @@ export default function AboutChapter() {
         </div>
 
         {/* Right Editorial About Dossier (8pt Grid, Compact Vertical Fit for All Zoom Levels) */}
-        <section className="about-dossier-col relative z-20 flex flex-col">
+        <section className="css-scroll-reveal about-dossier-col relative z-20 flex min-w-0 flex-col">
           <p className="text-[11px] xl:text-[12px] font-bold tracking-[0.22em] text-[#F05650]">
             02 &nbsp;/&nbsp; BEHIND THE MASK
           </p>
-          <p className="mt-1 text-[24px] lg:text-[28px] xl:text-[34px] font-light leading-[1.12] tracking-[0.03em] text-[#F4F1EE]">
+          <p className="mt-1 text-[22px] sm:text-[24px] lg:text-[28px] xl:text-[34px] font-light leading-[1.12] tracking-[0.03em] text-[#F4F1EE]">
             WHO IS
           </p>
-          <h1 className="text-[28px] lg:text-[34px] xl:text-[40px] font-extrabold leading-[1.08] tracking-[0.02em] text-[#F4F1EE]">
+          <h1 className="text-[26px] sm:text-[28px] lg:text-[34px] xl:text-[40px] font-extrabold leading-[1.08] tracking-[0.02em] text-[#F4F1EE] break-words">
             EMMIR FAHREZI?
           </h1>
           <span className="mt-3 h-[3px] w-12 rounded-full bg-[#D93832]" />
@@ -296,29 +296,29 @@ export default function AboutChapter() {
             backend architecture with modern interactive interfaces.
           </p>
 
-          {/* 3-Column Editorial Stats Strip */}
-          <div className="mt-4 grid grid-cols-3 gap-4 rounded-[8px] border border-white/12 bg-[#181113]/85 p-3.5 xl:p-4">
-            <div>
-              <p className="text-[20px] xl:text-[24px] font-extrabold tracking-[0.02em] text-[#F4F1EE]">
+          {/* 3-Column Editorial Stats Strip (Overflow-Proof on Narrow Mobile Screens) */}
+          <div className="mt-4 grid grid-cols-3 gap-2 sm:gap-4 overflow-hidden rounded-[8px] border border-white/12 bg-[#181113]/85 p-3 sm:p-3.5 xl:p-4">
+            <div className="min-w-0">
+              <p className="text-[17px] sm:text-[20px] xl:text-[24px] font-extrabold leading-tight tracking-[0.01em] text-[#F4F1EE]">
                 46+
               </p>
-              <p className="mt-0.5 text-[9.5px] xl:text-[10px] font-semibold tracking-[0.14em] text-[#B8B0B2]">
+              <p className="mt-1 text-[8.5px] sm:text-[9.5px] xl:text-[10px] font-semibold leading-tight tracking-[0.08em] sm:tracking-[0.14em] text-[#B8B0B2]">
                 GITHUB REPOS
               </p>
             </div>
-            <div>
-              <p className="text-[20px] xl:text-[24px] font-extrabold tracking-[0.02em] text-[#F05650]">
+            <div className="min-w-0">
+              <p className="text-[17px] sm:text-[20px] xl:text-[24px] font-extrabold leading-tight tracking-[0.01em] text-[#F05650]">
                 12+
               </p>
-              <p className="mt-0.5 text-[9.5px] xl:text-[10px] font-semibold tracking-[0.14em] text-[#B8B0B2]">
-                BUILT PROJECTS
+              <p className="mt-1 text-[8.5px] sm:text-[9.5px] xl:text-[10px] font-semibold leading-tight tracking-[0.08em] sm:tracking-[0.14em] text-[#B8B0B2]">
+                PROJECTS
               </p>
             </div>
-            <div>
-              <p className="text-[20px] xl:text-[24px] font-extrabold tracking-[0.02em] text-[#F4F1EE]">
+            <div className="min-w-0">
+              <p className="truncate text-[14px] sm:text-[18px] xl:text-[22px] font-extrabold leading-tight tracking-[0.01em] text-[#F4F1EE]">
                 FULLSTACK
               </p>
-              <p className="mt-0.5 text-[9.5px] xl:text-[10px] font-semibold tracking-[0.14em] text-[#B8B0B2]">
+              <p className="mt-1 text-[8.5px] sm:text-[9.5px] xl:text-[10px] font-semibold leading-tight tracking-[0.08em] sm:tracking-[0.14em] text-[#B8B0B2]">
                 END-TO-END
               </p>
             </div>
@@ -356,8 +356,8 @@ export default function AboutChapter() {
           </div>
 
           {/* Availability Status (Clean Text + Checkmark, No Glowing Dot) */}
-          <div className="mt-4 inline-flex w-fit items-center rounded-[8px] border border-[#4ADE80]/30 bg-[#0C1F14]/70 px-3.5 py-2">
-            <span className="text-[10.5px] xl:text-[11px] font-semibold tracking-[0.12em] text-[#D8F5E3]">
+          <div className="mt-4 inline-flex max-w-full items-center rounded-[8px] border border-[#4ADE80]/30 bg-[#0C1F14]/70 px-3 py-2">
+            <span className="text-[10px] sm:text-[10.5px] xl:text-[11px] font-semibold leading-snug tracking-[0.08em] sm:tracking-[0.12em] text-[#D8F5E3]">
               ✓ OPEN FOR BACKEND, GIS &amp; FULLSTACK COLLAB
             </span>
           </div>

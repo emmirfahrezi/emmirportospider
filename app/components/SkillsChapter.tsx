@@ -92,12 +92,12 @@ export default function SkillsChapter() {
       {/* 8pt Grid Main Container (4-Col Mobile / 12-Col Desktop — Zoom-Proof Safe Area) */}
       <div className="relative z-20 flex min-h-full flex-col justify-center px-4 md:pl-[256px] lg:pl-[312px] xl:pl-[368px] md:pr-8 lg:pr-12 xl:pr-14 py-10 md:py-5">
         {/* Header Bar */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
-          <div>
+        <div className="css-scroll-reveal flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+          <div className="min-w-0">
             <p className="text-[12px] font-bold tracking-[0.22em] text-[#F05650]">
               04 &nbsp;/&nbsp; TECH STACK &amp; CAPABILITIES
             </p>
-            <h1 className="mt-2 flex flex-wrap items-baseline gap-x-3 text-[28px] lg:text-[34px] xl:text-[38px] leading-tight">
+            <h1 className="mt-2 flex flex-wrap items-baseline gap-x-2.5 text-[24px] sm:text-[28px] lg:text-[34px] xl:text-[38px] leading-tight">
               <span className="font-light tracking-[0.03em] text-[#F4F1EE]">
                 SKILLS &amp;
               </span>
@@ -122,7 +122,7 @@ export default function SkillsChapter() {
                 type="button"
                 onMouseEnter={() => setActivePillar(pillar.id)}
                 onClick={() => setActivePillar(pillar.id)}
-                className={`relative overflow-hidden rounded-[8px] border p-6 text-left transition-all duration-300 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D93832] ${
+                className={`css-scroll-reveal relative w-full min-w-0 overflow-hidden rounded-[8px] border p-4 sm:p-6 text-left transition-all duration-300 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D93832] ${
                   isActive
                     ? "border-[#D93832]/60 bg-[#200D10]/90 shadow-[0_12px_36px_rgba(217,56,50,0.14)]"
                     : "border-white/12 bg-[#181113]/90 hover:border-white/25"
@@ -130,23 +130,23 @@ export default function SkillsChapter() {
               >
                 <div className="flex items-center justify-between gap-2">
                   <p
-                    className={`text-[11px] font-bold tracking-[0.2em] transition-colors duration-300 ${
+                    className={`min-w-0 text-[10.5px] sm:text-[11px] font-bold tracking-[0.16em] sm:tracking-[0.2em] transition-colors duration-300 ${
                       isActive ? "text-[#F05650]" : "text-[#B8B0B2]"
                     }`}
                   >
                     {pillar.tag}
                   </p>
                   {isActive && (
-                    <span className="rounded-[4px] bg-[#D93832]/20 px-2 py-0.5 text-[9px] font-bold tracking-[0.14em] text-[#FF8A85]">
+                    <span className="shrink-0 rounded-[4px] bg-[#D93832]/20 px-2 py-0.5 text-[9px] font-bold tracking-[0.14em] text-[#FF8A85]">
                       ACTIVE
                     </span>
                   )}
                 </div>
 
-                <h2 className="mt-2 text-[20px] xl:text-[22px] font-extrabold tracking-[0.04em] text-[#F4F1EE]">
+                <h2 className="mt-2 text-[19px] sm:text-[20px] xl:text-[22px] font-extrabold tracking-[0.04em] text-[#F4F1EE]">
                   {pillar.title}
                 </h2>
-                <p className="mt-1 text-[13px] text-[#C9C1C3]">
+                <p className="mt-1 text-[13px] text-[#C9C1C3] break-words">
                   {pillar.subtitle}
                 </p>
 
@@ -156,26 +156,26 @@ export default function SkillsChapter() {
                   {pillar.skills.map((skill) => (
                     <div
                       key={skill.name}
-                      className={`rounded-[6px] border px-3 py-2.5 transition-colors duration-300 ${
+                      className={`min-w-0 rounded-[6px] border px-3 py-2.5 transition-colors duration-300 ${
                         isActive
                           ? "border-[#D93832]/30 bg-[#0E0708]/80"
                           : "border-white/10 bg-[#0E0708]/65"
                       }`}
                     >
-                      <div className="flex items-center gap-2 text-[13px]">
+                      <div className="flex min-w-0 items-center gap-2 text-[13px]">
                         <span
                           aria-hidden="true"
-                          className={`text-[10px] font-bold transition-colors duration-300 ${
+                          className={`shrink-0 text-[10px] font-bold transition-colors duration-300 ${
                             isActive ? "text-[#F05650]" : "text-[#A69EA0]"
                           }`}
                         >
                           ▸
                         </span>
-                        <span className="font-semibold tracking-[0.02em] text-[#F4F1EE]">
+                        <span className="min-w-0 font-semibold tracking-[0.02em] text-[#F4F1EE] break-words">
                           {skill.name}
                         </span>
                       </div>
-                      <p className="mt-0.5 pl-4 text-[11.5px] leading-[1.4] text-[#B8B0B2]">
+                      <p className="mt-0.5 pl-4 text-[11.5px] leading-[1.4] text-[#B8B0B2] break-words">
                         {skill.focus}
                       </p>
                     </div>
@@ -187,19 +187,19 @@ export default function SkillsChapter() {
         </div>
 
         {/* Bottom End-to-End Engineering Workflow Bar */}
-        <div className="relative mt-6 overflow-hidden rounded-[8px] border border-white/12 bg-[#181113]/90 p-5 xl:px-6 xl:py-5">
+        <div className="css-scroll-reveal relative mt-6 overflow-hidden rounded-[8px] border border-white/12 bg-[#181113]/90 p-4 sm:p-5 xl:px-6 xl:py-5">
           <span className="absolute left-0 top-0 h-full w-1 bg-[#D93832]" />
-          <p className="text-[11px] font-bold tracking-[0.22em] text-[#F05650]">
+          <p className="pl-1.5 text-[11px] font-bold tracking-[0.2em] text-[#F05650]">
             HOW I BUILD END-TO-END
           </p>
-          <div className="mt-3 grid grid-cols-2 sm:flex sm:flex-wrap items-center justify-between gap-4">
+          <div className="mt-3 grid grid-cols-2 sm:flex sm:flex-wrap items-center justify-between gap-3.5 sm:gap-4 pl-1.5">
             {WORKFLOW_STEPS.map((step, i) => (
-              <div key={step.num} className="flex items-center gap-6 xl:gap-10">
-                <div>
-                  <p className="text-[13px] font-bold tracking-[0.06em] text-[#F4F1EE]">
+              <div key={step.num} className="flex min-w-0 items-center gap-4 xl:gap-10">
+                <div className="min-w-0">
+                  <p className="text-[12.5px] sm:text-[13px] font-bold tracking-[0.05em] text-[#F4F1EE]">
                     {step.num}
                   </p>
-                  <p className="mt-0.5 text-[12px] text-[#C9C1C3]">
+                  <p className="mt-0.5 text-[11.5px] sm:text-[12px] leading-snug text-[#C9C1C3] break-words">
                     {step.desc}
                   </p>
                 </div>

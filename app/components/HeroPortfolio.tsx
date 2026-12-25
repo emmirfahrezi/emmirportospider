@@ -757,7 +757,7 @@ export default function HeroPortfolio() {
           className="scroll-mt-16 relative flex min-h-[calc(100svh-64px)] w-full flex-col justify-end overflow-hidden px-4 pb-24 pt-6"
         >
           {/* Unmasked Hero Portrait */}
-          <div className="mobile-hero-bottom-blend pointer-events-none absolute left-1/2 top-2 z-10 h-[62svh] max-h-[520px] aspect-[3/4] max-w-[420px] -translate-x-1/2">
+          <div className="css-enter-fade mobile-hero-bottom-blend pointer-events-none absolute left-1/2 top-2 z-10 h-[58svh] max-h-[500px] aspect-[3/4] max-w-[92vw] -translate-x-1/2">
             <div className="hero-float relative h-full w-full">
               <Image
                 src="/images/hero-unmasked.png"
@@ -780,26 +780,26 @@ export default function HeroPortfolio() {
             }}
           />
 
-          <div className="relative z-20">
-            <div className="max-w-[440px]">
-              <p className="text-[20px] sm:text-[26px] font-light leading-[1.16] tracking-[0.03em] text-[#F4F1EE]">
+          <div className="relative z-20 min-w-0">
+            <div className="css-enter css-enter-d1 max-w-[440px]">
+              <p className="text-[19px] sm:text-[26px] font-light leading-[1.16] tracking-[0.03em] text-[#F4F1EE]">
                 &ldquo;WITH GREAT CODE
                 <br />
                 COMES GREAT
               </p>
-              <p className="text-[22px] sm:text-[28px] font-extrabold leading-[1.14] tracking-[0.04em] text-[#D93832]">
+              <p className="text-[21px] sm:text-[28px] font-extrabold leading-[1.14] tracking-[0.04em] text-[#D93832]">
                 EXPERIENCE&rdquo;
               </p>
             </div>
 
-            <div className="mt-4">
-              <p className="text-[9.5px] font-bold tracking-[0.26em] text-[#D8CA72]/90">
+            <div className="css-enter css-enter-d2 mt-4">
+              <p className="text-[9.5px] font-bold tracking-[0.22em] text-[#D8CA72]/90">
                 VERCEL CODING UNIVERSE PRESENTS
               </p>
               <p className="mt-1 text-[12px] font-medium tracking-[0.08em] text-[#D0C9CB]">
                 PERSONAL PORTFOLIO :
               </p>
-              <h1 className="mt-0.5 text-[28px] sm:text-[34px] font-extrabold leading-[1.1] tracking-[0.02em] text-[#F4F1EE]">
+              <h1 className="mt-0.5 text-[26px] sm:text-[34px] font-extrabold leading-[1.1] tracking-[0.02em] text-[#F4F1EE]">
                 EMMIR FAHREZI
               </h1>
               <p className="mt-1.5 flex items-center gap-2 text-[13px] tracking-[0.08em]">
@@ -811,7 +811,7 @@ export default function HeroPortfolio() {
             <button
               type="button"
               onClick={() => goToChapter(1)}
-              className="mt-5 inline-flex min-h-[40px] items-center gap-2 rounded-[8px] border border-white/15 bg-[#181113]/80 px-3.5 text-[10.5px] font-bold tracking-[0.18em] text-[#D6CFD1] transition-colors hover:border-[#D93832] hover:text-[#F4F1EE] cursor-pointer"
+              className="css-enter css-enter-d3 mt-5 inline-flex min-h-[40px] items-center gap-2 rounded-[8px] border border-white/15 bg-[#181113]/80 px-3.5 text-[10.5px] font-bold tracking-[0.18em] text-[#D6CFD1] transition-colors hover:border-[#D93832] hover:text-[#F4F1EE] cursor-pointer"
             >
               <span>SCROLL TO EXPLORE</span>
               <span aria-hidden="true" className="text-[#F05650]">

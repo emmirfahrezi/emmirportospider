@@ -176,7 +176,7 @@ export default function ExperienceChapter() {
       {/* Main 8pt Grid Container (Zoom-Proof Safe Area Above Bottom Scrubber) */}
       <div className="relative z-20 flex min-h-full flex-col justify-center px-4 md:pl-[256px] lg:pl-[312px] xl:pl-[368px] md:pr-8 lg:pr-12 xl:pr-14 py-10 md:py-3 xl:py-5">
         {/* Header Bar */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-2.5">
+        <div className="css-scroll-reveal flex flex-col lg:flex-row lg:items-end justify-between gap-2.5">
           <div>
             <p className="text-[11px] xl:text-[12px] font-bold tracking-[0.22em] text-[#F05650]">
               03 &nbsp;/&nbsp; CAREER &amp; LEADERSHIP
@@ -201,10 +201,10 @@ export default function ExperienceChapter() {
           {EXPERIENCES.map((item) => (
             <article
               key={item.id}
-              className="mobile-card-cv relative overflow-hidden rounded-[8px] border border-white/14 bg-[#181113]/92 p-4"
+              className="css-scroll-reveal relative w-full min-w-0 overflow-hidden rounded-[8px] border border-white/14 bg-[#181113]/92 p-4"
             >
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="rounded-[4px] border border-[#D93832]/50 bg-[#D93832]/15 px-2 py-0.5 text-[9.5px] font-bold tracking-[0.14em] text-[#FF8A85]">
+              <div className="flex flex-wrap items-center justify-between gap-1.5">
+                <span className="max-w-full rounded-[4px] border border-[#D93832]/50 bg-[#D93832]/15 px-2 py-0.5 text-[9.5px] font-bold leading-snug tracking-[0.1em] text-[#FF8A85] break-words">
                   {item.code} &nbsp;•&nbsp; {item.kind} &nbsp;/&nbsp; {item.period}
                 </span>
                 <span className="text-[10.5px] font-medium text-[#B8B0B2]">
@@ -212,17 +212,17 @@ export default function ExperienceChapter() {
                 </span>
               </div>
 
-              <h2 className="mt-2.5 text-[18px] font-extrabold leading-tight text-[#F4F1EE]">
+              <h2 className="mt-2.5 text-[17px] sm:text-[18px] font-extrabold leading-tight text-[#F4F1EE] break-words">
                 {item.role}
               </h2>
-              <p className="mt-0.5 text-[12.5px] font-semibold text-[#F05650]">
+              <p className="mt-0.5 text-[12.5px] font-semibold leading-snug text-[#F05650] break-words">
                 {item.organization} &nbsp;—&nbsp;{" "}
                 <span className="font-medium text-[#D6CFD1]">
                   {item.projectFocus}
                 </span>
               </p>
 
-              <p className="mt-2 text-[13px] leading-[1.55] text-[#C9C1C3]">
+              <p className="mt-2 text-[13px] leading-[1.55] text-[#C9C1C3] break-words">
                 {item.summary}
               </p>
 
@@ -230,15 +230,15 @@ export default function ExperienceChapter() {
                 {item.highlights.map((bullet) => (
                   <li
                     key={bullet}
-                    className="flex items-start gap-2 text-[12.5px] leading-[1.45] text-[#E6E1E3]"
+                    className="flex min-w-0 items-start gap-2 text-[12.5px] leading-[1.45] text-[#E6E1E3]"
                   >
                     <span
                       aria-hidden="true"
-                      className="mt-0.5 text-[11px] font-bold text-[#F05650]"
+                      className="mt-0.5 shrink-0 text-[11px] font-bold text-[#F05650]"
                     >
                       ▸
                     </span>
-                    <span>{bullet}</span>
+                    <span className="min-w-0 break-words">{bullet}</span>
                   </li>
                 ))}
               </ul>
@@ -247,7 +247,7 @@ export default function ExperienceChapter() {
                 {item.stack.map((tag) => (
                   <span
                     key={tag}
-                    className="rounded-[4px] border border-white/14 bg-[#0E0708] px-2 py-1 text-[9.5px] font-semibold tracking-[0.1em] text-[#D6CFD1]"
+                    className="rounded-[4px] border border-white/14 bg-[#0E0708] px-2 py-1 text-[9.5px] font-semibold tracking-[0.08em] text-[#D6CFD1]"
                   >
                     {tag}
                   </span>
@@ -260,7 +260,7 @@ export default function ExperienceChapter() {
             href="https://www.linkedin.com/in/emmir-fahrezi-a939b9281/"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[44px] w-full items-center justify-center rounded-[8px] border border-[#D93832]/60 bg-[#D93832]/15 px-4 text-[11px] font-bold tracking-[0.14em] text-[#F4F1EE] transition-colors hover:bg-[#D93832]"
+            className="css-scroll-reveal inline-flex min-h-[44px] w-full items-center justify-center rounded-[8px] border border-[#D93832]/60 bg-[#D93832]/15 px-4 text-[11px] font-bold tracking-[0.14em] text-[#F4F1EE] transition-colors hover:bg-[#D93832]"
           >
             LINKEDIN PROFILE ↗
           </a>
